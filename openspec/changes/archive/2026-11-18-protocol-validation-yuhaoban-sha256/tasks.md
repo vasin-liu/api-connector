@@ -1,0 +1,21 @@
+# Tasks
+
+## 1. Protocol table
+
+- [x] 1.1 Write `docs/design/v2.7-protocols/yuhaoban.md` for `POST https://yuhaoban.example/webservice/api/auth/getExteriorAuthUserInfo`. Truth source is `YuhaobanClient.withHeader`, `SignUtils.getSignature`, and `YuhaobanClientExtendParam` (`apiVersion=v1.2`). Freeze design D1 identities and D2 vectors: body `{}`, `Content-Type` `application/json`, pass id `test-pass`, caller token `test-yhb-token`, app secret `test-yhb-secret`, first signature `4E574356C4D24FBE53ED0CAE9CFDAE4BB4B9405F95778A4C87EDBBF31E32E367`, second signature `B326E9234DB9ADBA8FC3E44FBE44D838EBE301C3D9E0A4D7631F7583122173D9`. State that the timestamp is epoch seconds, the nonce is the injectable source, the digest is uppercase SHA-256 of timestamp + app secret + nonce + timestamp, and the Bearer is not part of that preimage. State the design Non-Goals, including default v2, response parsing, `RandomUtil.randomInt`, and copying production credentials. Verify the table contains both signatures and both preimages.
+
+## 2. Canonical YAML
+
+- [x] 2.1 Add `docs/design/v2.7-protocols/yuhaoban.yaml`, definition id `yuhaoban`, `authProfile` `yuhaoban-sha256-v1`. Credentials `userToken` (`test-yhb-token`) and `appSecret` (`test-yhb-secret`), both `apiId` `yuhaoban`. Pass id is the literal `test-pass`. Business steps assign `{ credential: userToken }` to `execution.userToken`, assign `{ now: epochSeconds }` and `{ generate: nonce }`, run the empty-separator concat plus `hasher.sha256` (`encoding: hex-upper`), set `flow.signed` true, then POST. Authentication repeats the epoch-second assign, nonce, pipeline, and `flow.signed` steps, does not assign the token again, and sends no HTTP. Bind `flow.signature` from `hasher.out`. `Authorization` uses `secretVar: execution.userToken`, `prefix: "Bearer "`, and sink `Authorization`. Other headers are `Content-Type`, `x-yhb-passid`, `x-yhb-timestamp`, `x-yhb-nonce`, and `x-yhb-signature`. Body is concat of the literal `{}`. HTTP 503 selects `RETRY_FLOW`. Limits and replay match design D4. No session block. Verify the YAML contains `hasher.sha256`, `epochSeconds`, and `test-yhb-secret` only as the HASH `secretRef`, and contains no `hasher.yuhaoban-sha256`.
+
+- [x] 2.2 Add `ProtocolDefinitions.yuhaoban()` and verify the definition compiles, `planId` is stable across two compiles, and differs from `ProtocolDefinitions.qyhMetro()`.
+
+## 3. FakeTransport gate
+
+- [x] 3.1 Add `TrafficYuhaobanProtocolTest` with `ScriptedClock` ticks `1700000000000` then `1700000002000`, and nonce `1` then `2`. Verify the first POST is `https://yuhaoban.example/webservice/api/auth/getExteriorAuthUserInfo` with body `{}`, `Content-Type` `application/json`, `Authorization` `Bearer test-yhb-token`, `x-yhb-passid` `test-pass`, `x-yhb-timestamp` `1700000000`, `x-yhb-nonce` `1`, and `x-yhb-signature` `4E574356C4D24FBE53ED0CAE9CFDAE4BB4B9405F95778A4C87EDBBF31E32E367`. Verify HTTP 503 runs authentication with zero HTTP and the next POST keeps the URL, body, `Content-Type`, `Authorization`, and `x-yhb-passid`, with `x-yhb-timestamp` `1700000002`, `x-yhb-nonce` `2`, and `x-yhb-signature` `B326E9234DB9ADBA8FC3E44FBE44D838EBE301C3D9E0A4D7631F7583122173D9`. Verify HTTP 200 with body `{"ok":true}` returns SUCCESS and those same bytes. Verify `test-yhb-secret` is absent from query, headers, body, DecisionTrace, and exception messages. Verify `test-yhb-token` appears only in `Authorization`, and `test-pass` is absent from DecisionTrace and exception messages. Verify `hasher.yuhaoban-sha256` fails compile with zero HTTP. FakeTransport MUST NOT call the public internet.
+
+- [x] 3.2 If the existing `hasher.sha256`, `{ now: epochSeconds }`, and Authorization prefix cannot produce both D2 signatures with `Authorization` `Bearer test-yhb-token`, stop and update this change's spec and design. Verify the tree has no `hasher.yuhaoban-sha256`, no Flow-side SHA-256, and no production host, app id, app secret, or caller token.
+
+## 4. Existing gates
+
+- [x] 4.1 Re-run the Wenxin, Gaode, IDPS, Huawei, DaHua, Artemis GET, Artemis POST, PMS, Keytop, Shuyun, CETC, Dahua TCPL, Qyh GPS, and Qyh metro protocol tests. Verify they still pass, including the Qyh metro published signatures and the Qyh GPS published `X-Sign` values.

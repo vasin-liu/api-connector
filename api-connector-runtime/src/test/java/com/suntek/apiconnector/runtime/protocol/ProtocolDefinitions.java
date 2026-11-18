@@ -71,6 +71,10 @@ final class ProtocolDefinitions {
         return read("qyh-metro.yaml");
     }
 
+    static String yuhaoban() {
+        return read("yuhaoban.yaml");
+    }
+
     private static String read(String name) {
         Path[] candidates = {
                 Path.of("..", "docs", "design", "v2.7-protocols", name),

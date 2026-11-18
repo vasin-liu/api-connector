@@ -1,0 +1,181 @@
+# Protocol table: docs/design/v2.7-protocols/yuhaoban.md
+# Empty-separator concat + hasher.sha256 hex-upper. Bearer is a separate EXECUTION secret.
+schema:
+  version: 1
+
+definition:
+  id: yuhaoban
+  revision: 1
+  authProfile: yuhaoban-sha256-v1
+
+credentials:
+  userToken:
+    type: secret
+    valueRef: secret/yuhaoban/user-token
+    apiId: yuhaoban
+  appSecret:
+    type: secret
+    valueRef: secret/yuhaoban/app-secret
+    apiId: yuhaoban
+
+variables:
+  baseUrl:
+    type: string
+    scope: GLOBAL
+    value: "https://yuhaoban.example"
+  uriPath:
+    type: string
+    scope: GLOBAL
+    value: "/webservice/api/auth/getExteriorAuthUserInfo"
+  contentType:
+    type: string
+    scope: GLOBAL
+    value: "application/json"
+  passId:
+    type: string
+    scope: GLOBAL
+    value: "test-pass"
+  emptyBody:
+    type: string
+    scope: GLOBAL
+    value: "{}"
+  timestamp:
+    type: number
+    scope: EXECUTION
+  nonce:
+    type: string
+    scope: EXECUTION
+  userToken:
+    type: secret
+    scope: EXECUTION
+  signature:
+    type: string
+    scope: FLOW
+  signed:
+    type: boolean
+    scope: FLOW
+    value: false
+
+limits:
+  maxAuthAttempts: 2
+  maxAuthDepth: 1
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+  onStaleFlowBinding: RETRY_FLOW
+
+requests:
+  getExteriorAuthUser:
+    method: POST
+    url: "{global.baseUrl}{global.uriPath}"
+    headers:
+      Content-Type: "{global.contentType}"
+      Authorization:
+        secretVar: execution.userToken
+        prefix: "Bearer "
+        sink: Authorization
+      x-yhb-passid: "{global.passId}"
+      x-yhb-timestamp: "{execution.timestamp}"
+      x-yhb-nonce: "{execution.nonce}"
+      x-yhb-signature: "{flow.signature}"
+    body:
+      pipeline: emptyJson
+    replay:
+      replayability: CONDITIONALLY_SAFE
+      allowAutomaticReplay: true
+      maxAttempts: 2
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  emptyJson:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: global.emptyBody }
+        ports:
+          out: { name: out, type: bytes }
+    edges: []
+
+  signHeaders:
+    nodes:
+      - id: material
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.timestamp }
+            - secretRef: appSecret
+              sink: HASH
+            - { var: execution.nonce }
+            - { var: execution.timestamp }
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hasher
+        type: hasher.sha256
+        config:
+          encoding: hex-upper
+        ports:
+          in: { name: in, type: bytes, required: true }
+          out: { name: hex, type: string }
+    edges:
+      - from: material.out
+        to: hasher.in
+
+flows:
+  business:
+    steps:
+      - id: bindToken
+        assign:
+          execution.userToken: { credential: userToken }
+      - id: stamp
+        assign:
+          execution.timestamp: { now: epochSeconds }
+      - id: nonce
+        assign:
+          execution.nonce: { generate: nonce }
+      - id: sign
+        pipeline: signHeaders
+        output:
+          flow.signature: hasher.out
+      - id: markSigned
+        assign:
+          flow.signed: true
+      - id: getUser
+        request: getExteriorAuthUser
+        pipeline: identity
+        transitions:
+          - when:
+              status: 503
+            action: RETRY_FLOW
+          - when:
+              status: 200
+            action: SUCCESS
+
+  authentication:
+    steps:
+      - id: newTimestamp
+        assign:
+          execution.timestamp: { now: epochSeconds }
+      - id: newNonce
+        assign:
+          execution.nonce: { generate: nonce }
+      - id: sign
+        pipeline: signHeaders
+        output:
+          flow.signature: hasher.out
+      - id: markSigned
+        assign:
+          flow.signed: true
+        onCommit:
+          sessionStatus: VALID
+          generation: increment
