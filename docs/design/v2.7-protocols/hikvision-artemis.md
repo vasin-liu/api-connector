@@ -94,3 +94,30 @@ Artemis GET is request signing, not a session token hop. YAML uses **timestamp +
 | r2 (after 503 + RETRY_FLOW) | `2000` | `2` | r2 digest above |
 
 r2 is a new `RawHttpRequest` instance; r1 bytes are not cloned. `X-Ca-Key` is `test-ak`. SK never appears on the wire.
+## Local and CI verification
+
+From the repository root, run the same JDK 21 Maven test goal used by the
+`v2-7-runtime` workflow:
+
+```sh
+./mvnw -B -pl api-connector-core,api-connector-transport,api-connector-runtime,api-connector-config -am test
+```
+
+To run only the Artemis suite (on Windows use `mvn` with JDK 21):
+
+```sh
+./mvnw -B -pl api-connector-runtime -am '-Dtest=*Artemis*ProtocolTest' -Dsurefire.failIfNoSpecifiedTests=false test
+```
+
+The suite uses the checked-in GET and raw JSON POST definitions, synthetic
+credentials, and fixed timestamps and nonces. Signing checks compare query
+canonicalization, POST body digest, string to sign, and signature in order.
+The negative case changes a query value and checks that the error names only
+the case and first mismatched checkpoint.
+To observe the failing command directly, add `-Dartemis.verifyNegative=true`
+to the focused Maven command. It exits nonzero and reports
+`hikvision-artemis-post: canonical query mismatch`.
+
+The HTTP fixture uses the JDK 21 HTTP client and a loopback server. It captures
+the raw request target, signed headers, and body bytes, and exercises explicit
+retry, timeout after receipt, and cancellation while awaiting a response.
