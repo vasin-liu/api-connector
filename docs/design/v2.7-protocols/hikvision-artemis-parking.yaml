@@ -1,0 +1,204 @@
+schema:
+  version: 1
+
+definition:
+  id: hikvision-artemis-parking
+  revision: 1
+  authProfile: hikvision-artemis-parking-aksk-v1
+
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/hikvision-artemis-parking/access-key
+    apiId: hikvision-artemis-parking
+  secretKey:
+    type: secret
+    valueRef: secret/hikvision-artemis-parking/secret-key
+    apiId: hikvision-artemis-parking
+
+variables:
+  baseUrl:
+    type: string
+    scope: EXECUTION
+  httpMethod:
+    type: string
+    scope: GLOBAL
+    value: "POST"
+  uriPath:
+    type: string
+    scope: GLOBAL
+    value: "/artemis/api/pms/v1/park/remainSpaceNum"
+  accept:
+    type: string
+    scope: GLOBAL
+    value: "*/*"
+  contentType:
+    type: string
+    scope: GLOBAL
+    value: "application/json;charset=UTF-8"
+  bodyJson:
+    type: string
+    scope: EXECUTION
+  signatureHeaders:
+    type: string
+    scope: GLOBAL
+    value: "X-Ca-Key,X-Ca-Nonce,X-Ca-Timestamp"
+  timestamp:
+    type: string
+    scope: EXECUTION
+  nonce:
+    type: string
+    scope: EXECUTION
+  contentMd5:
+    type: string
+    scope: EXECUTION
+  accessKey:
+    type: secret
+    scope: EXECUTION
+  signature:
+    type: string
+    scope: FLOW
+  signed:
+    type: boolean
+    scope: FLOW
+    value: false
+
+limits:
+  maxAuthAttempts: 0
+  maxAuthDepth: 0
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+
+requests:
+  queryParking:
+    method: POST
+    url: "{execution.baseUrl}{global.uriPath}"
+    headers:
+      Accept: "{global.accept}"
+      Content-Type: "{global.contentType}"
+      Content-MD5: "{execution.contentMd5}"
+      X-Ca-Key: "{execution.accessKey}"
+      X-Ca-Nonce: "{execution.nonce}"
+      X-Ca-Timestamp: "{execution.timestamp}"
+      X-Ca-Signature: "{flow.signature}"
+      X-Ca-Signature-Headers: "{global.signatureHeaders}"
+    body:
+      pipeline: wireBody
+    replay:
+      replayability: UNKNOWN
+      allowAutomaticReplay: false
+      maxAttempts: 1
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  wireBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.bodyJson }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+
+  bodyContentMd5:
+    nodes:
+      - id: canonical
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.bodyJson }
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hasher
+        type: hasher.md5
+        config:
+          encoding: base64
+        ports:
+          in: { name: in, type: bytes, required: true }
+          out: { name: md5, type: string }
+    edges:
+      - from: canonical.out
+        to: hasher.in
+
+  stringToSignHmac:
+    nodes:
+      - id: envelope
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: global.httpMethod }
+            - { value: "\n" }
+            - { var: global.accept }
+            - { value: "\n" }
+            - { var: execution.contentMd5 }
+            - { value: "\n" }
+            - { var: global.contentType }
+            - { value: "\nX-Ca-Key:" }
+            - { secretRef: accessKey }
+            - { value: "\nX-Ca-Nonce:" }
+            - { var: execution.nonce }
+            - { value: "\nX-Ca-Timestamp:" }
+            - { var: execution.timestamp }
+            - { value: "\n" }
+            - { var: global.uriPath }
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hmac
+        type: signer.hmac-sha256
+        config:
+          encoding: base64
+        ports:
+          in: { name: canonical, type: bytes, required: true }
+          key: { name: key, type: secret, required: true }
+          out: { name: signature, type: string }
+    edges:
+      - from: envelope.out
+        to: hmac.in
+      - from:
+          secretRef: secretKey
+        to: hmac.key
+        sink: HMAC
+
+flows:
+  business:
+    steps:
+      - id: stamp
+        assign:
+          execution.timestamp: { now: epochMillis }
+      - id: nonce
+        assign:
+          execution.nonce: { generate: nonce }
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: digestBody
+        pipeline: bodyContentMd5
+        output:
+          execution.contentMd5: hasher.out
+      - id: sign
+        pipeline: stringToSignHmac
+        output:
+          flow.signature: hmac.out
+      - id: markSigned
+        assign:
+          flow.signed: true
+      - id: queryParking
+        request: queryParking
+        pipeline: identity
+        transitions:
+          - when:
+              status: 200
+            action: SUCCESS

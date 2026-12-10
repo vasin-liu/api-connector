@@ -289,7 +289,7 @@ class ArtemisHostSimulatorTest {
                 TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - started));
     }
 
-    private static String mismatch(Capture request) {
+    static String mismatch(Capture request) {
         if (!request.method().equals("POST") || request.query() != null) {
             return "request target mismatch";
         }
@@ -333,7 +333,7 @@ class ArtemisHostSimulatorTest {
         }
     }
 
-    private record Capture(String method, String path, String query, String body,
+    record Capture(String method, String path, String query, String body,
                            Map<String, List<String>> headers) {
         String header(String name) {
             return headers.entrySet().stream().filter(entry -> entry.getKey().equalsIgnoreCase(name))
