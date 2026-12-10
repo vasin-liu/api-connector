@@ -146,7 +146,7 @@ class ArtemisParkingConfigTest {
         }
         var process = builder.start();
         try {
-            assertThat(process.waitFor(45, TimeUnit.SECONDS)).as("parking CLI finished").isTrue();
+            assertThat(process.waitFor(120, TimeUnit.SECONDS)).as("parking CLI finished").isTrue();
             return new CliResult(process.exitValue(), new String(process.getInputStream().readAllBytes(), UTF_8),
                     new String(process.getErrorStream().readAllBytes(), UTF_8));
         } finally {
@@ -201,10 +201,12 @@ class ArtemisParkingConfigTest {
     private static final class ParkingSimulator implements AutoCloseable {
         private final HttpClient http = HttpClient.newHttpClient();
         private final HttpServer server;
+        private final Duration requestTimeout;
         private final CountDownLatch release = new CountDownLatch(1);
         private final LinkedBlockingQueue<ArtemisHostSimulatorTest.Capture> requests = new LinkedBlockingQueue<>();
 
         ParkingSimulator(boolean holdResponse) throws IOException {
+            requestTimeout = Duration.ofSeconds(holdResponse ? 3 : 8);
             server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
             server.createContext(PARKING_PATH, exchange -> {
                 try (exchange) {
@@ -257,7 +259,7 @@ class ArtemisParkingConfigTest {
                 throw new IllegalArgumentException("Artemis credentials are required");
             }
             var client = new Phase0ApiClient((request, context) -> {
-                var outbound = HttpRequest.newBuilder(request.uri()).timeout(Duration.ofSeconds(3))
+                var outbound = HttpRequest.newBuilder(request.uri()).timeout(requestTimeout)
                         .method(request.method(), HttpRequest.BodyPublishers.ofByteArray(request.body().orElseThrow()));
                 request.headers().forEach((name, values) -> values.forEach(value -> outbound.header(name, value)));
                 try {

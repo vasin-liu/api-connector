@@ -34,7 +34,7 @@ public final class ArtemisParkingCli {
     private static final String API = "hikvision-artemis-parking";
     private static final String ACCESS_KEY_ENV = "ARTEMIS_ACCESS_KEY";
     private static final String SECRET_KEY_ENV = "ARTEMIS_SECRET_KEY";
-    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(3);
+    private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(8);
 
     private ArtemisParkingCli() {}
 

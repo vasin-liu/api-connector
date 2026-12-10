@@ -31,7 +31,7 @@ java -cp $parkingClasspath com.suntek.apiconnector.runtime.example.ArtemisParkin
   docs/design/v2.7-protocols/hikvision-artemis-parking.yaml http://127.0.0.1:8080 park-first
 ```
 
-本页顶部的 Maven 验收命令会自动启动本地模拟器和独立 Java 进程。成功时 stdout 输出一行 JSON，包含 `parkSyscode` 和 `leftPlace`。失败时 stderr 只输出错误类别。
+本页顶部的 Maven 验收命令会自动启动本地模拟器和独立 Java 进程。成功时 stdout 输出一行 JSON，包含 `parkSyscode` 和 `leftPlace`。失败时 stderr 只输出错误类别。CLI 的 HTTP 请求超时为 8 秒，受定义中的执行期限约束。响应结果未知时不自动重放。
 
 | 退出码 | 结果 |
 | --- | --- |
