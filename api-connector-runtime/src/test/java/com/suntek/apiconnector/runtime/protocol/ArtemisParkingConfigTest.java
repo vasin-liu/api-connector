@@ -10,6 +10,7 @@ import com.suntek.apiconnector.core.jsonpath.RestrictedJsonPath;
 import com.suntek.apiconnector.core.jsonpath.RestrictedJsonPath.JsonSelect;
 import com.suntek.apiconnector.core.value.DataValue;
 import com.suntek.apiconnector.runtime.client.Phase0ApiClient;
+import com.suntek.apiconnector.runtime.example.ArtemisParkingCli;
 import com.suntek.apiconnector.runtime.pipeline.JsonBytes;
 import com.suntek.apiconnector.transport.RawHttpResponse;
 import org.junit.jupiter.api.Test;
@@ -40,6 +41,8 @@ class ArtemisParkingConfigTest {
     private static final String ACCESS_KEY_REF = "secret/" + API + "/access-key";
     private static final String SECRET_KEY_REF = "secret/" + API + "/secret-key";
     private static final String ESCAPED_PARKING_ID = "park-\"second";
+    private static final Path DEFINITION = Path.of("..", "docs", "design", "v2.7-protocols",
+            "hikvision-artemis-parking.yaml");
 
     @Test
     void publishedDefinitionQueriesTwoParkingIds() throws Exception {
@@ -86,6 +89,89 @@ class ArtemisParkingConfigTest {
             assertThat(simulator.requests.size()).isEqualTo(1);
         }
     }
+
+    @Test
+    void cliLoadsOneDefinitionForTwoParkingIds() throws Exception {
+        try (var simulator = new ParkingSimulator(false)) {
+            assertCliParking(cli(simulator.baseUrl(), "park-first", SECRET_KEY), "park-first", 17);
+            assertCliParking(cli(simulator.baseUrl(), ESCAPED_PARKING_ID, SECRET_KEY), ESCAPED_PARKING_ID, 8);
+            assertThat(simulator.requests.size()).isEqualTo(2);
+        }
+    }
+
+    @Test
+    void cliFailsBeforeSendWhenArgumentsOrCredentialsAreMissing() throws Exception {
+        try (var simulator = new ParkingSimulator(false)) {
+            assertCliFailure(cli(simulator.baseUrl(), null, SECRET_KEY), 2, "Usage:");
+            assertCliFailure(cli(simulator.baseUrl(), "park-first", null), 2, "Usage:");
+            assertThat(simulator.requests.size()).isZero();
+        }
+    }
+
+    @Test
+    void cliReportsRejectedSignatureAndOtherFailures() throws Exception {
+        try (var simulator = new ParkingSimulator(false)) {
+            var rejection = cli(simulator.baseUrl(), "park-first", "incorrect-secret");
+            assertCliFailure(rejection, 3, "rejected request authorization");
+            assertThat(rejection.stderr()).doesNotContain(simulator.requests.remove().header("X-Ca-Signature"));
+            assertCliFailure(cli(simulator.baseUrl(), "unknown-park", SECRET_KEY), 1, "request failed");
+            assertCliFailure(cli(simulator.baseUrl(), "invalid-response", SECRET_KEY), 1, "Invalid Artemis parking response");
+            assertThat(simulator.requests.size()).isEqualTo(2);
+        }
+    }
+
+    @Test
+    void cliReportsUnknownOutcomeWithoutReplay() throws Exception {
+        try (var simulator = new ParkingSimulator(true)) {
+            assertCliFailure(cli(simulator.baseUrl(), "park-first", SECRET_KEY), 4, "outcome unknown");
+            assertThat(simulator.requests.size()).isEqualTo(1);
+        }
+    }
+
+    private static CliResult cli(String gateway, String parkingId, String secret) throws Exception {
+        var javaExecutable = Path.of(System.getProperty("java.home"), "bin", "java").toString();
+        var command = new java.util.ArrayList<>(java.util.List.of(javaExecutable, "-cp",
+                System.getProperty("surefire.test.class.path", System.getProperty("java.class.path")),
+                ArtemisParkingCli.class.getName(), DEFINITION.toAbsolutePath().normalize().toString(), gateway));
+        if (parkingId != null) {
+            // Windows process arguments need an escaped embedded quote.
+            command.add(java.io.File.separatorChar == '\\' ? parkingId.replace("\"", "\\\"") : parkingId);
+        }
+        var builder = new ProcessBuilder(command);
+        builder.environment().put("ARTEMIS_ACCESS_KEY", ACCESS_KEY);
+        if (secret == null) {
+            builder.environment().remove("ARTEMIS_SECRET_KEY");
+        } else {
+            builder.environment().put("ARTEMIS_SECRET_KEY", secret);
+        }
+        var process = builder.start();
+        try {
+            assertThat(process.waitFor(45, TimeUnit.SECONDS)).as("parking CLI finished").isTrue();
+            return new CliResult(process.exitValue(), new String(process.getInputStream().readAllBytes(), UTF_8),
+                    new String(process.getErrorStream().readAllBytes(), UTF_8));
+        } finally {
+            if (process.isAlive()) {
+                process.destroyForcibly();
+            }
+        }
+    }
+
+    private static void assertCliParking(CliResult result, String parkingId, int count) {
+        assertThat(result.exitCode()).as("stderr: %s", result.stderr()).isZero();
+        assertThat(result.stderr()).isEmpty();
+        assertThat(RestrictedJsonPath.select(result.stdout(), "$.parkSyscode")).isEqualTo(JsonSelect.found(parkingId));
+        var available = (JsonSelect.Found) RestrictedJsonPath.select(result.stdout(), "$.leftPlace");
+        assertThat(((Number) available.value()).intValue()).isEqualTo(count);
+    }
+
+    private static void assertCliFailure(CliResult result, int code, String diagnostic) {
+        assertThat(result.exitCode()).as("stderr: %s", result.stderr()).isEqualTo(code);
+        assertThat(result.stdout()).isEmpty();
+        assertThat(result.stderr()).contains(diagnostic)
+                .doesNotContain(ACCESS_KEY, SECRET_KEY, "incorrect-secret", "POST\n*/*");
+    }
+
+    private record CliResult(int exitCode, String stdout, String stderr) {}
 
     private static ExecutionResult execute(Phase0ApiClient client, String baseUrl, String parkingId) throws Exception {
         if (baseUrl.isBlank()) {
@@ -144,6 +230,7 @@ class ArtemisParkingConfigTest {
                                 "{\"code\":\"0\",\"data\":[{\"parkSyscode\":\"park-first\",\"leftPlace\":17}]}";
                         case JsonSelect.Found(var value) when ESCAPED_PARKING_ID.equals(value) ->
                                 "{\"code\":\"0\",\"data\":[{\"parkSyscode\":\"park-\\\"second\",\"leftPlace\":8}]}";
+                        case JsonSelect.Found(var value) when "invalid-response".equals(value) -> "{";
                         default -> null;
                     };
                     if (response == null) {
@@ -186,8 +273,7 @@ class ArtemisParkingConfigTest {
             });
             client.secrets().put(ACCESS_KEY_REF, ACCESS_KEY);
             client.secrets().put(SECRET_KEY_REF, secret);
-            client.loadPublished(Files.readString(Path.of("..", "docs", "design", "v2.7-protocols",
-                    "hikvision-artemis-parking.yaml")));
+            client.loadPublished(Files.readString(DEFINITION));
             return client;
         }
 

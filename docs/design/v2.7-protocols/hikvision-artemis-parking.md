@@ -13,3 +13,31 @@ mvn -pl api-connector-runtime -am '-Dtest=ArtemisParkingConfigTest' '-Dsurefire.
 验收覆盖两个停车场编号，其中一个包含引号。试点入口在装载定义前要求显式提供签名密钥，在执行前检查网关基址，缺失时零发送。显式检查适用于试点入口，因为 Phase 0 客户端会为未设置的凭据填入测试默认值。验签失败返回 HTTP 401 和脱敏诊断。响应超时返回 `UNKNOWN_OUTCOME`，模拟器只收到一次请求。
 
 真实网关仍需抽验 HTTPS 证书链、网关验签和 `Content-MD5` 兼容性。
+
+## 独立命令行示例
+
+在仓库根目录用 JDK 21 构建示例，并生成运行时依赖类路径。
+
+```powershell
+mvn -pl api-connector-runtime -am '-DskipTests' install
+mvn -f api-connector-runtime/pom.xml dependency:build-classpath '-DincludeScope=runtime' '-Dmdep.outputFile=target/parking-classpath.txt'
+$parkingDependencies = (Get-Content api-connector-runtime/target/parking-classpath.txt -Raw).Trim()
+$parkingClasspath = "api-connector-runtime/target/classes$([IO.Path]::PathSeparator)$parkingDependencies"
+```
+
+在进程环境中设置 `ARTEMIS_ACCESS_KEY` 和 `ARTEMIS_SECRET_KEY`。例如，模拟器在 `127.0.0.1:8080` 监听时：
+
+```powershell
+java -cp $parkingClasspath com.suntek.apiconnector.runtime.example.ArtemisParkingCli `
+  docs/design/v2.7-protocols/hikvision-artemis-parking.yaml http://127.0.0.1:8080 park-first
+```
+
+本页顶部的 Maven 验收命令会自动启动本地模拟器和独立 Java 进程。成功时 stdout 输出一行 JSON，包含 `parkSyscode` 和 `leftPlace`。失败时 stderr 只输出错误类别。
+
+| 退出码 | 结果 |
+| --- | --- |
+| 0 | 查询成功 |
+| 1 | 其他执行错误或业务响应无法解析 |
+| 2 | 参数、定义或凭据配置错误 |
+| 3 | 网关返回 401 或 403 |
+| 4 | 超时后结果未知 |
