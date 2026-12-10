@@ -19,8 +19,7 @@ mvn -pl api-connector-runtime -am '-Dtest=ArtemisParkingConfigTest' '-Dsurefire.
 在仓库根目录用 JDK 21 构建示例，并生成运行时依赖类路径。
 
 ```powershell
-mvn -pl api-connector-runtime -am '-DskipTests' install
-mvn -f api-connector-runtime/pom.xml dependency:build-classpath '-DincludeScope=runtime' '-Dmdep.outputFile=target/parking-classpath.txt'
+mvn -pl api-connector-runtime -am '-DskipTests' package dependency:build-classpath '-DincludeScope=runtime' '-Dmdep.outputFile=target/parking-classpath.txt'
 $parkingDependencies = (Get-Content api-connector-runtime/target/parking-classpath.txt -Raw).Trim()
 $parkingClasspath = "api-connector-runtime/target/classes$([IO.Path]::PathSeparator)$parkingDependencies"
 ```
