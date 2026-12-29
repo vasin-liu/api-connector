@@ -1,0 +1,71 @@
+schema: { version: 1 }
+definition:
+  id: trafficmeiya.kakouList
+  revision: 1
+  authProfile: traffic-key-check
+credentials:
+  trafficApp: { type: secret, valueRef: secret/trafficmeiya/app, apiId: trafficmeiya.kakouList }
+variables:
+  zylx: { type: string, scope: EXECUTION }
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  trafficApp: { type: secret, scope: EXECUTION }
+  token: { type: secret, scope: SESSION }
+session: { ttl: 30m, loginBeforeBusiness: true, failureCooldown: 5s }
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 16, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  login:
+    method: GET
+    url: "{execution.baseUrl}/trafficSystem/checkKey/keyCheck"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      keyWords: { secretVar: execution.trafficApp, sink: QUERY }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+  read:
+    method: GET
+    url: "{execution.baseUrl}/trafficBusinessApi/buizzq/getResources"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      KEY-USERTOKEN: { secretVar: session.token, sink: HEADER }
+    query:
+      zylx: { template: "{execution.zylx}", includeEmpty: true }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS
+  authentication:
+    steps:
+      - id: user
+        assign:
+          execution.trafficApp: { credential: trafficApp.value }
+      - id: login
+        request: login
+        pipeline: identity
+        transitions:
+          - when:
+              all:
+                - status: 200
+                - jsonpath: { path: $.ok, equals: true }
+            action: CONTINUE
+          - when: { status: { from: 100, to: 599 } }
+            action: FAIL
+            session: AUTH_FAILED
+      - id: storeToken
+        extract:
+          from: { jsonpath: $.token, as: secret }
+          to: session.token
+        onCommit: { sessionStatus: VALID, generation: increment }

@@ -65,7 +65,11 @@ The built-in sorted-query canonicalizer SHALL accept encoding `none` or `rfc3986
 - **THEN** validation fails and the definition is not compiled
 
 ### Requirement: HMAC-SHA256 encoding is configurable
-The built-in `signer.hmac-sha256` node SHALL accept `config.encoding` `hex`, `hex-upper`, or `base64`. Omitted encoding MUST behave as `hex`: lowercase hexadecimal digest (existing Gaode / IDPS YAML binds this output). `hex-upper` MUST emit the **uppercase** hexadecimal digest of the same raw HMAC-SHA256 bytes. `base64` MUST emit the HMAC-SHA256 digest as RFC 4648 Base64 with no line wrap, using UTF-8 key and message bytes. The node output port remains a **string**. The lowercase hex binding (`hmac.hex`) MUST stay lowercase; `hex-upper` MUST NOT write onto it. Flow MUST NOT HMAC. An encoding value other than `hex`, `hex-upper`, or `base64` MUST fail validation. A definition MUST NOT introduce a vendor signer type to obtain Base64 or uppercase HMAC.
+The built-in `signer.hmac-sha256` node SHALL accept `config.encoding` `hex`, `hex-upper`, or `base64`.
+
+#### Scenario: A pipeline uses signer.hmac-sha256
+- **WHEN** a pipeline uses signer.hmac-sha256
+- **THEN** Omitted encoding MUST behave as `hex`: lowercase hexadecimal digest (existing Gaode / IDPS YAML binds this output). `hex-upper` MUST emit the **uppercase** hexadecimal digest of the same raw HMAC-SHA256 bytes. `base64` MUST emit the HMAC-SHA256 digest as RFC 4648 Base64 with no line wrap, using UTF-8 key and message bytes. The node output port remains a **string**. The lowercase hex binding (`hmac.hex`) MUST stay lowercase; `hex-upper` MUST NOT write onto it. Flow MUST NOT HMAC. An encoding value other than `hex`, `hex-upper`, or `base64` MUST fail validation. A definition MUST NOT introduce a vendor signer type to obtain Base64 or uppercase HMAC.
 
 #### Scenario: Default hex keeps Gaode and IDPS
 - **WHEN** an HMAC node omits encoding or sets `hex` over UTF-8 key and message bytes
@@ -88,7 +92,11 @@ The built-in `signer.hmac-sha256` node SHALL accept `config.encoding` `hex`, `he
 - **THEN** compile fails with an unknown-node validation code and zero HTTP
 
 ### Requirement: Built-in hasher.md5 digests pipeline byte inputs
-The built-in pipeline catalog SHALL include `hasher.md5`. The node MUST accept a single **bytes** input port, compute MD5 over those bytes, and emit a **string**. `config.encoding` SHALL be `hex`, `hex-upper`, or `base64`. Omitted encoding MUST behave as `hex`: **lowercase** hexadecimal digest (existing DaHua YAML). `hex-upper` MUST emit the **uppercase** hexadecimal digest of the raw MD5 bytes. `base64` MUST emit RFC 4648 Base64 of the raw MD5 digest with no line wrap (HTTP `Content-MD5` form). Hashing MUST run inside Pipeline, not Flow. String or secret material MUST be converted to bytes by a prior pipeline node (for example `canonicalizer.concat`) before entering `hasher.md5`. The lowercase hex binding (`hasher.hex`) MUST stay lowercase; `hex-upper` MUST NOT write onto it. An unknown hasher type MUST fail validation. An encoding value other than `hex`, `hex-upper`, or `base64` MUST fail validation. A type edge of `secret` or `string` directly into `hasher.md5.in` MUST fail compile.
+The built-in pipeline catalog SHALL include `hasher.md5`.
+
+#### Scenario: A pipeline uses hasher.md5
+- **WHEN** a pipeline uses hasher.md5
+- **THEN** The node MUST accept a single **bytes** input port, compute MD5 over those bytes, and emit a **string**. `config.encoding` SHALL be `hex`, `hex-upper`, or `base64`. Omitted encoding MUST behave as `hex`: **lowercase** hexadecimal digest (existing DaHua YAML). `hex-upper` MUST emit the **uppercase** hexadecimal digest of the raw MD5 bytes. `base64` MUST emit RFC 4648 Base64 of the raw MD5 digest with no line wrap (HTTP `Content-MD5` form). Hashing MUST run inside Pipeline, not Flow. String or secret material MUST be converted to bytes by a prior pipeline node (for example `canonicalizer.concat`) before entering `hasher.md5`. The lowercase hex binding (`hasher.hex`) MUST stay lowercase; `hex-upper` MUST NOT write onto it. An unknown hasher type MUST fail validation. An encoding value other than `hex`, `hex-upper`, or `base64` MUST fail validation. A type edge of `secret` or `string` directly into `hasher.md5.in` MUST fail compile.
 
 #### Scenario: Concat bytes hash to lowercase hex
 - **WHEN** a pipeline connects concat output bytes to `hasher.md5.in` and executes with omitted encoding or `hex`
@@ -115,7 +123,11 @@ The built-in pipeline catalog SHALL include `hasher.md5`. The node MUST accept a
 - **THEN** validation fails and the definition is not compiled
 
 ### Requirement: Secret material for hashing uses HASH sink on concat
-A `secretRef` part on the concat that directly feeds `hasher.md5` SHALL declare sink `HASH`. The compiler or sink policy MUST reject `HMAC`, `AUTHORIZATION`, `BODY`, or missing sink when the secret is admitted on that hasher feeder. A secret admitted with sink `BODY` on a different concat, whose output bytes are then consumed as an opaque part, is not a hash admission. Intermediate hex digests MAY be ordinary strings for later concat/hasher steps. Username and password used in nested MD5 SHALL both enter via HASH-sunk `secretRef` parts — not via revealing a secret variable through generic string interpolation.
+A `secretRef` part on the concat that directly feeds `hasher.md5` SHALL declare sink `HASH`.
+
+#### Scenario: A hash input includes a secret reference
+- **WHEN** a hash input includes a secret reference
+- **THEN** The compiler or sink policy MUST reject `HMAC`, `AUTHORIZATION`, `BODY`, or missing sink when the secret is admitted on that hasher feeder. A secret admitted with sink `BODY` on a different concat, whose output bytes are then consumed as an opaque part, is not a hash admission. Intermediate hex digests MAY be ordinary strings for later concat/hasher steps. Username and password used in nested MD5 SHALL both enter via HASH-sunk `secretRef` parts — not via revealing a secret variable through generic string interpolation.
 
 #### Scenario: HASH sink on concat then hasher is allowed
 - **WHEN** password and username secrets are concat parts with sink `HASH` for their own api id and the concat bytes feed `hasher.md5`

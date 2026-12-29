@@ -1,0 +1,30 @@
+[
+  {
+    "method": "POST",
+    "path": "/hpgovsms/sendSMS",
+    "instance": "HP_SMS",
+    "id": "hpgovsms.send",
+    "protocol": "/hpgovsms/send.yaml",
+    "parameters": [
+      {
+        "name": "phoneNo",
+        "variable": "phoneNo",
+        "source": "POST_QUERY"
+      },
+      {
+        "name": "content",
+        "variable": "content",
+        "source": "POST_QUERY"
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "0"
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": "$boolean"
+  }
+]

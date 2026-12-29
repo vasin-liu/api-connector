@@ -1,0 +1,145 @@
+[
+  {
+    "method": "GET",
+    "id": "mapread.queryCrossingEventStat",
+    "path": "/traffic/crossing/queryCrossingEventStat",
+    "instance": "CROSSING",
+    "protocol": "/mapread/queryCrossingEventStat.yaml",
+    "parameters": [
+      {
+        "name": "crossingCode",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": false,
+      "shape": "EVENT_STAT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "total": true,
+      "crossingEventVoList": [
+        {
+          "count": true,
+          "eventType": true,
+          "eventTypeName": true,
+          "eventTypeDesc": true,
+          "rate": true,
+          "allFlowRate": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/OpDesc",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "mapread.queryCrossingEventTop",
+    "path": "/traffic/crossing/queryCrossingEventTop",
+    "instance": "CROSSING",
+    "protocol": "/mapread/queryCrossingEventTop.yaml",
+    "parameters": [
+      {
+        "name": "topN",
+        "variable": "topN",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": false,
+      "shape": "EVENT_TOP",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "count": true,
+      "crossingCode": true,
+      "crossingName": true
+    },
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/OpDesc",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "mapread.queryLatestCrossingEvent",
+    "path": "/traffic/crossing/queryLatestCrossingEvent",
+    "instance": "CROSSING",
+    "protocol": "/mapread/queryLatestCrossingEvent.yaml",
+    "parameters": [
+      {
+        "name": "pageNo",
+        "variable": "pageNo",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "10"
+        }
+      },
+      {
+        "name": "crossingCode",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": false,
+      "shape": "EVENT_PAGE",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "address": true,
+      "eventTime": true,
+      "eventType": true,
+      "eventTypeName": true,
+      "latitude": true,
+      "imageUrl": true,
+      "longitude": true,
+      "videoUrl": true,
+      "id": true
+    },
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/OpDesc",
+      "data": "/Data"
+    }
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "method": "POST",
+    "instance": "CHANGCHUN",
+    "id": "changchun.crossInfo",
+    "path": "/changchun/roadnet/crossInfo/query",
+    "protocol": "/changchun/crossInfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "crossIds": "$string"
+    },
+    "projection": [
+      {
+        "crossId": true,
+        "crossName": true,
+        "centerLocation": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/data"
+    }
+  }
+]

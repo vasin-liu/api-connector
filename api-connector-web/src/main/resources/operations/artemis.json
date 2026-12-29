@@ -1,0 +1,43 @@
+[
+  {
+    "method": "POST",
+    "path": "/hikvision/park/remainSpaceNum",
+    "instance": "HIKVISION_PARK",
+    "id": "hikvision-artemis-parking",
+    "protocol": "/hikvision-artemis-parking.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson",
+        "fields": [
+          "parkSyscode"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "parkSyscode": true,
+        "parkName": true,
+        "parentParkSyscode": true,
+        "totalPlace": true,
+        "totalPermPlace": true,
+        "totalReservePlace": true,
+        "leftPlace": true,
+        "leftPermPlace": true,
+        "leftReservePlace": true,
+        "useRate": true
+      }
+    ]
+  }
+]

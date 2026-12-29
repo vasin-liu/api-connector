@@ -1,0 +1,93 @@
+[
+  {
+    "method": "GET",
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result"
+    },
+    "path": "/map/suggestion",
+    "instance": "BAIDU_MAP",
+    "id": "baidu-map.suggestion",
+    "protocol": "/baidu-map-suggestion.yaml",
+    "parameters": [
+      {
+        "name": "query",
+        "variable": "query",
+        "label": "查询地址"
+      },
+      {
+        "name": "region",
+        "variable": "region",
+        "label": "区域"
+      }
+    ],
+    "projection": [
+      {
+        "name": true,
+        "location": true,
+        "uid": true,
+        "province": true,
+        "city": true,
+        "district": true,
+        "business": true,
+        "cityid": true,
+        "tag": true,
+        "address": true,
+        "children": true,
+        "adcode": true
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result"
+    },
+    "path": "/map/driving",
+    "instance": "BAIDU_MAP",
+    "id": "baidu-map.driving",
+    "protocol": "/baidu-map-driving.yaml",
+    "parameters": [
+      {
+        "name": "origin",
+        "variable": "origin",
+        "label": "起始坐标"
+      },
+      {
+        "name": "destination",
+        "variable": "destination",
+        "label": "目的坐标"
+      }
+    ],
+    "projection": {
+      "origin": {
+        "lng": true,
+        "lat": true
+      },
+      "destination": {
+        "lng": true,
+        "lat": true
+      },
+      "routes": [
+        {
+          "route_md5": true,
+          "distance": true,
+          "duration": true,
+          "traffic_condition": true,
+          "toll": true,
+          "restriction_info": true,
+          "steps": true
+        }
+      ]
+    }
+  }
+]

@@ -24,7 +24,11 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +39,47 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.assertj.core.api.Assertions.assertThat;
 
 class SessionAuthMockBTest {
+
+    @Test
+    void delayedChallengeReusesCompletedRefreshWithoutReplacingCookies() {
+        var sessions = new SessionCoordinator();
+        var key = new SessionKey("mock-b", "1", "password-login", "account");
+        sessions.seedValid(key, 11, Map.of());
+        var cookies = sessions.cookies(key.lookupKey());
+        assertThat(sessions.acquireAfter(key, 10, false).role()).isEqualTo(AuthLease.Role.WAITER);
+        assertThat(sessions.acquireAfter(key, 11, false).role()).isEqualTo(AuthLease.Role.OWNER);
+        assertThat(sessions.cookies(key.lookupKey())).isSameAs(cookies);
+    }
+
+    @Test
+    void eagerLoginReusesTokenUntilExactVendorExpiry() throws Exception {
+        AtomicInteger seconds = new AtomicInteger();
+        Clock clock = new Clock() {
+            @Override public ZoneId getZone() { return ZoneOffset.UTC; }
+            @Override public Clock withZone(ZoneId zone) { return Clock.fixed(instant(), zone); }
+            @Override public Instant instant() { return Instant.ofEpochSecond(seconds.get()); }
+        };
+        AtomicInteger logins = new AtomicInteger();
+        FakeTransport transport = new FakeTransport().route(request -> {
+            if (request.uri().getPath().endsWith("/login")) {
+                return json(200, "{\"token\":\"t" + logins.incrementAndGet() + "\",\"seconds\":10}");
+            }
+            return json(200, "{}");
+        });
+        Phase0ApiClient client = new Phase0ApiClient(
+                new com.suntek.apiconnector.runtime.registry.InMemoryDefinitionRegistry(),
+                transport, new SessionCoordinator(clock), clock);
+        client.loadPublished(mockB().replace("ttl: 30m", "loginBeforeBusiness: true\n  ttlSecondsPath: $.seconds"));
+        for (int at : List.of(0, 9, 10)) {
+            seconds.set(at);
+            var result = await(client.execute(command("mock-b")));
+            assertThat(result.outcome()).isEqualTo(StepOutcomeType.SUCCESS);
+            assertThat(result.session().orElseThrow().expiresAt()).isEqualTo(Instant.ofEpochSecond(at == 10 ? 20 : 10));
+        }
+        assertThat(logins.get()).isEqualTo(2);
+        assertThat(transport.invocations()).extracting(SessionAuthMockBTest::authorization)
+                .containsExactly("", "Bearer t1", "Bearer t1", "", "Bearer t2");
+    }
 
     @Test
     void mockBCompilesWithoutPipelineGraph() {

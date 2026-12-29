@@ -1,0 +1,370 @@
+[
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/getIndexByCoordinates",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.getIndexByCoordinates",
+    "protocol": "/gaode/getIndexByCoordinates.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/point",
+        "variable": "point",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/endPoint",
+        "variable": "endPoint",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/direction",
+        "variable": "direction",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/geo",
+        "variable": "geo",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/contains",
+        "variable": "contains",
+        "source": "JSON_BOOLEAN"
+      },
+      {
+        "name": "/roadName",
+        "variable": "roadName",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "adcode": true,
+        "description": true,
+        "geo": true,
+        "roadId": true,
+        "name": true,
+        "totalLength": true,
+        "distance": true,
+        "majorRoadClass": true,
+        "type": 2
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "alternateMessage": "/errmsg",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/areaInterIndexRankD",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.areaInterIndexRankD",
+    "protocol": "/gaode/areaInterIndexRankD.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/hh",
+        "variable": "hh",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/idxState",
+        "variable": "idxState",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/losType",
+        "variable": "losType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/confiidence",
+        "variable": "confiidence",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interName",
+        "variable": "interName",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interOrder",
+        "variable": "interOrder",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/pageNum",
+        "variable": "pageNum",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageSize",
+        "variable": "pageSize",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/isOnlyTotalCount",
+        "variable": "isOnlyTotalCount",
+        "source": "JSON_BOOLEAN"
+      }
+    ],
+    "projection": {
+      "currentPage": true,
+      "totalSize": true,
+      "totalPage": true,
+      "list": [
+        {
+          "interId": true,
+          "fRid": true,
+          "turnDirNo": true,
+          "hh": true,
+          "timespan": true,
+          "queueLen": true,
+          "stopTimes": true,
+          "delayIndex": true,
+          "avgSpeed": true,
+          "idxState": true,
+          "los": true,
+          "confidence": true,
+          "interName": true,
+          "ds": true,
+          "adcode": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "alternateMessage": "/errmsg",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/customAreaRouDistributeList",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.customAreaRouDistributeList",
+    "protocol": "/gaode/customAreaRouDistributeList.yaml",
+    "parameters": [
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      },
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/fromOrTo",
+        "variable": "fromOrTo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/customAreaId",
+        "variable": "customAreaId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/arriveTimeLevel",
+        "variable": "arriveTimeLevel",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/objIds",
+        "variable": "objIds",
+        "source": "JSON_STRING_LIST"
+      },
+      {
+        "name": "/isAggregate",
+        "variable": "isAggregate",
+        "source": "JSON_BOOLEAN"
+      }
+    ],
+    "projection": {
+      "objId": true,
+      "objName": true,
+      "objGeo": true,
+      "routeTypeRatios": {
+        "type": true,
+        "ratio": true,
+        "dt": true
+      }
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "alternateMessage": "/errmsg",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/state/driving",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.stateDriving",
+    "protocol": "/gaode/stateDriving.yaml",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/origin",
+        "variable": "origin",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/destination",
+        "variable": "destination",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/showFields",
+        "variable": "show_fields",
+        "source": "JSON_STRING",
+        "label": "showFields"
+      },
+      {
+        "name": "/data/waypoints",
+        "variable": "waypoints",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/strategy",
+        "variable": "strategy",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/data/originType",
+        "variable": "origin_type",
+        "source": "JSON_INTEGER",
+        "label": "originType"
+      }
+    ],
+    "projection": {
+      "status": true,
+      "info": true,
+      "infocode": true,
+      "count": true,
+      "route": {
+        "origin": true,
+        "destination": true,
+        "paths": [
+          {
+            "distance": true,
+            "restriction": true,
+            "steps": [
+              {
+                "instruction": true,
+                "orientation": true,
+                "roadName": "road_name",
+                "stepDistance": "step_distance"
+              }
+            ],
+            "cost": {
+              "duration": true,
+              "tolls": true,
+              "tollDistance": "toll_distance",
+              "tollRoad": "toll_road",
+              "taxiFee": "taxi_fee",
+              "trafficLights": "traffic_lights"
+            },
+            "tmcs": [
+              {
+                "tmcStatus": "tmc_status",
+                "tmcDistance": "tmc_distance",
+                "tmcPolyline": "tmc_polyline"
+              }
+            ],
+            "navi": [
+              {
+                "action": true,
+                "assistantAction": "assistant_action"
+              }
+            ],
+            "cities": [
+              {
+                "adcode": true,
+                "citycode": true,
+                "city": true,
+                "district": true
+              }
+            ],
+            "polyline": true
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "alternateMessage": "/errmsg",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": true
+    }
+  }
+]

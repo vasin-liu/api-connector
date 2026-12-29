@@ -1,0 +1,1032 @@
+[
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/customAreaFromOrToObjList",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.customAreaFromOrToObjList",
+    "protocol": "/gaode/customAreaFromOrToObjList.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/customAreaId",
+        "variable": "customAreaId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/fromOrTo",
+        "variable": "fromOrTo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/arriveTimeLevel",
+        "variable": "arriveTimeLevel",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageNo",
+        "variable": "pageNo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageSize",
+        "variable": "pageSize",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "objType": true,
+          "objId": true,
+          "objName": true,
+          "objGeo": true,
+          "wish": true,
+          "wishRatio": true,
+          "routeLevel": true,
+          "dt": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/customAreaQueryCurrent",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.customAreaQueryCurrent",
+    "protocol": "/gaode/customAreaQueryCurrent.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/customAreaIds",
+        "variable": "customAreaIds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/page",
+        "variable": "page",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "id": true,
+          "gmtCreate": true,
+          "gmtModified": true,
+          "name": true,
+          "adcode": true,
+          "geo": true,
+          "geoBig": true,
+          "geoArea": true,
+          "gridCount": true,
+          "surveyStartDate": true,
+          "surveyEndDate": true,
+          "lastModifiedTime": true,
+          "updateGeoCount": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/customAreaRouteflowList",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.customAreaRouteflowList",
+    "protocol": "/gaode/customAreaRouteflowList.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/fromOrTo",
+        "variable": "fromOrTo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/customAreaIds",
+        "variable": "customAreaIds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/arriveTimeLevel",
+        "variable": "arriveTimeLevel",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageNo",
+        "variable": "pageNo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageSize",
+        "variable": "pageSize",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "adcode": true,
+          "customAreaId": true,
+          "name": true,
+          "geo": true,
+          "wish": true,
+          "wishRatio": true,
+          "wishHisAvgRatio": true,
+          "sameCityRatio": true,
+          "routeLevel": true,
+          "dt": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/flowVehicleAreaRealtime",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.flowVehicleAreaRealtime",
+    "protocol": "/gaode/flowVehicleAreaRealtime.yaml",
+    "parameters": [
+      {
+        "name": "/customAreaId",
+        "variable": "customAreaId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "customAreaName": true,
+      "preFlow": true,
+      "flowPreKm": true,
+      "activityIndex": true,
+      "customAreaId": true,
+      "time": true,
+      "flow": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/index/districtRanking",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.indexDistrictRanking",
+    "protocol": "/gaode/indexDistrictRanking.yaml",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/district",
+        "variable": "district",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/types",
+        "variable": "types",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/withArea",
+        "variable": "withArea",
+        "source": "JSON_BOOLEAN"
+      },
+      {
+        "name": "/data/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "projection": [
+      {
+        "adcode": true,
+        "description": true,
+        "district": true,
+        "freeFlowSpeed": true,
+        "id": true,
+        "idx": true,
+        "name": true,
+        "realSpeed": true,
+        "type": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/index/historyDistrictRanking",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.indexHistoryDistrictRanking",
+    "protocol": "/gaode/indexHistoryDistrictRanking.yaml",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/type",
+        "variable": "type",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/dateRangeList",
+        "variable": "dateRangeList",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/timePeriodList",
+        "variable": "timePeriodList",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/timeGrading",
+        "variable": "timeGrading",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/customHour",
+        "variable": "customHour",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/aggregate",
+        "variable": "aggregate",
+        "source": "JSON_BOOLEAN"
+      },
+      {
+        "name": "/data/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "projection": [
+      {
+        "adcode": true,
+        "computeLength": true,
+        "description": true,
+        "freeFlowSpeed": true,
+        "id": true,
+        "idx": true,
+        "name": true,
+        "realSpeed": true,
+        "totalLength": true,
+        "type": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/index/indexDistrictRanking",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.historyDistrictQuery",
+    "protocol": "/gaode/historyDistrictQuery.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/dateRangeList",
+        "variable": "dateRangeList",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timePeriodList",
+        "variable": "timePeriodList",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timeGrading",
+        "variable": "timeGrading",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/customHour",
+        "variable": "customHour",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/aggregate",
+        "variable": "aggregate",
+        "source": "JSON_BOOLEAN"
+      }
+    ],
+    "projection": [
+      {
+        "adcode": true,
+        "description": true,
+        "id": true,
+        "name": true,
+        "type": true,
+        "values": [
+          {
+            "freeFlowSpeed": true,
+            "computeLength": true,
+            "congestLength": true,
+            "datetime": true,
+            "idx": true,
+            "realSpeed": true,
+            "totalLength": true
+          }
+        ],
+        "freeFlowSpeed": true,
+        "computeLength": true,
+        "idx": true,
+        "realSpeed": true,
+        "totalLength": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/index/roadRanking",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.indexRoadRanking",
+    "protocol": "/gaode/indexRoadRanking.yaml",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/data/roadLength",
+        "variable": "roadLength",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/data/roadClass",
+        "variable": "roadClass",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/district",
+        "variable": "district",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "projection": [
+      {
+        "adcode": true,
+        "coefficient": true,
+        "commuting": true,
+        "congestLength": true,
+        "description": true,
+        "district": true,
+        "freeFlowSpeed": true,
+        "id": true,
+        "idx": true,
+        "majorRoadClass": true,
+        "name": true,
+        "realSpeed": true,
+        "totalLength": true,
+        "type": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/listInter",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.listInter",
+    "protocol": "/gaode/listInter.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "interId": true,
+        "interName": true,
+        "isSignlight": true,
+        "lng": true,
+        "lat": true,
+        "district": true,
+        "adcode": true,
+        "ds": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/peopleflowAreaInsight",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.peopleflowAreaInsight",
+    "protocol": "/gaode/peopleflowAreaInsight.yaml",
+    "parameters": [
+      {
+        "name": "/customAreaId",
+        "variable": "customAreaId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/profile",
+        "variable": "profile",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": [
+      {
+        "val": true,
+        "index": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/peopleflowAreaQuery",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.peopleflowAreaQuery",
+    "protocol": "/gaode/peopleflowAreaQuery.yaml",
+    "parameters": [
+      {
+        "name": "/customAreaId",
+        "variable": "customAreaId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "time": true,
+      "activityIndex": true,
+      "customAreaId": true,
+      "preFlow": true,
+      "avgFlow": true,
+      "maxFlow": true,
+      "todayCumulativeFlow": true,
+      "flow": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/peopleflowGridQueryList",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.peopleflowGridQueryList",
+    "protocol": "/gaode/peopleflowGridQueryList.yaml",
+    "parameters": [
+      {
+        "name": "/customAreaId",
+        "variable": "customAreaId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/page",
+        "variable": "page",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "gridCenter": true,
+          "gridName": true,
+          "peopleFlow": true,
+          "density": true,
+          "activityIndex": true,
+          "customAreaId": true,
+          "maxFlow": true,
+          "peopleFlowAreaId": true,
+          "historyAvgFlow": true,
+          "ds": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/poiFromOrToObjLis",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.poiFromOrToObjLis",
+    "protocol": "/gaode/poiFromOrToObjLis.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/poiId",
+        "variable": "poiId",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/fromOrTo",
+        "variable": "fromOrTo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/arriveTimeLevel",
+        "variable": "arriveTimeLevel",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageNo",
+        "variable": "pageNo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/pageSize",
+        "variable": "pageSize",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "objType": true,
+          "objId": true,
+          "objName": true,
+          "objGeo": true,
+          "wish": true,
+          "wishRatio": true,
+          "routeLevel": true,
+          "dt": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/poiFromOrToObjRouteTypeDeList",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.poiFromOrToObjRouteTypeDeList",
+    "protocol": "/gaode/poiFromOrToObjRouteTypeDeList.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/fromOrTo",
+        "variable": "fromOrTo",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/poiid",
+        "variable": "poiid",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/arriveTimeLevel",
+        "variable": "arriveTimeLevel",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/objIds",
+        "variable": "objIds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/isAggregate",
+        "variable": "isAggregate",
+        "source": "JSON_BOOLEAN"
+      },
+      {
+        "name": "userKey",
+        "variable": "userKey",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "projection": {
+      "objId": true,
+      "objName": true,
+      "objGeo": true,
+      "routeTypeRatios": {
+        "type": true,
+        "ratio": true,
+        "dt": true
+      }
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/predict/roadPredict",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.roadPredict",
+    "protocol": "/gaode/roadPredict.yaml",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/startPoint",
+        "variable": "startPoint",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/extensions",
+        "variable": "extensions",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/saturationFlag",
+        "variable": "saturationFlag",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "projection": {
+      "roadName": true,
+      "coords": [
+        true
+      ],
+      "linkLength": true,
+      "linkSpeed": true,
+      "linkId": true,
+      "trafficKmph": true,
+      "predict": [
+        {
+          "time": true,
+          "percent": true,
+          "confidence": true,
+          "comment": true,
+          "count": true,
+          "flowRatio": true,
+          "saturation": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/queryLinksShapeByIds",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.queryLinksShapeByIds",
+    "protocol": "/gaode/queryLinksShapeByIds.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/isRarefy",
+        "variable": "isRarefy",
+        "source": "JSON_BOOLEAN"
+      },
+      {
+        "name": "/rarefyMeter",
+        "variable": "rarefyMeter",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/rarefyPointNum",
+        "variable": "rarefyPointNum",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/validTopology",
+        "variable": "validTopology",
+        "source": "JSON_BOOLEAN"
+      }
+    ],
+    "projection": [
+      {
+        "adcode": true,
+        "description": true,
+        "geo": true,
+        "id": true,
+        "linksType": true,
+        "name": true,
+        "totalLength": true,
+        "centerX": true,
+        "centerY": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  }
+]

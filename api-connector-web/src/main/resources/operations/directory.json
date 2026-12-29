@@ -1,0 +1,255 @@
+[
+  {
+    "method": "POST",
+    "path": "/gz/unifyUSser/getDeptList",
+    "instance": "DIRECTORY",
+    "id": "directory.getDeptList",
+    "protocol": "/directory/getDeptList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "org_id": "$string",
+      "org_num": "$string",
+      "num_prefix": "$string",
+      "code_prefix": "$string",
+      "parent_id": "$integer",
+      "is_root": "$boolean",
+      "updated_seq": {
+        "gt": "$integer",
+        "eq": "$integer",
+        "lt": "$integer"
+      }
+    },
+    "projection": [
+      {
+        "org_id": true,
+        "org_num": true,
+        "name": true,
+        "full_name": true,
+        "description": true,
+        "status": true,
+        "address": true,
+        "telephone": true,
+        "parent_id": true,
+        "type": true,
+        "level": true,
+        "parent_num": true,
+        "order_no": true,
+        "is_deleted": true,
+        "last_updated_date": true,
+        "updated_seq": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/payload/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gz/unifyUSser/getUserList",
+    "instance": "DIRECTORY",
+    "id": "directory.getUserList",
+    "protocol": "/directory/getUserList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "user_id": "$string",
+      "id_card": "$string",
+      "login_id": "$string",
+      "user_num": "$string",
+      "org": {
+        "name": "$string",
+        "num": "$string",
+        "id": "$string",
+        "is_duty": "$boolean",
+        "is_all": "$boolean"
+      },
+      "is_deleted": "$boolean"
+    },
+    "projection": [
+      {
+        "user_id": true,
+        "name": true,
+        "user_num": true,
+        "login_id": true,
+        "id_card": true,
+        "org_name": true,
+        "org_num": true,
+        "type": true,
+        "updated_seq": true,
+        "is_deleted": true,
+        "e_code": true,
+        "duty": true,
+        "duty_code": true,
+        "status": true,
+        "picture": true,
+        "name_py": true,
+        "name_pinyin": true,
+        "sex": true,
+        "org_id": true,
+        "order_no": true,
+        "mobile": true,
+        "mobile2": true,
+        "mobile3": true,
+        "telephone": true,
+        "email": true,
+        "fax": true,
+        "address": true,
+        "description": true,
+        "last_updated_date": true,
+        "rank": true,
+        "rank_code": true,
+        "duty_org_id": true,
+        "parent_org_name": true,
+        "parent_org_num": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/payload/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gz/unifyUSser/getDeptIncList",
+    "instance": "DIRECTORY",
+    "id": "directory.getDeptIncList",
+    "protocol": "/directory/getDeptIncList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "after": "$integer",
+      "limit": "$integer",
+      "num_prefix": "$string",
+      "ignore_empty_num": "$boolean"
+    },
+    "projection": [
+      {
+        "org_id": true,
+        "org_num": true,
+        "name": true,
+        "full_name": true,
+        "description": true,
+        "status": true,
+        "address": true,
+        "telephone": true,
+        "parent_id": true,
+        "type": true,
+        "level": true,
+        "parent_num": true,
+        "order_no": true,
+        "is_deleted": true,
+        "last_updated_date": true,
+        "updated_seq": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/payload/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gz/unifyUSser/getIncUserList",
+    "instance": "DIRECTORY",
+    "id": "directory.getIncUserList",
+    "protocol": "/directory/getIncUserList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "after": "$integer",
+      "limit": "$integer",
+      "type": "$integer",
+      "org": {
+        "name": "$string",
+        "num": "$string",
+        "id": "$string",
+        "is_duty": "$boolean"
+      },
+      "is_deleted": "$boolean"
+    },
+    "projection": [
+      {
+        "user_id": true,
+        "name": true,
+        "user_num": true,
+        "login_id": true,
+        "id_card": true,
+        "org_name": true,
+        "org_num": true,
+        "type": true,
+        "updated_seq": true,
+        "is_deleted": true,
+        "e_code": true,
+        "duty": true,
+        "duty_code": true,
+        "status": true,
+        "picture": true,
+        "name_py": true,
+        "name_pinyin": true,
+        "sex": true,
+        "org_id": true,
+        "order_no": true,
+        "mobile": true,
+        "mobile2": true,
+        "mobile3": true,
+        "telephone": true,
+        "email": true,
+        "fax": true,
+        "address": true,
+        "description": true,
+        "last_updated_date": true,
+        "rank": true,
+        "rank_code": true,
+        "duty_org_id": true,
+        "parent_org_name": true,
+        "parent_org_num": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/payload/data",
+      "omitNulls": true
+    }
+  }
+]

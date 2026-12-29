@@ -1,0 +1,45 @@
+[
+  {
+    "method": "POST",
+    "path": "/hikvision/publishTerminalScreenshot",
+    "instance": "HIKVISION_SCREENSHOT",
+    "id": "hikmore.publishTerminalScreenshot",
+    "protocol": "/hikmore/publishTerminalScreenshot.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson",
+        "fields": [
+          "type",
+          "value",
+          "requestIp"
+        ],
+        "required": [
+          "type",
+          "value",
+          "requestIp"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": true,
+    "deviceRead": "SCREENSHOT_URL",
+    "inputProjection": {
+      "type": true,
+      "value": true,
+      "requestIp": true
+    }
+  }
+]

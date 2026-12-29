@@ -1,0 +1,364 @@
+[
+  {
+    "method": "GET",
+    "path": "/gaode/traffic/getRectangleTrafficInfo",
+    "id": "gaodeextra.getRectangleTrafficInfo",
+    "protocol": "/gaodeextra/getRectangleTrafficInfo.yaml",
+    "instance": "GAODE_OPEN",
+    "projection": {
+      "trafficinfo": {
+        "description": true,
+        "evaluation": {
+          "description": true,
+          "expedite": true,
+          "congested": true,
+          "blocked": true,
+          "unknown": true,
+          "status": true
+        },
+        "roads": [
+          {
+            "name": true,
+            "status": true,
+            "direction": true,
+            "angle": true,
+            "lcodes": true,
+            "speed": true,
+            "polyline": true
+          }
+        ]
+      },
+      "status": true,
+      "info": true,
+      "infocode": true
+    },
+    "mapRead": "RECTANGLE",
+    "parameters": [
+      {
+        "name": "level",
+        "variable": "level",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "6"
+        }
+      },
+      {
+        "name": "rectangle",
+        "variable": "rectangle",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "extensions",
+        "variable": "extensions",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "all"
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "1",
+        1
+      ],
+      "message": "/info",
+      "data": "",
+      "successMessage": "处理成功",
+      "omitNulls": true,
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/placeAroundSearch",
+    "id": "gaodeextra.placeAroundSearch",
+    "protocol": "/gaodeextra/placeAroundSearch.yaml",
+    "instance": "GAODE_OPEN",
+    "projection": [
+      {
+        "id": true,
+        "name": true,
+        "location": true,
+        "type": true,
+        "typecode": true,
+        "pname": true,
+        "cityname": true,
+        "adname": true,
+        "address": true,
+        "distance": true,
+        "pcode": true,
+        "adcode": true,
+        "citycode": true,
+        "children": {
+          "id": true,
+          "name": true,
+          "location": true,
+          "address": true,
+          "subtype": true,
+          "typecode": true
+        },
+        "business": {
+          "businessArea": "business_area",
+          "tel": true,
+          "tag": true,
+          "rating": true,
+          "cost": true,
+          "parkingType": "parking_type",
+          "alias": true
+        },
+        "navi": {
+          "naviPoiid": "navi_poiid",
+          "entrLocation": "entr_location",
+          "exitLocation": "exit_location",
+          "gridcode": true
+        },
+        "photos": {
+          "title": true,
+          "url": true
+        }
+      }
+    ],
+    "mapRead": "AROUND",
+    "parameters": [
+      {
+        "name": "/data/keywords",
+        "variable": "keywords",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/types",
+        "variable": "types",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/location",
+        "variable": "location",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/radius",
+        "variable": "radius",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/data/sortrule",
+        "variable": "sortrule",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/region",
+        "variable": "region",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/cityLimit",
+        "variable": "city_limit",
+        "source": "JSON_BOOLEAN"
+      },
+      {
+        "name": "/data/showFields",
+        "variable": "show_fields",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/page",
+        "variable": "page_num",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/data/pageSize",
+        "variable": "page_size",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "1",
+        1
+      ],
+      "message": "/info",
+      "data": "/pois",
+      "successMessage": "处理成功",
+      "omitNulls": true,
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/event/queryByAdcode",
+    "id": "gaodeextra.eventByAdcode",
+    "protocol": "/gaodeextra/eventByAdcode.yaml",
+    "instance": "GAODE_TRAFFIC",
+    "projection": [
+      {
+        "brief": true,
+        "startTime": true,
+        "endTime": true,
+        "eventDesc": true,
+        "eventID": true,
+        "eventType": true,
+        "expressway": true,
+        "roadIds": true,
+        "roadClasses": true,
+        "formways": true,
+        "geoAddress": true,
+        "trafficEffect": true,
+        "eventDir": true,
+        "revTime": true,
+        "lines": true,
+        "nickName": true,
+        "offcial": true,
+        "picture": true,
+        "video": true,
+        "roadName": true,
+        "source": true,
+        "updateTime": true,
+        "x": true,
+        "y": true
+      }
+    ],
+    "mapRead": "EVENTS",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/eventType",
+        "variable": "eventType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/sourceType",
+        "variable": "sourceType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/isExpressway",
+        "variable": "isExpressway",
+        "source": "JSON_STRING"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true,
+      "defaultMessage": "处理成功"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/state/areaJSONPub",
+    "id": "gaodeextra.areaJSONPub",
+    "protocol": "/gaodeextra/areaJSONPub.yaml",
+    "instance": "GAODE_TRAFFIC",
+    "projection": {
+      "autolrDataVersion": true,
+      "linkStates": [
+        {
+          "linkId": true,
+          "speed": true,
+          "state": true,
+          "travelTime": true,
+          "listSectionStatus": [
+            {
+              "length": true,
+              "lngLats": true,
+              "offset": true,
+              "reliability": true,
+              "speed": true,
+              "state": true,
+              "travelTime": true
+            }
+          ]
+        }
+      ]
+    },
+    "mapRead": "STATE",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "pubname",
+        "variable": "pubname",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/state/areaLinkPub",
+    "id": "gaodeextra.areaLinkPub",
+    "protocol": "/gaodeextra/areaLinkPub.yaml",
+    "instance": "GAODE_TRAFFIC",
+    "projection": {
+      "name": true,
+      "utcSeconds": true,
+      "linkCoordList": [
+        {
+          "coordList": [
+            true
+          ],
+          "linkId": true,
+          "roadName": true,
+          "roadclass": true,
+          "formway": true,
+          "length": true
+        }
+      ]
+    },
+    "mapRead": "LINKS",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "pubname",
+        "variable": "pubname",
+        "source": "SERVER_KEY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  }
+]

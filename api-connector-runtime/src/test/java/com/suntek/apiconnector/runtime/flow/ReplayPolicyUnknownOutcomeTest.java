@@ -11,6 +11,7 @@ import com.suntek.apiconnector.core.api.ExecutionHandle;
 import com.suntek.apiconnector.core.api.ExecutionResult;
 import com.suntek.apiconnector.core.flow.StepOutcomeType;
 import com.suntek.apiconnector.core.http.ResponseBody;
+import com.suntek.apiconnector.core.value.DataValue;
 import com.suntek.apiconnector.runtime.client.Phase0ApiClient;
 import com.suntek.apiconnector.runtime.transport.FakeTransport;
 import com.suntek.apiconnector.transport.RawHttpResponse;
@@ -25,8 +26,20 @@ import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class ReplayPolicyUnknownOutcomeTest {
+
+    @Test
+    void missingExplicitBodyNeverSendsExecutionState() {
+        FakeTransport transport = new FakeTransport();
+        Phase0ApiClient client = new Phase0ApiClient(transport);
+        client.loadPublished(resource("/definitions/mock-i.yaml"));
+
+        assertThatThrownBy(() -> await(client.execute(command("mock-i"))))
+                .hasRootCauseInstanceOf(IllegalArgumentException.class);
+        assertThat(transport.invocations()).isEmpty();
+    }
 
     @Test
     void mockI_writtenThenDroppedPostIsUnknownOutcomeOnce() throws Exception {
@@ -34,14 +47,21 @@ class ReplayPolicyUnknownOutcomeTest {
                 new RawHttpResponse(0, Map.of(), new ResponseBody.EmptyBody(), false)
         );
         Phase0ApiClient client = new Phase0ApiClient(transport);
-        client.loadPublished(resource("/definitions/mock-i.yaml"));
-        ExecutionResult result = await(client.execute(command("mock-i")));
+        client.loadPublished(resource("/definitions/mock-i.yaml").replace("  order:",
+                "  internal: { type: string, scope: EXECUTION }\n  order:"));
+        String payload = "{\"items\":[true,42,null,\"a+b\"]}";
+        ExecutionResult result = await(client.execute(new ExecuteCommand(
+                "mock-i", "business", Map.of("order", new DataValue.JsonValue(payload),
+                "internal", new DataValue.StringValue("private")), Optional.empty(),
+                new ExecuteOptions(Duration.ofSeconds(15), false, Map.of()))));
 
         assertThat(result.outcome()).isEqualTo(StepOutcomeType.UNKNOWN_OUTCOME);
         assertThat(result.httpStatus()).isEmpty();
         assertThat(transport.invocations()).hasSize(1);
         assertThat(transport.invocations().getFirst().method()).isEqualTo("POST");
         assertThat(transport.invocations().getFirst().uri().getPath()).isEqualTo("/orders");
+        assertThat(transport.invocations().getFirst().body().orElseThrow())
+                .isEqualTo(payload.getBytes(StandardCharsets.UTF_8));
     }
 
     @Test

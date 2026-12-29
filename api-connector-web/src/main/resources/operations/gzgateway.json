@@ -1,0 +1,69 @@
+[
+  {
+    "method": "POST",
+    "path": "/gz/parking/loginV2",
+    "instance": "GZGW_LOGIN",
+    "id": "gzgateway.login",
+    "protocol": "/gzgateway/login.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "EMPTY_BODY"
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/error",
+      "data": "/result"
+    },
+    "projection": "$boolean"
+  },
+  {
+    "method": "POST",
+    "path": "/gz/forecast",
+    "instance": "GZGW_FORECAST",
+    "id": "gzgateway.forecast",
+    "protocol": "/gzgateway/forecast.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "EMPTY_BODY"
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/error",
+      "data": "/result"
+    },
+    "projection": [
+      {
+        "l12weather": "$string",
+        "l12winds": "$string",
+        "l12windd": "$string",
+        "maxt": "$string",
+        "mint": "$string",
+        "rain": "$string",
+        "maxrh2m": "$string",
+        "minrh2m": "$string",
+        "ftime": "$string",
+        "area": "$string",
+        "f12weather": "$string",
+        "f12winds": "$string",
+        "f12windd": "$string",
+        "rtime": "$string",
+        "f12icon": "$string",
+        "l12icon": "$string",
+        "weatherType": "$string",
+        "weatherTypeView": "$string"
+      }
+    ]
+  }
+]

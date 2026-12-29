@@ -1,0 +1,179 @@
+[
+  {
+    "method": "POST",
+    "instance": "KEDAQUERY",
+    "id": "keda.queryFromOut",
+    "path": "/keda/privilegevehicles/queryFromOut",
+    "protocol": "/keda/queryFromOut.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "variable": "payload",
+        "name": ""
+      }
+    ],
+    "inputProjection": {
+      "plateNo": "$string",
+      "plateColor": "$string",
+      "deviceId": "$string",
+      "updatedTimeStart": "$string",
+      "updatedTimeEnd": "$string",
+      "pageNo": "$integer",
+      "pageSize": "$integer"
+    },
+    "projection": {
+      "code": true,
+      "message": true,
+      "data": {
+        "pageNo": true,
+        "pageSize": true,
+        "total": true,
+        "totalPages": true,
+        "content": [
+          {
+            "id": true,
+            "plateNo": true,
+            "plateColor": true,
+            "deviceIdList": [
+              true
+            ],
+            "beginTime": true,
+            "endTime": true,
+            "cronList": [
+              true
+            ],
+            "reason": true,
+            "createdTime": true,
+            "updatedTime": true
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "KEDAADD",
+    "id": "keda.addFromOut",
+    "path": "/keda/privilegevehicles/addFromOut",
+    "protocol": "/keda/addFromOut.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "variable": "payload",
+        "name": ""
+      }
+    ],
+    "inputProjection": {
+      "plateNo": "$string",
+      "plateColor": "$string",
+      "deviceIdList": [
+        "$string"
+      ],
+      "beginTime": "$string",
+      "endTime": "$string",
+      "cronList": [
+        "$string"
+      ],
+      "reason": "$string"
+    },
+    "projection": {
+      "code": true,
+      "message": true,
+      "result": true,
+      "status": true,
+      "timeElapsed": true,
+      "timestamp": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        "0"
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "KEDAEDIT",
+    "id": "keda.editFromOut",
+    "path": "/keda/privilegevehicles/editFromOut",
+    "protocol": "/keda/editFromOut.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "variable": "payload",
+        "name": ""
+      }
+    ],
+    "inputProjection": {
+      "id": "$string",
+      "deviceIdList": [
+        "$string"
+      ],
+      "beginTime": "$string",
+      "endTime": "$string",
+      "cronList": [
+        "$string"
+      ],
+      "reason": "$string"
+    },
+    "projection": {
+      "code": true,
+      "message": true,
+      "result": true,
+      "status": true,
+      "timeElapsed": true,
+      "timestamp": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        "0"
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "KEDADELETE",
+    "id": "keda.deleteFromOut",
+    "path": "/keda/privilegevehicles/deleteFromOut",
+    "protocol": "/keda/deleteFromOut.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "variable": "payload",
+        "name": ""
+      }
+    ],
+    "inputProjection": {
+      "id": "$string"
+    },
+    "projection": {
+      "code": true,
+      "message": true,
+      "result": true,
+      "status": true,
+      "timeElapsed": true,
+      "timestamp": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        "0"
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  }
+]

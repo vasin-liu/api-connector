@@ -136,6 +136,16 @@ public final class RequestRenderer {
         }
         List<String> parts = new ArrayList<>();
         for (NamedBinding binding : query) {
+            // An absent optional query differs from an explicitly supplied empty string.
+            if (binding.extras() != null && binding.extras().get("includeEmpty") instanceof Boolean keep && keep
+                    && binding.extras().get("template") instanceof String template
+                    && template.matches("\\{execution\\.\\w+}")) {
+                var value = resolvePath(template.substring(1, template.length() - 1), variables);
+                if (value.orElse(null) instanceof DataValue.StringValue text && stringify(text).isEmpty()) {
+                    parts.add(binding.name() + "=");
+                    continue;
+                }
+            }
             headerValue(binding, variables, sinks, destination).filter(v -> !v.isBlank()).ifPresent(v ->
                     parts.add(binding.name() + "=" + v)
             );

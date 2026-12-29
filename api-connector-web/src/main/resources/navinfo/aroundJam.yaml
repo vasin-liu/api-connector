@@ -1,0 +1,39 @@
+schema: { version: 1 }
+definition:
+  id: navinfo.aroundJam
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  areaId: { type: string, scope: EXECUTION }
+  pageNum: { type: string, scope: EXECUTION }
+  pageSize: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/gzjj-qyh/dashboard/area/aroundJam"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      areaId: { template: "{execution.areaId}", includeEmpty: true }
+      pageNum: { template: "{execution.pageNum}", includeEmpty: true }
+      pageSize: { template: "{execution.pageSize}", includeEmpty: true }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

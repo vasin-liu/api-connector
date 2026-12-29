@@ -1,0 +1,561 @@
+[
+  {
+    "method": "GET",
+    "id": "crossing.queryCongestionAndSpeed",
+    "path": "/holoCrossing-service/overview/queryCongestionAndSpeed",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCongestionAndSpeed.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateStr",
+        "variable": "dateStr",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": true,
+      "shape": "OBJECT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "realTimeAvgSpeed": true,
+      "realTimeCongestion": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingAvgSpeedStat",
+    "path": "/holoCrossing-service/overview/queryCrossingAvgSpeedStat",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingAvgSpeedStat.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "statDay",
+        "variable": "statDay",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "beginTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": true,
+      "shape": "OBJECT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "avgSpeed": true,
+      "bigCarAvgSpeed": true,
+      "bigCarCount": true,
+      "bigCarRate": true,
+      "midCarAvgSpeed": true,
+      "midCarCount": true,
+      "midCarRate": true,
+      "smallCarAvgSpeed": true,
+      "smallCarCount": true,
+      "smallCarRate": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingCongestionTop",
+    "path": "/holoCrossing-service/overview/queryCrossingCongestionTop",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingCongestionTop.yaml",
+    "parameters": [],
+    "overview": {
+      "post": false,
+      "shape": "LIST",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "congestion": true,
+      "crossingId": true,
+      "crossingName": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingEventStat",
+    "path": "/holoCrossing-service/overview/queryCrossingEventStat",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingEventStat.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": false,
+      "shape": "LIST",
+      "pointer": "/Data/CrossingEventVoList",
+      "crossIdFallback": true
+    },
+    "projection": {
+      "count": true,
+      "eventType": true,
+      "eventTypeName": true,
+      "rate": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingEventTop",
+    "path": "/holoCrossing-service/overview/queryCrossingEventTop",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingEventTop.yaml",
+    "parameters": [
+      {
+        "name": "topN",
+        "variable": "topN",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": false,
+      "shape": "LIST",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "count": true,
+      "crossingId": true,
+      "crossingName": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingNum",
+    "path": "/holoCrossing-service/overview/queryCrossingNum",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingNum.yaml",
+    "parameters": [],
+    "overview": {
+      "post": false,
+      "shape": "COUNT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": true,
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingRealTimeFlow",
+    "path": "/holoCrossing-service/overview/queryCrossingRealTimeFlow",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingRealTimeFlow.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateStr",
+        "variable": "dateStr",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": true,
+      "shape": "OBJECT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "avgSpeed": true,
+      "bigCarAvgSpeed": true,
+      "bigCarCount": true,
+      "bigCarRate": true,
+      "count": true,
+      "crossingId": true,
+      "longitude": true,
+      "videoUrl": true,
+      "midCarAvgSpeed": true,
+      "midCarCount": true,
+      "midCarRate": true,
+      "smallCarAvgSpeed": true,
+      "smallCarCount": true,
+      "smallCarRate": true,
+      "laneList": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingRealTimeSpace",
+    "path": "/holoCrossing-service/overview/queryCrossingRealTimeSpace",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingRealTimeSpace.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateStr",
+        "variable": "dateStr",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": true,
+      "shape": "OBJECT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "crossingId": true,
+      "rate": true,
+      "laneList": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryCrossingRealTimeWaitingLine",
+    "path": "/holoCrossing-service/overview/queryCrossingRealTimeWaitingLine",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryCrossingRealTimeWaitingLine.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateStr",
+        "variable": "dateStr",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": true,
+      "shape": "OBJECT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "crossingId": true,
+      "length": true,
+      "laneList": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryLatestCrossingEvent",
+    "path": "/holoCrossing-service/overview/queryLatestCrossingEvent",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryLatestCrossingEvent.yaml",
+    "parameters": [
+      {
+        "name": "pageNo",
+        "variable": "pageNo",
+        "query": {
+          "optional": false,
+          "integer": true
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": false,
+          "integer": true
+        }
+      },
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": false,
+      "shape": "PAGE",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "eventId": true,
+      "address": true,
+      "eventTime": true,
+      "eventType": true,
+      "eventTypeName": true,
+      "latitude": true,
+      "imageUrl": true,
+      "longitude": true,
+      "videoUrl": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  },
+  {
+    "method": "GET",
+    "id": "crossing.queryTimeTrendData",
+    "path": "/holoCrossing-service/overview/queryTimeTrendData",
+    "instance": "CROSSING",
+    "protocol": "/crossing/queryTimeTrendData.yaml",
+    "parameters": [
+      {
+        "name": "crossingId",
+        "variable": "crossingId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateStr",
+        "variable": "dateStr",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "overview": {
+      "post": true,
+      "shape": "OBJECT",
+      "pointer": "/Data",
+      "crossIdFallback": false
+    },
+    "projection": {
+      "lastWeekList": true,
+      "yesterdayList": true,
+      "todayList": true
+    },
+    "response": {
+      "status": "",
+      "success": [
+        200
+      ],
+      "message": "",
+      "data": "/Data"
+    }
+  }
+]

@@ -1,0 +1,51 @@
+schema: { version: 1 }
+definition:
+  id: publicmore.checkSign
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  nullBody: { type: string, scope: GLOBAL, value: "null" }
+  origin: { type: string, scope: EXECUTION }
+  sign: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: POST
+    url: "{execution.baseUrl}/sso-encrypt/encrypt/checkSign"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    query:
+      origin: { template: "{execution.origin}", includeEmpty: true }
+      sign: { template: "{execution.sign}", includeEmpty: true }
+    body: { pipeline: wireBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+  wireBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: global.nullBody }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

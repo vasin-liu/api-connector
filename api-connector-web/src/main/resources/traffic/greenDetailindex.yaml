@@ -1,0 +1,60 @@
+schema:
+  version: 1
+definition:
+  id: traffic.greenDetailindex
+  revision: 1
+  authProfile: baidu-map-ak
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/baidu-map/ak
+    apiId: traffic.greenDetailindex
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  userCode: { type: string, scope: EXECUTION }
+  areaCode: { type: string, scope: EXECUTION }
+  arteryId: { type: string, scope: EXECUTION }
+  date: { type: string, scope: EXECUTION }
+  hourStr: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/tesopenapi/v1/green/detailindex"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      userCode: { template: "{execution.userCode}", includeEmpty: true }
+      areaCode: { template: "{execution.areaCode}", includeEmpty: true }
+      arteryId: { template: "{execution.arteryId}", includeEmpty: true }
+      date: { template: "{execution.date}", includeEmpty: true }
+      hourStr: { template: "{execution.hourStr}", includeEmpty: true }
+      ak: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

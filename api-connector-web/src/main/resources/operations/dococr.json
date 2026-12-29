@@ -1,0 +1,59 @@
+[
+  {
+    "method": "POST",
+    "path": "/dococr/from",
+    "instance": "OCR_URL",
+    "id": "dococr.url",
+    "protocol": "/dococr/url.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "data": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/message",
+      "data": "/mdContent"
+    },
+    "projection": "$string"
+  },
+  {
+    "method": "POST",
+    "path": "/dococr/from/base64",
+    "instance": "OCR_BASE64",
+    "id": "dococr.base64",
+    "protocol": "/dococr/base64.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "data": {
+        "fileName": "$string",
+        "fileBase64": "$string"
+      }
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/message",
+      "data": "/mdContent"
+    },
+    "projection": "$string"
+  }
+]

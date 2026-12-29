@@ -1,0 +1,172 @@
+[
+  {
+    "method": "POST",
+    "path": "/ivsp/eventInfo/getCount",
+    "id": "ivsp.getCount",
+    "instance": "IVSPREAD",
+    "protocol": "/ivsp/getCount.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": "$integer",
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "data": {
+        "cameraID": [
+          "$string"
+        ],
+        "eventType": [
+          "$integer"
+        ],
+        "eventBeginTime": "$string",
+        "eventEndTime": "$string"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/ivsp/eventInfo/list",
+    "id": "ivsp.list",
+    "instance": "IVSPREAD",
+    "protocol": "/ivsp/list.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": [
+      {
+        "eventId": true,
+        "eventType": true,
+        "eventName": true,
+        "eventLevel": true,
+        "sendTime": true,
+        "cameraId": true,
+        "imgUrl": true,
+        "videoUrl": true,
+        "eventTime": true,
+        "eventBeginTime": true,
+        "eventEndTime": true,
+        "appearTime": true,
+        "confidence": true,
+        "taskId": true,
+        "census": true,
+        "subLocations": [
+          {
+            "x": true,
+            "y": true,
+            "width": true,
+            "height": true,
+            "objectDescribe": true,
+            "objectImgUrl": true
+          }
+        ],
+        "humanClass": {
+          "interDay": true,
+          "enterNumber": true,
+          "outNumber": true
+        },
+        "userData": true
+      }
+    ],
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "data": {
+        "cameraID": [
+          "$string"
+        ],
+        "eventType": [
+          "$integer"
+        ],
+        "eventBeginTime": "$string",
+        "eventEndTime": "$string",
+        "pageNum": "$integer",
+        "pageSize": "$integer"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/ivsp/eventInfo/regSubscribe",
+    "id": "ivsp.regSubscribe",
+    "instance": "IVSPSUBSCRIBE",
+    "protocol": "/ivsp/regSubscribe.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": "$boolean",
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "data": {
+        "cameraID": [
+          "$string"
+        ],
+        "eventType": [
+          "$integer"
+        ],
+        "httpAddressMaster": "$string",
+        "httpAddressStandby": "$string",
+        "subBeginTime": "$string",
+        "subEndTime": "$string"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/ivsp/eventInfo/delSubscribe",
+    "id": "ivsp.delSubscribe",
+    "instance": "IVSPCANCEL",
+    "protocol": "/ivsp/delSubscribe.yaml",
+    "parameters": [
+      {
+        "source": "EMPTY_BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": "$boolean",
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    }
+  }
+]

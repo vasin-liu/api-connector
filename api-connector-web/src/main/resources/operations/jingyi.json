@@ -1,0 +1,164 @@
+[
+  {
+    "method": "POST",
+    "instance": "JINGYI",
+    "id": "jingyi.unitinfo",
+    "path": "/jingyi/unitinfo",
+    "protocol": "/jingyi/unitinfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "jgdm": "$string",
+      "dwmc": "$string"
+    },
+    "projection": [
+      {
+        "jgdm": true,
+        "dwmc": true,
+        "sjjgdm": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        1
+      ],
+      "message": "/message",
+      "data": "/record",
+      "rowAliases": {},
+      "omitNulls": true,
+      "defaultMessage": "处理成功"
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "JINGYI",
+    "id": "jingyi.policeinfo",
+    "path": "/jingyi/policeinfo",
+    "protocol": "/jingyi/policeinfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "jgdm": "$string",
+      "jylx": "$string",
+      "jyXm": "$string",
+      "jybh": "$string"
+    },
+    "projection": [
+      {
+        "realname": true,
+        "hostcode": true,
+        "dbh": true,
+        "type": true,
+        "confname": true,
+        "mobile": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        1
+      ],
+      "message": "/message",
+      "data": "/record",
+      "rowAliases": {
+        "jyXm": "realname",
+        "jybh": "hostcode",
+        "jgdm": "dbh",
+        "jylx": "type",
+        "jylxMc": "confname",
+        "sjhm": "mobile"
+      },
+      "omitNulls": true,
+      "defaultMessage": "处理成功"
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "JINGYI",
+    "id": "jingyi.videoinfo",
+    "path": "/jingyi/videoinfo",
+    "protocol": "/jingyi/videoinfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "wjbh": "$string",
+      "cpxh": "$string",
+      "jyXm": "$string",
+      "jybh": "$string",
+      "jgdm": "$string",
+      "zywj": "$string",
+      "pssjStart": "$string",
+      "pssjEnd": "$string",
+      "scsjStart": "$string",
+      "scsjEnd": "$string"
+    },
+    "projection": [
+      {
+        "filename": true,
+        "bfilename": true,
+        "createdate": true,
+        "playfilelen": true,
+        "major": true,
+        "filelen": true,
+        "resolution": true,
+        "filetype": true,
+        "hostname": true,
+        "hostcode": true,
+        "hostbody": true,
+        "danwei": true,
+        "mtslt": true,
+        "serverurl": true,
+        "saveposition": true,
+        "bfwz": true,
+        "macposition": true,
+        "creater": true,
+        "uploaddate": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        1
+      ],
+      "message": "/message",
+      "data": "/record",
+      "rowAliases": {
+        "wjbh": "filename",
+        "wjbm": "bfilename",
+        "pssj": "createdate",
+        "pssc": "playfilelen",
+        "zywj": "major",
+        "wjdx": "filelen",
+        "mtfbl": "resolution",
+        "wjlx": "filetype",
+        "jyXm": "hostname",
+        "jybh": "hostcode",
+        "cpxh": "hostbody",
+        "jgdm": "danwei",
+        "ccfwq": "serverurl",
+        "ccwz": "saveposition",
+        "wlwz": "macposition",
+        "gzzXh": "creater",
+        "scsj": "uploaddate"
+      },
+      "omitNulls": true,
+      "defaultMessage": "处理成功"
+    }
+  }
+]

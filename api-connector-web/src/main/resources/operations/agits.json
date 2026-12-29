@@ -1,0 +1,50 @@
+[
+  {
+    "method": "POST",
+    "path": "/baiduAgits/predictRoadSegmentForecast",
+    "instance": "AGITS",
+    "id": "agits.forecast",
+    "protocol": "/agits/forecast.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "ids": "$string",
+      "start_time": "$string",
+      "end_time": "$string",
+      "page": "$integer",
+      "size": "$integer"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "discardErrorData": true
+    },
+    "projection": {
+      "number": "$integer",
+      "last": "$boolean",
+      "size": "$integer",
+      "totalElements": "$integer",
+      "totalPages": "$integer",
+      "numberOfElements": "$integer",
+      "first": "$boolean",
+      "empty": "$boolean",
+      "content": [
+        {
+          "speed": "$number",
+          "index": "$number",
+          "end": "$string",
+          "road_segment_id": "$string"
+        }
+      ]
+    }
+  }
+]

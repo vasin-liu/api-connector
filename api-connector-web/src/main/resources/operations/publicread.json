@@ -1,0 +1,77 @@
+[
+  {
+    "method": "GET",
+    "path": "/publicService/isExistUser",
+    "instance": "PUBLIC_READS",
+    "id": "publicread.isExistUser",
+    "protocol": "/publicread/isExistUser.yaml",
+    "parameters": [
+      {
+        "name": "userCodes",
+        "variable": "userCodes",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": "$booleanMap",
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/publicService/getUserInfoByIdCard",
+    "instance": "PUBLIC_READS",
+    "id": "publicread.getUserInfoByIdCard",
+    "protocol": "/publicread/getUserInfoByIdCard.yaml",
+    "parameters": [
+      {
+        "name": "idCard",
+        "variable": "idCard",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "userCode": "$string",
+        "userName": "$string",
+        "deptCode": "$string",
+        "deptName": "$string",
+        "telephone": "$string",
+        "idCard": "$string"
+      }
+    ],
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "rowAliases": {
+        "UserCode": "userCode",
+        "UserName": "userName",
+        "DeptCode": "deptCode",
+        "DeptName": "deptName",
+        "Telephone": "telephone",
+        "IdCard": "idCard"
+      }
+    }
+  }
+]

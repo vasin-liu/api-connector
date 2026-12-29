@@ -1,0 +1,327 @@
+[
+  {
+    "method": "POST",
+    "path": "/unify/signal/planInfoList",
+    "instance": "UNIFY_READS",
+    "id": "unify.planInfoList",
+    "protocol": "/unify/planInfoList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY",
+        "fields": [
+          "siteCode"
+        ]
+      }
+    ],
+    "projection": [
+      {
+        "siteCode": true,
+        "code": true,
+        "planNo": true,
+        "coordPhase": true,
+        "phaseOffset": true,
+        "phaseList": [
+          {
+            "stageNo": true,
+            "phaseNo": true,
+            "seqNo": true,
+            "greenTime": true,
+            "greenTimeMode": true,
+            "lanes": true,
+            "redTime": true,
+            "yellowTime": true,
+            "phaseFuns": true,
+            "emptyGreen": true,
+            "flashGreen": true,
+            "minGreen": true,
+            "maxGreen": true,
+            "peopleClear": true,
+            "lateStart": true,
+            "beforeStart": true,
+            "change": true,
+            "changeType": true
+          }
+        ],
+        "stageList": [
+          {
+            "seqNo": true,
+            "stageNo": true,
+            "isHostStage": true,
+            "phaseNo": true,
+            "greenTime": true,
+            "greenTimeMode": true,
+            "yellowTime": true,
+            "redTime": true,
+            "stageFuns": true,
+            "lanes": true,
+            "minGreenTime": true,
+            "maxGreenTime": true
+          }
+        ],
+        "planCode": true,
+        "isDicycly": true,
+        "inPhaseOffsetPlanNo": true,
+        "inHighPhaseOffset": true,
+        "inLowPhaseOffset": true,
+        "outPhaseOffsetPlanNo": true,
+        "outHighPhaseOffset": true,
+        "outLowPhaseOffset": true,
+        "outCoordPhase": true,
+        "relativeSite": true,
+        "phaseNos": true,
+        "cycleLen": true,
+        "cycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "maxCycleTime": true,
+          "minCycleTimie3": true,
+          "minCycleTimie1": true,
+          "minCycleTimie2": true,
+          "mainPhase": true,
+          "isDicycly": true
+        }
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/unify/signal/siteList",
+    "instance": "UNIFY_READS",
+    "id": "unify.siteList",
+    "protocol": "/unify/siteList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "EMPTY_BODY",
+        "fields": null
+      }
+    ],
+    "projection": [
+      {
+        "name": true,
+        "code": true,
+        "longitude": true,
+        "latitude": true,
+        "supplier": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/unify/signal/baseSiteInfo",
+    "instance": "UNIFY_READS",
+    "id": "unify.baseSiteInfo",
+    "protocol": "/unify/baseSiteInfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY",
+        "fields": [
+          "areaCode",
+          "pageNo",
+          "pageSize",
+          "code"
+        ]
+      }
+    ],
+    "projection": {
+      "totalCount": true,
+      "pageSize": true,
+      "totalPage": true,
+      "currPage": true,
+      "list": [
+        {
+          "id": true,
+          "name": true,
+          "code": true,
+          "roadName": true,
+          "roadModel": true,
+          "roadLevel": true,
+          "currentState": true,
+          "longitude": true,
+          "latitude": true,
+          "detectorModel": true,
+          "supplier": true,
+          "supplierModel": true,
+          "netModel": true,
+          "ip": true,
+          "netMask": true,
+          "tnode": true,
+          "netGateway": true,
+          "serialNumber": true,
+          "regionCode": true,
+          "areaCode": true,
+          "createTime": true,
+          "updateTime": true,
+          "cityCode": true,
+          "eLock": true,
+          "stitchesNum": true,
+          "turnRightControlMode": true,
+          "controlType": true,
+          "releaseType": true,
+          "isKey": true,
+          "sysNum": true,
+          "taskCheck": true,
+          "collectTime": true,
+          "recordId": true,
+          "buildType": true,
+          "dataSource": true,
+          "controlSystem": true,
+          "model": true,
+          "adminArea": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/unify/signal/getSitePhaseLampDetail",
+    "instance": "UNIFY_READS",
+    "id": "unify.getSitePhaseLampDetail",
+    "protocol": "/unify/getSitePhaseLampDetail.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY",
+        "fields": [
+          "crossId",
+          "phaseNo",
+          "direction"
+        ]
+      }
+    ],
+    "projection": {
+      "crossId": true,
+      "phaseNo": true,
+      "currentLightType": true,
+      "currentLightRemainTime": true,
+      "lockGreen": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/unify/signal/getPhaseBySiteCode/{siteCode}",
+    "instance": "UNIFY_READS",
+    "id": "unify.getPhaseBySiteCode",
+    "protocol": "/unify/getPhaseBySiteCode.yaml",
+    "parameters": [
+      {
+        "name": "siteCode",
+        "variable": "payload",
+        "source": "PATH_BODY",
+        "fields": null
+      }
+    ],
+    "projection": [
+      {
+        "siteCode": true,
+        "code": true,
+        "phaseDescriptionAllList": [
+          true
+        ]
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/unify/signal/getSitePhaseListByGeomJson",
+    "instance": "UNIFY_READS",
+    "id": "unify.getSitePhaseListByGeomJson",
+    "protocol": "/unify/getSitePhaseListByGeomJson.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "GEO_BODY",
+        "fields": null
+      }
+    ],
+    "projection": [
+      {
+        "crossId": true,
+        "phaseNo": true,
+        "phaseDesc": true,
+        "direction": true,
+        "onlineStatus": true,
+        "controlMode": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  }
+]

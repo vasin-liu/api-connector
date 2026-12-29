@@ -1,0 +1,916 @@
+[
+  {
+    "method": "GET",
+    "id": "idps.road-aware-domain-roads",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/road-aware/domain-roads",
+    "protocol": "/idps/road-aware-domain-roads.yaml",
+    "parameters": [
+      {
+        "name": "domain_code",
+        "variable": "domain_code",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_type",
+        "variable": "domain_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "page_size",
+        "variable": "page_size",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "pageCount": true,
+      "pageSize": true,
+      "page": true,
+      "pageContent": [
+        {
+          "roadclid": true,
+          "name": true,
+          "length": true,
+          "froadname": true,
+          "troadname": true,
+          "geom": true,
+          "ssfj": true,
+          "pcsid": true,
+          "townid": true,
+          "northangle": true,
+          "roadtype": true,
+          "roadlevel": true,
+          "lane": true,
+          "direction": true,
+          "sssj": true
+        }
+      ],
+      "totalCount": true
+    },
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.road-aware-speeds",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/road-aware/speeds",
+    "protocol": "/idps/road-aware-speeds.yaml",
+    "parameters": [
+      {
+        "name": "roadclid",
+        "variable": "roadclid",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "value": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.road-aware-flows",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/road-aware/flows",
+    "protocol": "/idps/road-aware-flows.yaml",
+    "parameters": [
+      {
+        "name": "roadclid",
+        "variable": "roadclid",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "value": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.road-aware-congestion-indexes",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/road-aware/congestion-indexes",
+    "protocol": "/idps/road-aware-congestion-indexes.yaml",
+    "parameters": [
+      {
+        "name": "roadclid",
+        "variable": "roadclid",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "congestionIndexe": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.road-aware-congestion-miles",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/road-aware/congestion-miles",
+    "protocol": "/idps/road-aware-congestion-miles.yaml",
+    "parameters": [
+      {
+        "name": "roadclid",
+        "variable": "roadclid",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "congestionMiles": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.macro-aware-road-speeds",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/macro-aware/road-speeds",
+    "protocol": "/idps/macro-aware-road-speeds.yaml",
+    "parameters": [
+      {
+        "name": "district",
+        "variable": "district",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "roadSpeed": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.macro-aware-congestion-miles",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/macro-aware/congestion-miles",
+    "protocol": "/idps/macro-aware-congestion-miles.yaml",
+    "parameters": [
+      {
+        "name": "domain_code",
+        "variable": "domain_code",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_type",
+        "variable": "domain_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "congestionMiles": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.macro-aware-congestion-indexes",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/macro-aware/congestion-indexes",
+    "protocol": "/idps/macro-aware-congestion-indexes.yaml",
+    "parameters": [
+      {
+        "name": "district",
+        "variable": "district",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "congestionIndexe": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.macro-aware-on-road-car-nums",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/macro-aware/on-road-car-nums",
+    "protocol": "/idps/macro-aware-on-road-car-nums.yaml",
+    "parameters": [
+      {
+        "name": "district",
+        "variable": "district",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "nums": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj/dataList",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.traffic-situation-road-congestion-sort",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/traffic-situation/road-congestion-sort",
+    "protocol": "/idps/traffic-situation-road-congestion-sort.yaml",
+    "parameters": [
+      {
+        "name": "ana_date",
+        "variable": "ana_date",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_code",
+        "variable": "domain_code",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_type",
+        "variable": "domain_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "topn",
+        "variable": "topn",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "order_by",
+        "variable": "order_by",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "ranking": true,
+        "roadclid": true,
+        "roadName": true,
+        "speed": true,
+        "congestionIndexe": true,
+        "congestionMiles": true
+      }
+    ],
+    "congestionMetrics": true,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.macro-aware-congestion-roads-ranking",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/traffic-aware/macro-aware/congestion-roads-ranking",
+    "protocol": "/idps/macro-aware-congestion-roads-ranking.yaml",
+    "parameters": [
+      {
+        "name": "date_type",
+        "variable": "date_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "date",
+        "variable": "date",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "order_field",
+        "variable": "order_field",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "jam_index"
+        }
+      },
+      {
+        "name": "order_type",
+        "variable": "order_type",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "DESC"
+        }
+      }
+    ],
+    "projection": [
+      {
+        "roadclid": true,
+        "name": true,
+        "lkmc": true,
+        "lkbh": true,
+        "fnode": true,
+        "tnode": true,
+        "jkdfx": true,
+        "des": true,
+        "reason": true,
+        "suggestion": true,
+        "jam_index": true,
+        "jam_days": true,
+        "jam_len": true,
+        "rank": true,
+        "speed": true,
+        "roadtype": true,
+        "use": true,
+        "roads": true,
+        "police_jurisdiction1": true,
+        "police_jurisdiction2": true,
+        "police_jurisdiction3": true,
+        "police_jurisdiction4": true,
+        "administrative_divisions": true,
+        "date": true,
+        "date_type": true,
+        "rksj": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.traffic-situation-subdomain-congestion-sort",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/traffic-situation/subdomain-congestion-sort",
+    "protocol": "/idps/traffic-situation-subdomain-congestion-sort.yaml",
+    "parameters": [
+      {
+        "name": "ana_date",
+        "variable": "ana_date",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_code",
+        "variable": "domain_code",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_type",
+        "variable": "domain_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "topn",
+        "variable": "topn",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "order_by",
+        "variable": "order_by",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "ranking": true,
+        "areaId": true,
+        "areaName": true,
+        "speed": true,
+        "congestionIndexe": true,
+        "congestionMiles": true
+      }
+    ],
+    "congestionMetrics": true,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.traffic-situation-frequently-road-congestions-his",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/traffic-situation/frequently-road-congestions-his",
+    "protocol": "/idps/traffic-situation-frequently-road-congestions-his.yaml",
+    "parameters": [
+      {
+        "name": "domain_code",
+        "variable": "domain_code",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_type",
+        "variable": "domain_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "page_size",
+        "variable": "page_size",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "pageCount": true,
+      "pageSize": true,
+      "page": true,
+      "pageContent": [
+        {
+          "roadclid": true,
+          "time": true,
+          "roadName": true
+        }
+      ],
+      "totalCount": true
+    },
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.travel-feature-high-fre-roads",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/icv/travel-feature/high-fre-roads",
+    "protocol": "/idps/travel-feature-high-fre-roads.yaml",
+    "parameters": [
+      {
+        "name": "type",
+        "variable": "type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "roadName": true,
+        "roadclid": true,
+        "dayNum": true,
+        "highFrequencyPeriod": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.travel-feature-average_daily_travel_time",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/icv/travel-feature/average_daily_travel_time",
+    "protocol": "/idps/travel-feature-average_daily_travel_time.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "hour": true,
+        "travelCarsCount": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

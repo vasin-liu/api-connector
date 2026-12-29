@@ -1,0 +1,50 @@
+schema: { version: 1 }
+definition:
+  id: jingyi.unitinfo
+  revision: 1
+  authProfile: unit-access
+credentials:
+  unitSecret: { type: secret, valueRef: secret/jingyi/key, apiId: jingyi.unitinfo }
+variables:
+  unitSecret: { type: secret, scope: EXECUTION }
+  unitcode: { type: string, scope: EXECUTION }
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  payload: { type: object, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: POST
+    url: "{execution.baseUrl}/joinApi/Unitinfo.php"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    query:
+      authKey: { secretVar: execution.unitSecret, sink: QUERY }
+      unitcode: { template: "{execution.unitcode}", includeEmpty: true }
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  jsonBody:
+    nodes:
+      - id: json
+        type: codec.json
+        ports:
+          in: { name: object, type: object, required: true }
+          out: { name: body, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: authorize
+        assign:
+          execution.unitSecret: { credential: unitSecret.value }
+      - id: schedule
+        request: schedule
+        pipeline: jsonBody
+        input:
+          object: "{execution.payload}"
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

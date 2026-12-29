@@ -1,0 +1,52 @@
+schema: { version: 1 }
+definition:
+  id: navprocess.listProcess
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  areaType: { type: string, scope: EXECUTION }
+  startTime: { type: string, scope: EXECUTION }
+  endTime: { type: string, scope: EXECUTION }
+  geomShow: { type: string, scope: EXECUTION }
+  roadKinds: { type: string, scope: EXECUTION }
+  tag: { type: string, scope: EXECUTION }
+  areaID: { type: string, scope: EXECUTION }
+  jamReason: { type: string, scope: EXECUTION }
+  jamType: { type: string, scope: EXECUTION }
+  limit: { type: string, scope: EXECUTION }
+  page: { type: string, scope: EXECUTION }
+  roadName: { type: string, scope: EXECUTION }
+  status: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: GET
+    url: "{execution.baseUrl}/service/general/trafficjam/process/listProcess"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      areaType: { template: "{execution.areaType}", includeEmpty: false }
+      startTime: { template: "{execution.startTime}", includeEmpty: false }
+      endTime: { template: "{execution.endTime}", includeEmpty: false }
+      geomShow: { template: "{execution.geomShow}", includeEmpty: false }
+      roadKinds: { template: "{execution.roadKinds}", includeEmpty: false }
+      tag: { template: "{execution.tag}", includeEmpty: false }
+      areaID: { template: "{execution.areaID}", includeEmpty: false }
+      jamReason: { template: "{execution.jamReason}", includeEmpty: false }
+      jamType: { template: "{execution.jamType}", includeEmpty: false }
+      limit: { template: "{execution.limit}", includeEmpty: false }
+      page: { template: "{execution.page}", includeEmpty: false }
+      roadName: { template: "{execution.roadName}", includeEmpty: false }
+      status: { template: "{execution.status}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+flows:
+  business:
+    steps:
+      - id: schedule
+        request: schedule
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

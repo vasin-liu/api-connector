@@ -1,0 +1,72 @@
+schema:
+  version: 1
+definition:
+  id: traffic.keyroadRoadrank
+  revision: 1
+  authProfile: baidu-map-ak
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/baidu-map/ak
+    apiId: traffic.keyroadRoadrank
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  nodeId: { type: string, scope: EXECUTION }
+  roadNetworkLevel: { type: string, scope: EXECUTION }
+  orderBy: { type: string, scope: EXECUTION }
+  searchType: { type: string, scope: EXECUTION }
+  datatime: { type: string, scope: EXECUTION }
+  datetype: { type: string, scope: EXECUTION }
+  timetype: { type: string, scope: EXECUTION }
+  hour: { type: string, scope: EXECUTION }
+  id: { type: string, scope: EXECUTION }
+  pageindex: { type: string, scope: EXECUTION }
+  pagecount: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/openapi/v2/keyroad/roadrank"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      nodeId: { template: "{execution.nodeId}", includeEmpty: true }
+      roadNetworkLevel: { template: "{execution.roadNetworkLevel}", includeEmpty: true }
+      orderBy: { template: "{execution.orderBy}", includeEmpty: true }
+      searchType: { template: "{execution.searchType}", includeEmpty: true }
+      datatime: { template: "{execution.datatime}", includeEmpty: true }
+      datetype: { template: "{execution.datetype}", includeEmpty: true }
+      timetype: { template: "{execution.timetype}", includeEmpty: true }
+      hour: { template: "{execution.hour}", includeEmpty: true }
+      id: { template: "{execution.id}", includeEmpty: true }
+      pageindex: { template: "{execution.pageindex}", includeEmpty: true }
+      pagecount: { template: "{execution.pagecount}", includeEmpty: true }
+      ak: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

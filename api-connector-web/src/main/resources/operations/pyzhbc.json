@@ -1,0 +1,280 @@
+[
+  {
+    "method": "GET",
+    "path": "/pyzhbc/jdParkList",
+    "id": "pyzhbc.jdParkList",
+    "instance": "PYZHBC",
+    "protocol": "/pyzhbc/jdParkList.yaml",
+    "parameters": [
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "size",
+        "variable": "size",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "updatedTime",
+        "variable": "updatedTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "pageNum": true,
+      "pageSize": true,
+      "total": true,
+      "list": [
+        {
+          "parkName": true,
+          "parkCode": true,
+          "parkAddress": true,
+          "amount": true,
+          "longitude": true,
+          "latitude": true,
+          "parkType": true,
+          "feeDesc": true,
+          "province": true,
+          "city": true,
+          "district": true,
+          "districtCode": true,
+          "roadName": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/state",
+      "success": [
+        10000
+      ],
+      "message": "/desc",
+      "data": "/value",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "defaultMessage": "处理成功"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pyzhbc/jdBerthList",
+    "id": "pyzhbc.jdBerthList",
+    "instance": "PYZHBC",
+    "protocol": "/pyzhbc/jdBerthList.yaml",
+    "parameters": [
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "size",
+        "variable": "size",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "updatedTime",
+        "variable": "updatedTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "pageNum": true,
+      "pageSize": true,
+      "total": true,
+      "list": [
+        {
+          "berthCode": true,
+          "parkCode": true,
+          "berthState": true,
+          "updatedTime": true,
+          "berthType": true,
+          "serviceType": true,
+          "charge": true,
+          "longitude": true,
+          "latitude": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/state",
+      "success": [
+        10000
+      ],
+      "message": "/desc",
+      "data": "/value",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "defaultMessage": "处理成功"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pyzhbc/jdEquOrderList",
+    "id": "pyzhbc.jdEquOrderList",
+    "instance": "PYZHBC",
+    "protocol": "/pyzhbc/jdEquOrderList.yaml",
+    "parameters": [
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "size",
+        "variable": "size",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "updatedTime",
+        "variable": "updatedTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "pageNum": true,
+      "pageSize": true,
+      "total": true,
+      "list": [
+        {
+          "orderCode": true,
+          "equipType": true,
+          "faultTypeName": true,
+          "devOpsTime": true,
+          "orderState": true,
+          "updatedTime": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/state",
+      "success": [
+        10000
+      ],
+      "message": "/desc",
+      "data": "/value",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "defaultMessage": "处理成功"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pyzhbc/jdPublicServiceInformation",
+    "id": "pyzhbc.jdPublicServiceInformation",
+    "instance": "PYZHBC",
+    "protocol": "/pyzhbc/jdPublicServiceInformation.yaml",
+    "parameters": [
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "parkingCnt": true,
+      "serviceCarNum": true,
+      "serviceMemberNum": true,
+      "payNum": true,
+      "consultNum": true
+    },
+    "response": {
+      "status": "/state",
+      "success": [
+        10000
+      ],
+      "message": "/desc",
+      "data": "/value",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "defaultMessage": "处理成功"
+    }
+  }
+]

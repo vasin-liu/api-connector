@@ -1,0 +1,150 @@
+[
+  {
+    "method": "POST",
+    "path": "/schedulePlan/getSiteLaneList",
+    "instance": "UTCS_SITE",
+    "id": "utcssite.getSiteLaneList",
+    "protocol": "/utcssite/getSiteLaneList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "laneDirection": "$string",
+        "laneMovement": "$string",
+        "laneNum": "$integer",
+        "siteCode": "$string",
+        "siteName": "$string"
+      }
+    ],
+    "inputProjection": {
+      "code3rd": "$string",
+      "crossId": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/schedulePlan/getSiteRoadcl",
+    "instance": "UTCS_SITE",
+    "id": "utcssite.getSiteRoadcl",
+    "protocol": "/utcssite/getSiteRoadcl.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "direction": "$string",
+        "distance": "$number",
+        "nextSiteCode": "$string",
+        "nextSiteName": "$string",
+        "roadclId": "$string",
+        "siteCode": "$string",
+        "siteName": "$string"
+      }
+    ],
+    "inputProjection": {
+      "code3rd": "$string",
+      "crossId": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/schedulePlan/pageBasSiteinfo",
+    "instance": "UTCS_SITE",
+    "id": "utcssite.pageBasSiteinfo",
+    "protocol": "/utcssite/pageBasSiteinfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    },
+    "projection": "$object",
+    "inputProjection": {
+      "code3rd": "$string",
+      "currentPage": "$integer",
+      "pageSize": "$integer",
+      "crossingId": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/signalStaticRunningData/getsitelanelist",
+    "instance": "UTCS_SITE",
+    "id": "utcssite.staticLane",
+    "protocol": "/utcssite/staticLane.yaml",
+    "parameters": [
+      {
+        "name": "siteCode",
+        "variable": "payload",
+        "source": "PARAM_BODY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "fallback": "/data"
+    },
+    "projection": [
+      {
+        "laneDirection": "$string",
+        "laneMovement": "$string",
+        "laneNum": "$integer",
+        "siteCode": "$string",
+        "siteName": "$string"
+      }
+    ]
+  }
+]

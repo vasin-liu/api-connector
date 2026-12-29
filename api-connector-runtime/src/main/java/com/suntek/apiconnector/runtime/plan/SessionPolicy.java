@@ -14,10 +14,17 @@ import java.util.Optional;
  * @param ttl              session TTL
  * @param failureCooldown  shared failure cooldown
  * @param cookiesEnabled   whether a CookieStore is used
+ * @param loginBeforeBusiness require a valid session before the first business request
+ * @param ttlSecondsPath optional login response JSON path for a positive lifetime in seconds
  * @author Gensokyo
  * @since 2026-09-14
  */
-public record SessionPolicy(Optional<Duration> ttl, Optional<Duration> failureCooldown, boolean cookiesEnabled) {
+public record SessionPolicy(Optional<Duration> ttl, Optional<Duration> failureCooldown, boolean cookiesEnabled,
+                            boolean loginBeforeBusiness, Optional<String> ttlSecondsPath) {
+
+    public SessionPolicy(Optional<Duration> ttl, Optional<Duration> failureCooldown, boolean cookiesEnabled) {
+        this(ttl, failureCooldown, cookiesEnabled, false, Optional.empty());
+    }
 
     /**
      * @return no session policy

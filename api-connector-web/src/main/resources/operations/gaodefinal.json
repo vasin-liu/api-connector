@@ -1,0 +1,69 @@
+[
+  {
+    "id": "gaodefinal.peopleflowGridWktCalc",
+    "method": "POST",
+    "instance": "GAODE_GRID",
+    "path": "/gaode/traffic/peopleflowGridWktCalc",
+    "protocol": "/gaodefinal/peopleflowGridWktCalc.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": {
+      "flow": true
+    },
+    "inputProjection": {
+      "customAreaId": "$string",
+      "wkt": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "alternateMessage": "/errmsg",
+      "defaultMessage": "处理成功",
+      "data": "/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "id": "gaodefinal.customAreaCreate",
+    "method": "POST",
+    "instance": "GAODE_CREATE",
+    "path": "/gaode/traffic/customAreaCreate",
+    "protocol": "/gaodefinal/customAreaCreate.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": "$string",
+    "inputProjection": {
+      "dynamicCalType": "$string",
+      "adcode": "$string",
+      "name": "$string",
+      "geo": "$string",
+      "geoBig": "$string",
+      "peopleFlowHistoryStart": "$string",
+      "peopleFlowHistoryEnd": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "alternateMessage": "/errmsg",
+      "defaultMessage": "处理成功",
+      "data": "/data",
+      "omitNulls": true
+    }
+  }
+]

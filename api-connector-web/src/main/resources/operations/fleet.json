@@ -1,0 +1,342 @@
+[
+  {
+    "method": "GET",
+    "path": "/pony/vehicleBasicInfoList",
+    "instance": "FLEET",
+    "id": "fleet.vehicleBasicInfoList",
+    "protocol": "/fleet/vehicleBasicInfoList.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "vehicleId": true,
+        "licensePlateNumber": true,
+        "vehicleMakeAndModel": true,
+        "licensePlateType": true,
+        "color": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取车辆基础信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pony/vehicleStatusInfoList",
+    "instance": "FLEET",
+    "id": "fleet.vehicleStatusInfoList",
+    "protocol": "/fleet/vehicleStatusInfoList.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "vehicleId": true,
+        "drivingStatus": true,
+        "runtimeParams": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取无人驾驶车辆实时状态信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pony/safetyOfficerInfoList",
+    "instance": "FLEET",
+    "id": "fleet.safetyOfficerInfoList",
+    "protocol": "/fleet/safetyOfficerInfoList.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "officerId": true,
+        "name": true,
+        "phone": true,
+        "email": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取安全员基础信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pony/enterpriseInfo",
+    "instance": "FLEET",
+    "id": "fleet.enterpriseInfo",
+    "protocol": "/fleet/enterpriseInfo.yaml",
+    "parameters": [],
+    "projection": {
+      "name": true,
+      "address": true,
+      "businessLicense": true,
+      "phone": true
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取企业主体基础信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pony/vehicleOverview",
+    "instance": "FLEET",
+    "id": "fleet.vehicleOverview",
+    "protocol": "/fleet/vehicleOverview.yaml",
+    "parameters": [],
+    "projection": {
+      "totalVehicles": true,
+      "onlineVehicles": true,
+      "offlineVehicles": true
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取车辆总览信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pony/violationParkingEventInfoList",
+    "instance": "FLEET",
+    "id": "fleet.violationParkingEventInfoList",
+    "protocol": "/fleet/violationParkingEventInfoList.yaml",
+    "parameters": [
+      {
+        "name": "startTime",
+        "variable": "fromtime",
+        "query": {
+          "optional": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "totime",
+        "query": {
+          "optional": false
+        }
+      }
+    ],
+    "projection": [
+      {
+        "eventId": true,
+        "zoneId": true,
+        "imageRawData": true,
+        "geom": true,
+        "updateTime": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取违停事件信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/pony/station",
+    "instance": "FLEET",
+    "id": "fleet.station",
+    "protocol": "/fleet/station.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "stationId": true,
+        "stationName": true,
+        "geom": true,
+        "longitude": true,
+        "latitude": true,
+        "type": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取虚拟站点信息信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pony/construction",
+    "instance": "FLEET",
+    "id": "fleet.construction",
+    "protocol": "/fleet/construction.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "projection": {
+      "total_number": true,
+      "construction_areas": [
+        {
+          "id": true,
+          "create_time": true,
+          "update_time": true,
+          "images": [
+            true
+          ],
+          "obstacles": [
+            {
+              "id": true,
+              "type": true,
+              "center": {
+                "longitude": true,
+                "latitude": true,
+                "vertical": true
+              },
+              "polygon": [
+                {
+                  "longitude": true,
+                  "latitude": true,
+                  "vertical": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取施工信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "region_name": "$string",
+      "min_area": "$number",
+      "min_hours": "$number",
+      "current_timestamp": "$integer",
+      "from_id": "$integer",
+      "limit": "$integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/pony/trafficLight",
+    "instance": "FLEET",
+    "id": "fleet.trafficLight",
+    "protocol": "/fleet/trafficLight.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "projection": {
+      "total_number": true,
+      "traffic_lights": [
+        {
+          "id": true,
+          "center": {
+            "longitude": true,
+            "latitude": true,
+            "vertical": true
+          },
+          "create_time": true,
+          "update_time": true,
+          "abnormal_type": [
+            true
+          ],
+          "images": [
+            true
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "[小马智行]获取坏灯信息失败",
+        "failureCode": "400"
+      },
+      "omitNulls": true
+    },
+    "inputProjection": {}
+  }
+]

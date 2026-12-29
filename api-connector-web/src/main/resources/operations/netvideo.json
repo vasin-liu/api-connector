@@ -1,0 +1,73 @@
+[
+  {
+    "method": "POST",
+    "path": "/netPlatform/realTimeVideoUrl",
+    "instance": "NET_VIDEO",
+    "id": "netvideo.realTimeVideoUrl",
+    "protocol": "/netvideo/realTimeVideoUrl.yaml",
+    "parameters": [
+      {
+        "source": "JSON_STRING",
+        "name": "/deviceId",
+        "variable": "deviceId"
+      },
+      {
+        "source": "JSON_STRING",
+        "name": "/streamId",
+        "variable": "streamId"
+      }
+    ],
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0,
+        "0"
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": {
+      "streamUrl": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/netPlatform/historyVideoUrl",
+    "instance": "NET_VIDEO",
+    "id": "netvideo.historyVideoUrl",
+    "protocol": "/netvideo/historyVideoUrl.yaml",
+    "parameters": [
+      {
+        "source": "JSON_STRING",
+        "name": "/deviceId",
+        "variable": "deviceId"
+      },
+      {
+        "source": "JSON_STRING",
+        "name": "/startTime",
+        "variable": "startTime"
+      },
+      {
+        "source": "JSON_STRING",
+        "name": "/endTime",
+        "variable": "endTime"
+      }
+    ],
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0,
+        "0"
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": {
+      "streamUrl": "$string"
+    }
+  }
+]

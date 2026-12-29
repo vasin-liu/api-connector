@@ -1,0 +1,68 @@
+schema:
+  version: 1
+definition:
+  id: traffic.jurisdictionHiscurve
+  revision: 1
+  authProfile: baidu-map-ak
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/baidu-map/ak
+    apiId: traffic.jurisdictionHiscurve
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  nodeId: { type: string, scope: EXECUTION }
+  nodeType: { type: string, scope: EXECUTION }
+  roadType: { type: string, scope: EXECUTION }
+  indexType: { type: string, scope: EXECUTION }
+  searchType: { type: string, scope: EXECUTION }
+  timeType: { type: string, scope: EXECUTION }
+  dateType: { type: string, scope: EXECUTION }
+  anaDate: { type: string, scope: EXECUTION }
+  comDate: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/openapi/v2/jurisdiction/hiscurve"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      nodeId: { template: "{execution.nodeId}", includeEmpty: true }
+      nodeType: { template: "{execution.nodeType}", includeEmpty: true }
+      roadType: { template: "{execution.roadType}", includeEmpty: true }
+      indexType: { template: "{execution.indexType}", includeEmpty: true }
+      searchType: { template: "{execution.searchType}", includeEmpty: true }
+      timeType: { template: "{execution.timeType}", includeEmpty: true }
+      dateType: { template: "{execution.dateType}", includeEmpty: true }
+      anaDate: { template: "{execution.anaDate}", includeEmpty: true }
+      comDate: { template: "{execution.comDate}", includeEmpty: true }
+      ak: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

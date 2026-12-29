@@ -1,0 +1,127 @@
+[
+  {
+    "method": "GET",
+    "id": "idps.roadIndex",
+    "instance": "IDPS",
+    "path": "/idps/roadIndex",
+    "protocol": "/idps/roadIndex.yaml",
+    "parameters": [
+      {
+        "name": "roadclid",
+        "variable": "roadclid",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "speeds": true,
+        "congestionIndexe": true,
+        "congestionMiles": true,
+        "pureHhMmTime": true,
+        "congestionMilesKm": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "id": "idps.districtIndex",
+    "instance": "IDPS",
+    "path": "/idps/districtIndex",
+    "protocol": "/idps/districtIndex.yaml",
+    "parameters": [
+      {
+        "name": "domain_code",
+        "variable": "domain_code",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "domain_type",
+        "variable": "domain_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "time": true,
+        "speeds": true,
+        "congestionIndexe": true,
+        "congestionMiles": true,
+        "pureHhMmTime": true,
+        "congestionMilesKm": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

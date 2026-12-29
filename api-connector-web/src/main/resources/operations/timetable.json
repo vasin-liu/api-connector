@@ -1,0 +1,71 @@
+[
+  {
+    "method": "POST",
+    "path": "/schedulePlan/getScheduleData",
+    "instance": "TIMETABLE",
+    "id": "timetable.daily",
+    "protocol": "/timetable/daily.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "crossId": "$string",
+      "code3rd": "$string",
+      "dayTime": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "defaultMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "signalPlanSchedule": {
+          "crossId": "$string",
+          "dayPlanCode": "$string",
+          "scheduleCode": "$string",
+          "scheduleName": "$string",
+          "scheduleType": "$string",
+          "scheduleWeeks": "$string",
+          "scheduleDays": "$string",
+          "scheduleMonths": "$string",
+          "scheduleNameTxt": "$string",
+          "status": "$string",
+          "source": "$string",
+          "seqNo": "$integer",
+          "isScheduleRun": "$boolean"
+        },
+        "details": [
+          {
+            "planCode": "$string",
+            "dayPlanCode": "$string",
+            "dayPlanName": "$string",
+            "dayPlanTime": "$string",
+            "startTime": "$string",
+            "endTime": "$string",
+            "cycleTime": "$string",
+            "controlName": "$string",
+            "cycleConfig": {
+              "cycleModel": "$integer",
+              "cycleTime": "$integer",
+              "maxCycleTime": "$integer",
+              "minCycleTimie3": "$integer",
+              "minCycleTimie2": "$integer",
+              "minCycleTimie1": "$integer",
+              "mainPhase": "$integer"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

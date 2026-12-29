@@ -1,0 +1,48 @@
+[
+  {
+    "method": "POST",
+    "path": "/publicService/validateSsoToken",
+    "instance": "PUBLIC_SSO",
+    "id": "publicsso.validateToken",
+    "protocol": "/publicsso/validateToken.yaml",
+    "parameters": [
+      {
+        "name": "token",
+        "variable": "userToken",
+        "source": "POST_QUERY"
+      }
+    ],
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data"
+    },
+    "projection": true
+  },
+  {
+    "method": "GET",
+    "path": "/publicService/getSsoUserIdByToken",
+    "instance": "PUBLIC_SSO",
+    "id": "publicsso.getUserInfo",
+    "protocol": "/publicsso/getUserInfo.yaml",
+    "parameters": [
+      {
+        "name": "token",
+        "variable": "userToken",
+        "source": "QUERY"
+      }
+    ],
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data"
+    },
+    "projection": true
+  }
+]

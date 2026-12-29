@@ -1,0 +1,54 @@
+schema: { version: 1 }
+definition:
+  id: gci.parkingLotEquipmentSupplierPage
+  revision: 1
+  authProfile: dataset-key
+credentials:
+  appId: { type: secret, valueRef: secret/gci/app-id, apiId: gci.parkingLotEquipmentSupplierPage }
+  apiKey: { type: secret, valueRef: secret/gci/api-key, apiId: gci.parkingLotEquipmentSupplierPage }
+variables:
+  appId: { type: secret, scope: EXECUTION }
+  apiKey: { type: secret, scope: EXECUTION }
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  payload: { type: object, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: POST
+    url: "{execution.baseUrl}/dcp/api/v1/getData"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    query:
+      app_id: { secretVar: execution.appId, sink: QUERY }
+      api_key: { secretVar: execution.apiKey, sink: QUERY }
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  jsonBody:
+    nodes:
+      - id: json
+        type: codec.json
+        ports:
+          in: { name: object, type: object, required: true }
+          out: { name: body, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindApp
+        assign:
+          execution.appId: { credential: appId.value }
+      - id: bindApi
+        assign:
+          execution.apiKey: { credential: apiKey.value }
+      - id: schedule
+        request: schedule
+        pipeline: jsonBody
+        input:
+          object: "{execution.payload}"
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

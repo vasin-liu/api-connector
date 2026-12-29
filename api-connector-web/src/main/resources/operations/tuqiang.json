@@ -1,0 +1,95 @@
+[
+  {
+    "method": "GET",
+    "path": "/tuqiang/getLatestGpsByImei",
+    "id": "tuqiang.getLatestGpsByImei",
+    "instance": "TUQIANG",
+    "protocol": "/tuqiang/getLatestGpsByImei.yaml",
+    "parameters": [
+      {
+        "name": "imei",
+        "variable": "imei",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "projection": [
+      {
+        "imei": true,
+        "deviceName": true,
+        "icon": true,
+        "status": true,
+        "lng": true,
+        "lat": true,
+        "expireFlag": true,
+        "activationFlag": true,
+        "posType": true,
+        "gpsTime": true,
+        "hbTime": true,
+        "speed": true,
+        "accStatus": true,
+        "electQuantity": true,
+        "powerValue": true,
+        "gpsNum": true,
+        "direction": true,
+        "mileage": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/tuqiang/getTrackList",
+    "id": "tuqiang.getTrackList",
+    "instance": "TUQIANG",
+    "protocol": "/tuqiang/getTrackList.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": [
+      {
+        "lng": true,
+        "lat": true,
+        "gpsTime": true,
+        "direction": true,
+        "gpsSpeed": true,
+        "posType": true,
+        "distanceBetweenPoints": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    },
+    "inputProjection": {
+      "imei": "$string",
+      "beginTime": "$string",
+      "endTime": "$string",
+      "mapType": "$string",
+      "calMile": "$string"
+    }
+  }
+]

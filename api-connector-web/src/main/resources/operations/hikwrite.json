@@ -1,0 +1,69 @@
+[
+  {
+    "method": "POST",
+    "path": "/hikvision/eventService/eventSubscriptionByEventTypes",
+    "instance": "HIKVISION_SUBSCRIBE",
+    "id": "hikwrite.eventSubscriptionByEventTypes",
+    "protocol": "/hikwrite/eventSubscriptionByEventTypes.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功"
+    },
+    "projection": true,
+    "subscriptionWrite": "SUBSCRIBE",
+    "inputProjection": {
+      "eventTypes": [
+        true
+      ],
+      "eventDest": true,
+      "subType": 0,
+      "eventLvl": [
+        true
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/eventService/eventUnSubscriptionByEventTypes",
+    "instance": "HIKVISION_UNSUBSCRIBE",
+    "id": "hikwrite.eventUnSubscriptionByEventTypes",
+    "protocol": "/hikwrite/eventUnSubscriptionByEventTypes.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功"
+    },
+    "projection": true,
+    "subscriptionWrite": "UNSUBSCRIBE",
+    "inputProjection": {
+      "eventTypes": [
+        true
+      ]
+    }
+  }
+]

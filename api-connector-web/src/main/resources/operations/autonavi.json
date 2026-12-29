@@ -1,0 +1,1489 @@
+[
+  {
+    "method": "POST",
+    "path": "/autoNavi/topOdIndexHeatRank",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.topOdIndexHeatRank",
+    "protocol": "/autonavi/topOdIndexHeatRank.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/traceType",
+        "variable": "traceType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/geoScale",
+        "variable": "geoScale",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/groupType",
+        "variable": "groupType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/traceLength",
+        "variable": "traceLength",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "obj": true,
+        "oDesc": true,
+        "dDesc": true,
+        "population": true,
+        "ratio": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/topOdIndexRender",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.topOdIndexRender",
+    "protocol": "/autonavi/topOdIndexRender.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/traceType",
+        "variable": "traceType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/geoScale",
+        "variable": "geoScale",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/groupType",
+        "variable": "groupType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/traceLength",
+        "variable": "traceLength",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "obj": true,
+        "oDesc": true,
+        "dDesc": true,
+        "oName": true,
+        "dName": true,
+        "population": true,
+        "ratio": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "odesc": "oDesc",
+        "ddesc": "dDesc",
+        "oname": "oName",
+        "dname": "dName"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/areaRidSaturationRank",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.areaRidSaturationRank",
+    "protocol": "/autonavi/areaRidSaturationRank.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dimension",
+        "variable": "dimension",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/time",
+        "variable": "time",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/rids",
+        "variable": "rids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/current",
+        "variable": "pageNum",
+        "source": "JSON_POSITIVE_LONG",
+        "query": {
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "/size",
+        "variable": "pageSize",
+        "source": "JSON_POSITIVE_LONG",
+        "query": {
+          "defaultValue": "10"
+        }
+      }
+    ],
+    "projection": {
+      "records": [
+        {
+          "rid": true,
+          "daily10Min": true,
+          "time10Min": true,
+          "timespan": true,
+          "dayType": true,
+          "saturationFinal": true,
+          "saturationLevelFinal": true,
+          "ridName": true,
+          "ds": true,
+          "adCode": true
+        }
+      ],
+      "size": true,
+      "total": true,
+      "current": true,
+      "pages": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      },
+      "pageSizeVariable": "pageSize"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/roadRidSaturationList",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.roadRidSaturationList",
+    "protocol": "/autonavi/roadRidSaturationList.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dimension",
+        "variable": "dimension",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/time",
+        "variable": "time",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/rids",
+        "variable": "rids",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "rid": true,
+        "daily10Min": true,
+        "time10Min": true,
+        "timespan": true,
+        "dayType": true,
+        "saturationFinal": true,
+        "saturationLevelFinal": true,
+        "ridName": true,
+        "ds": true,
+        "adCode": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/customRidSaturationList",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.customRidSaturationList",
+    "protocol": "/autonavi/customRidSaturationList.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dimension",
+        "variable": "dimension",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/time",
+        "variable": "time",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/rids",
+        "variable": "rids",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "rid": true,
+        "daily10Min": true,
+        "time10Min": true,
+        "timespan": true,
+        "dayType": true,
+        "saturationFinal": true,
+        "saturationLevelFinal": true,
+        "ridName": true,
+        "ds": true,
+        "adCode": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/areaInterIndexRankD",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.areaInterIndexRankD",
+    "protocol": "/autonavi/areaInterIndexRankD.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/hh",
+        "variable": "hh",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/idxState",
+        "variable": "idxState",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/losType",
+        "variable": "losType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/confiidence",
+        "variable": "confiidence",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interName",
+        "variable": "interName",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interOrder",
+        "variable": "interOrder",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dss",
+        "variable": "dss",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/current",
+        "variable": "pageNum",
+        "source": "JSON_POSITIVE_LONG",
+        "query": {
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "/size",
+        "variable": "pageSize",
+        "source": "JSON_POSITIVE_LONG",
+        "query": {
+          "defaultValue": "10"
+        }
+      }
+    ],
+    "projection": {
+      "records": [
+        {
+          "interId": true,
+          "turnDirNo": true,
+          "hh": true,
+          "timespan": true,
+          "queueLen": true,
+          "stopTimes": true,
+          "delayIndex": true,
+          "avgSpeed": true,
+          "idxState": true,
+          "los": true,
+          "confidence": true,
+          "interName": true,
+          "ds": true,
+          "adCode": true,
+          "frid": true,
+          "isSignLight": true,
+          "ridName": true,
+          "sumTurnDirCnt": true,
+          "angleF": true,
+          "ianeInfoVO": {
+            "laneNum": true,
+            "laneDirs": [
+              true
+            ]
+          }
+        }
+      ],
+      "size": true,
+      "total": true,
+      "current": true,
+      "pages": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "fRid": "frid",
+        "isSignlight": "isSignLight",
+        "laneInfoVO": "ianeInfoVO"
+      },
+      "pageSizeVariable": "pageSize"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/roadInterIndexListD",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.roadInterIndexListD",
+    "protocol": "/autonavi/roadInterIndexListD.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/hh",
+        "variable": "hh",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/idxState",
+        "variable": "idxState",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/losType",
+        "variable": "losType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/confiidence",
+        "variable": "confiidence",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interName",
+        "variable": "interName",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interOrder",
+        "variable": "interOrder",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dss",
+        "variable": "dss",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "interId": true,
+        "turnDirNo": true,
+        "hh": true,
+        "timespan": true,
+        "queueLen": true,
+        "stopTimes": true,
+        "delayIndex": true,
+        "avgSpeed": true,
+        "idxState": true,
+        "los": true,
+        "confidence": true,
+        "interName": true,
+        "ds": true,
+        "adCode": true,
+        "frid": true,
+        "isSignLight": true,
+        "ridName": true,
+        "sumTurnDirCnt": true,
+        "angleF": true,
+        "ianeInfoVO": {
+          "laneNum": true,
+          "laneDirs": [
+            true
+          ]
+        }
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "fRid": "frid",
+        "isSignlight": "isSignLight",
+        "laneInfoVO": "ianeInfoVO"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/dInterIndexDetailD",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.dInterIndexDetailD",
+    "protocol": "/autonavi/dInterIndexDetailD.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/hh",
+        "variable": "hh",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/idxState",
+        "variable": "idxState",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/losType",
+        "variable": "losType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/confiidence",
+        "variable": "confiidence",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interName",
+        "variable": "interName",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interOrder",
+        "variable": "interOrder",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dss",
+        "variable": "dss",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "interId": true,
+        "turnDirNo": true,
+        "hh": true,
+        "timespan": true,
+        "queueLen": true,
+        "stopTimes": true,
+        "delayIndex": true,
+        "avgSpeed": true,
+        "idxState": true,
+        "los": true,
+        "confidence": true,
+        "interName": true,
+        "ds": true,
+        "adCode": true,
+        "frid": true,
+        "isSignLight": true,
+        "ridName": true,
+        "sumTurnDirCnt": true,
+        "angleF": true,
+        "ianeInfoVO": {
+          "laneNum": true,
+          "laneDirs": [
+            true
+          ]
+        }
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "fRid": "frid",
+        "isSignlight": "isSignLight",
+        "laneInfoVO": "ianeInfoVO"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/mInterIndexDetailD",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.mInterIndexDetailD",
+    "protocol": "/autonavi/mInterIndexDetailD.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/particle",
+        "variable": "particle",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/hh",
+        "variable": "hh",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/idxState",
+        "variable": "idxState",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/losType",
+        "variable": "losType",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/confiidence",
+        "variable": "confiidence",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interName",
+        "variable": "interName",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interOrder",
+        "variable": "interOrder",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dss",
+        "variable": "dss",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "interId": true,
+        "turnDirNo": true,
+        "hh": true,
+        "timespan": true,
+        "queueLen": true,
+        "stopTimes": true,
+        "delayIndex": true,
+        "avgSpeed": true,
+        "idxState": true,
+        "los": true,
+        "confidence": true,
+        "interName": true,
+        "ds": true,
+        "adCode": true,
+        "frid": true,
+        "isSignLight": true,
+        "ridName": true,
+        "sumTurnDirCnt": true,
+        "angleF": true,
+        "ianeInfoVO": {
+          "laneNum": true,
+          "laneDirs": [
+            true
+          ]
+        }
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "fRid": "frid",
+        "isSignlight": "isSignLight",
+        "laneInfoVO": "ianeInfoVO"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/roadRidLinkSpeeds",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.roadRidLinkSpeeds",
+    "protocol": "/autonavi/roadRidLinkSpeeds.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/district",
+        "variable": "district",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/startDs",
+        "variable": "startDs",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/endDs",
+        "variable": "endDs",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "objId": true,
+        "ndsId": true,
+        "timeSlice": true,
+        "linkLength": true,
+        "avgSpeed": true,
+        "ridNo": true,
+        "seqNo": true,
+        "adCode": true,
+        "fRid": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "frid": "fRid"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/odRidLinkSpeeds",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.odRidLinkSpeeds",
+    "protocol": "/autonavi/odRidLinkSpeeds.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/district",
+        "variable": "district",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/startDs",
+        "variable": "startDs",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/endDs",
+        "variable": "endDs",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "objId": true,
+        "ndsId": true,
+        "timeSlice": true,
+        "linkLength": true,
+        "avgSpeed": true,
+        "ridNo": true,
+        "seqNo": true,
+        "adCode": true,
+        "fRid": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "frid": "fRid"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/areaHcIndex",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.areaHcIndex",
+    "protocol": "/autonavi/areaHcIndex.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "adCode": true,
+        "district": true,
+        "hc": true,
+        "population": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/areaCommuteIndexSelf",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.areaCommuteIndexSelf",
+    "protocol": "/autonavi/areaCommuteIndexSelf.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/linksType",
+        "variable": "linksType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/id",
+        "variable": "id",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timespan",
+        "variable": "timespan",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "adCode": true,
+        "district": true,
+        "timespan": true,
+        "commuteType": true,
+        "population": true,
+        "radio": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/listRid",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.listRid",
+    "protocol": "/autonavi/listRid.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/rids",
+        "variable": "rids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "rid": true,
+        "ridName": true,
+        "ridLen": true,
+        "lngLatSeq": true,
+        "roadClass": true,
+        "angle": true,
+        "dir4No": true,
+        "startObjId": true,
+        "startLng": true,
+        "startLat": true,
+        "endObjId": true,
+        "endLng": true,
+        "endLat": true,
+        "district": true,
+        "adCode": true,
+        "ds": true,
+        "laneInfoVo": {
+          "laneNum": true,
+          "laneDirs": [
+            true
+          ]
+        }
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode",
+        "laneInfoVO": "laneInfoVo"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/listInter",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.listInter",
+    "protocol": "/autonavi/listInter.yaml",
+    "parameters": [
+      {
+        "name": "/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/rids",
+        "variable": "rids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/interIds",
+        "variable": "interIds",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/ds",
+        "variable": "ds",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "interId": true,
+        "interName": true,
+        "isSignLight": true,
+        "lng": true,
+        "lat": true,
+        "district": true,
+        "adCode": true,
+        "ds": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "isSignlight": "isSignLight",
+        "adcode": "adCode"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/history",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.history",
+    "protocol": "/autonavi/history.yaml",
+    "parameters": [
+      {
+        "name": "/adcodes",
+        "variable": "adcodes",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/startDt",
+        "variable": "startDt",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/endDt",
+        "variable": "endDt",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timeGrading",
+        "variable": "timeGrading",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timePeriodList",
+        "variable": "timePeriodList",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "projection": [
+      {
+        "adCode": true,
+        "name": true,
+        "id": true,
+        "idName": true,
+        "time": true,
+        "description": true,
+        "majorRoadClass": true,
+        "slowLength": true,
+        "congestLength": true,
+        "heavyCongestLength": true,
+        "slowMileRatio": true,
+        "congestMileRatio": true,
+        "heavyCongestMileRatio": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/autoNavi/realtime",
+    "instance": "AUTO_NAVI",
+    "id": "autonavi.realtime",
+    "protocol": "/autonavi/realtime.yaml",
+    "parameters": [
+      {
+        "name": "/adcodes",
+        "variable": "adcodes",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/type",
+        "variable": "type",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/ids",
+        "variable": "ids",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/startDt",
+        "variable": "startDt",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/endDt",
+        "variable": "endDt",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/dayType",
+        "variable": "dayType",
+        "source": "JSON_INTEGER"
+      },
+      {
+        "name": "/timeGrading",
+        "variable": "timeGrading",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/timePeriodList",
+        "variable": "timePeriodList",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/size",
+        "variable": "size",
+        "source": "JSON_INTEGER"
+      }
+    ],
+    "projection": [
+      {
+        "adCode": true,
+        "name": true,
+        "id": true,
+        "idName": true,
+        "time": true,
+        "description": true,
+        "majorRoadClass": true,
+        "slowLength": true,
+        "congestLength": true,
+        "heavyCongestLength": true,
+        "slowMileRatio": true,
+        "congestMileRatio": true,
+        "heavyCongestMileRatio": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "rowAliases": {
+        "adcode": "adCode"
+      }
+    }
+  }
+]

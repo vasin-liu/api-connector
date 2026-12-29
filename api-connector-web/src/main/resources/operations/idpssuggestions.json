@@ -1,0 +1,95 @@
+[
+  {
+    "method": "GET",
+    "id": "idps.traffic-situation-congestion-reasons-suggestions",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/traffic-situation/congestion-reasons-suggestions",
+    "protocol": "/idps/traffic-situation-congestion-reasons-suggestions.yaml",
+    "parameters": [
+      {
+        "name": "district",
+        "variable": "district",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "date_type",
+        "variable": "date_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "page_size",
+        "variable": "page_size",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "pageCount": true,
+      "pageSize": true,
+      "page": true,
+      "pageContent": [
+        {
+          "num": true,
+          "longitude": true,
+          "latitude": true,
+          "crossid": true,
+          "crossName": true,
+          "status": true
+        }
+      ],
+      "totalCount": true
+    },
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "errorCode": "/code",
+      "aggregateSize": 200
+    }
+  }
+]

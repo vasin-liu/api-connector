@@ -1,0 +1,159 @@
+schema:
+  version: 1
+
+definition:
+  id: keytop.getFreeSpaceNum
+  revision: 1
+  authProfile: keytop-params-sign-v1
+
+credentials:
+  appSecret:
+    type: secret
+    valueRef: secret/keytop/app-secret
+    apiId: keytop.getFreeSpaceNum
+
+variables:
+  parkId: { type: string, scope: EXECUTION }
+  ts: { type: string, scope: EXECUTION }
+  reqId: { type: string, scope: EXECUTION }
+  appId: { type: string, scope: EXECUTION }
+  serviceCode: { type: string, scope: EXECUTION }
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  bodyPrefix: { type: string, scope: EXECUTION }
+  uriPath:
+    type: string
+    scope: GLOBAL
+    value: "/api/wec/GetFreeSpaceNum"
+  contentType:
+    type: string
+    scope: GLOBAL
+    value: "application/json;charset=UTF-8"
+  versionHeader:
+    type: string
+    scope: GLOBAL
+    value: "1.0.0"
+  acceptLanguage:
+    type: string
+    scope: GLOBAL
+    value: "zh-CN"
+  bodySuffix:
+    type: string
+    scope: GLOBAL
+    value: '"}'
+  canonical:
+    type: string
+    scope: EXECUTION
+  key:
+    type: string
+    scope: EXECUTION
+
+limits:
+  maxAuthAttempts: 2
+  maxAuthDepth: 1
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+  onStaleFlowBinding: FAIL
+
+requests:
+  demoPost:
+    method: POST
+    url: "{execution.baseUrl}{global.uriPath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      Content-Type: "{global.contentType}"
+      version: "{global.versionHeader}"
+      accept-language: "{global.acceptLanguage}"
+    body:
+      pipeline: wireBody
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  signMaterial:
+    nodes:
+      - id: canonical
+        type: canonicalizer.sorted-query
+        config:
+          encoding: none
+          separator: "&"
+          exclude:
+            - appId
+            - key
+          params:
+            parkId: { var: execution.parkId }
+            ts: { var: execution.ts }
+            reqId: { var: execution.reqId }
+            appId: { var: execution.appId }
+            serviceCode: { var: execution.serviceCode }
+        ports:
+          in: { name: query, type: object, required: true }
+          out: { name: canonical, type: bytes }
+    edges: []
+
+  digestKey:
+    nodes:
+      - id: material
+        type: canonicalizer.concat
+        config:
+          separator: "&"
+          parts:
+            - { var: execution.canonical }
+            - secretRef: appSecret
+              sink: HASH
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hasher
+        type: hasher.md5
+        config:
+          encoding: hex-upper
+        ports:
+          in: { name: in, type: bytes, required: true }
+          out: { name: md5, type: string }
+    edges:
+      - from: material.out
+        to: hasher.in
+
+  wireBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.bodyPrefix }
+            - { var: execution.key }
+            - { var: global.bodySuffix }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+
+flows:
+  business:
+    steps:
+      - id: canonicalize
+        pipeline: signMaterial
+        output:
+          execution.canonical: canonical.out
+      - id: digest
+        pipeline: digestKey
+        output:
+          execution.key: hasher.out
+      - id: demoPost
+        request: demoPost
+        pipeline: identity
+        transitions:
+          - when:
+              status: 200
+            action: SUCCESS

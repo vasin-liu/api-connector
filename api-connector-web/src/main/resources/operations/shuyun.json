@@ -1,0 +1,257 @@
+[
+  {
+    "method": "POST",
+    "path": "/shuyun/event/listEvent",
+    "id": "shuyun.listEvent",
+    "instance": "SHUYUN_READ",
+    "protocol": "/shuyun/listEvent.yaml",
+    "event": "LIST",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "createTimeEnd": true,
+      "createTimeStart": true,
+      "enterAppSn": true,
+      "eventType": true,
+      "eventTypeIncludeSub": true,
+      "id": true,
+      "isEmergencyEvent": true,
+      "name": true,
+      "sourceId": true,
+      "state": true,
+      "street": true,
+      "updateTimeEnd": true,
+      "updateTimeStart": true,
+      "current": true,
+      "size": true
+    },
+    "projection": [
+      {
+        "actionTime": true,
+        "assignee": true,
+        "assigneeName": true,
+        "createTime": true,
+        "createUser": true,
+        "createUserName": true,
+        "description": true,
+        "emergencyDegree": true,
+        "emergencyDegreeCn": true,
+        "emergencyState": true,
+        "enterAppName": true,
+        "enterAppSn": true,
+        "eventType": true,
+        "grid": true,
+        "gridName": true,
+        "gz2000Latitude": true,
+        "gz2000Longitude": true,
+        "handleAppName": true,
+        "handleAppSn": true,
+        "id": true,
+        "isEmergencyEvent": true,
+        "level": true,
+        "levelName": true,
+        "location": true,
+        "locationDetail": true,
+        "locationLatitude": true,
+        "locationLongitude": true,
+        "name": true,
+        "planTime": true,
+        "source": true,
+        "sourceName": true,
+        "state": true,
+        "stateName": true,
+        "street": true,
+        "streetName": true,
+        "typeName": true,
+        "updateTime": true,
+        "updateUser": true,
+        "updateUserName": true,
+        "url": true,
+        "village": true,
+        "villageName": true,
+        "fileInfos": [
+          {
+            "downloadUrl": true,
+            "id": true,
+            "name": true,
+            "previewUrl": true,
+            "thumbnailUrl": true,
+            "type": true,
+            "videoFirstFrameUrl": true,
+            "videoUrl": true
+          }
+        ]
+      }
+    ],
+    "preserveCode": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200,
+        "0",
+        0
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/shuyun/event/page",
+    "id": "shuyun.page",
+    "instance": "SHUYUN_READ",
+    "protocol": "/shuyun/page.yaml",
+    "event": "PAGE",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "createTimeEnd": true,
+      "createTimeStart": true,
+      "enterAppSn": true,
+      "eventType": true,
+      "eventTypeIncludeSub": true,
+      "id": true,
+      "isEmergencyEvent": true,
+      "name": true,
+      "sourceId": true,
+      "state": true,
+      "street": true,
+      "updateTimeEnd": true,
+      "updateTimeStart": true,
+      "current": true,
+      "size": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "actionTime": true,
+          "assignee": true,
+          "assigneeName": true,
+          "createTime": true,
+          "createUser": true,
+          "createUserName": true,
+          "description": true,
+          "emergencyDegree": true,
+          "emergencyDegreeCn": true,
+          "emergencyState": true,
+          "enterAppName": true,
+          "enterAppSn": true,
+          "eventType": true,
+          "grid": true,
+          "gridName": true,
+          "gz2000Latitude": true,
+          "gz2000Longitude": true,
+          "handleAppName": true,
+          "handleAppSn": true,
+          "id": true,
+          "isEmergencyEvent": true,
+          "level": true,
+          "levelName": true,
+          "location": true,
+          "locationDetail": true,
+          "locationLatitude": true,
+          "locationLongitude": true,
+          "name": true,
+          "planTime": true,
+          "source": true,
+          "sourceName": true,
+          "state": true,
+          "stateName": true,
+          "street": true,
+          "streetName": true,
+          "typeName": true,
+          "updateTime": true,
+          "updateUser": true,
+          "updateUserName": true,
+          "url": true,
+          "village": true,
+          "villageName": true,
+          "fileInfos": [
+            {
+              "downloadUrl": true,
+              "id": true,
+              "name": true,
+              "previewUrl": true,
+              "thumbnailUrl": true,
+              "type": true,
+              "videoFirstFrameUrl": true,
+              "videoUrl": true
+            }
+          ]
+        }
+      ]
+    },
+    "preserveCode": false,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/shuyun/event/complete",
+    "id": "shuyun.complete",
+    "instance": "SHUYUN_WRITE",
+    "protocol": "/shuyun/complete.yaml",
+    "event": "COMPLETE",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "completion": true,
+      "fileIds": true,
+      "handleAppSn": true,
+      "id": true,
+      "imageIds": true,
+      "loginNames": true,
+      "message": true,
+      "operateType": true,
+      "processInstanceId": true,
+      "remark": true,
+      "sourceId": true,
+      "taskId": true,
+      "verified": true
+    },
+    "projection": true,
+    "preserveCode": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200,
+        "0",
+        0
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true
+    }
+  }
+]

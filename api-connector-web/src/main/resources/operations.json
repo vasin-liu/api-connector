@@ -1,0 +1,576 @@
+{
+  "instances": {
+    "JIUSHIWULIAN": {
+      "prefix": "jiushi",
+      "profile": "track-session"
+    },
+    "HIKVISION_PARK": {
+      "prefix": "artemis",
+      "profile": "parking-signature"
+    },
+    "UNIFY_SIGNAL_SERVICE": {
+      "prefix": "fangwei",
+      "profile": "public-json"
+    },
+    "BAIDU_MAP": {
+      "prefix": "pilot",
+      "profile": "map-key"
+    },
+    "BAIDU_TRAFFIC": {
+      "prefix": "traffic",
+      "profile": "map-key"
+    },
+    "GAODE_TRAFFIC": {
+      "prefix": "gaode",
+      "profile": "sorted-query"
+    },
+    "AUTO_NAVI": {
+      "prefix": "autonavi",
+      "profile": "sorted-query"
+    },
+    "GCI": {
+      "prefix": "gci",
+      "profile": "dataset-key"
+    },
+    "GCICASEINFO": {
+      "prefix": "gcicaseinfo",
+      "profile": "dataset-key"
+    },
+    "GCICASEARCHIVE": {
+      "prefix": "gcicasearchive",
+      "profile": "dataset-key"
+    },
+    "GCIVIOLATIONTYPE": {
+      "prefix": "gciviolationtype",
+      "profile": "dataset-key"
+    },
+    "GCIVIOLATIONBEHAVIOR": {
+      "prefix": "gciviolationbehavior",
+      "profile": "dataset-key"
+    },
+    "GCIVIOLATIONBEHAVIORDETAIL": {
+      "prefix": "gciviolationbehaviordetail",
+      "profile": "dataset-key"
+    },
+    "GCIDOCUMENTTEMPLATE": {
+      "prefix": "gcidocumenttemplate",
+      "profile": "dataset-key"
+    },
+    "GCITAXIVEHICLEOVERSPEED": {
+      "prefix": "gcitaxivehicleoverspeed",
+      "profile": "dataset-key"
+    },
+    "CROSSING": {
+      "prefix": "crossing",
+      "profile": "public-json"
+    },
+    "NAVINFO": {
+      "prefix": "navinfo",
+      "profile": "public-json"
+    },
+    "IDPS": {
+      "prefix": "idps",
+      "profile": "idps-signature"
+    },
+    "OPTIMIZE": {
+      "prefix": "optimize",
+      "profile": "public-json"
+    },
+    "SITESTATUS": {
+      "prefix": "sitestatus",
+      "profile": "public-json"
+    },
+    "SITEAPPLY": {
+      "prefix": "siteapply",
+      "profile": "public-json"
+    },
+    "UNIFY_READS": {
+      "prefix": "unify",
+      "profile": "public-json"
+    },
+    "MEIYA": {
+      "prefix": "meiya",
+      "profile": "resource-grant"
+    },
+    "MONITOR": {
+      "prefix": "monitor",
+      "profile": "public-json"
+    },
+    "PUBLIC_READS": {
+      "prefix": "publicreads",
+      "profile": "public-json"
+    },
+    "HIKVISION_READ": {
+      "prefix": "hikread",
+      "profile": "parking-signature"
+    },
+    "NAV_PROCESS": {
+      "prefix": "navprocess",
+      "profile": "public-json"
+    },
+    "KEYTOP": {
+      "prefix": "keytop",
+      "profile": "parking-body-digest"
+    },
+    "SHUYUN_READ": {
+      "prefix": "shuyun",
+      "profile": "event-sm3"
+    },
+    "SHUYUN_WRITE": {
+      "prefix": "shuyunwrite",
+      "profile": "event-sm3"
+    },
+    "HIKVISION_SCREENSHOT": {
+      "prefix": "hikmore",
+      "profile": "parking-signature"
+    },
+    "PUBLIC_MORE": {
+      "prefix": "publicmore",
+      "profile": "public-json"
+    },
+    "METRO": {
+      "prefix": "metro",
+      "profile": "metro-header"
+    },
+    "DIRECTORY": {
+      "prefix": "directory",
+      "profile": "directory-grant"
+    },
+    "VEHICLES": {
+      "prefix": "vehicles",
+      "profile": "vehicle-challenge"
+    },
+    "VEHICLE_INSERT": {
+      "prefix": "vehicleinsert",
+      "profile": "vehicle-challenge"
+    },
+    "VEHICLE_DELETE": {
+      "prefix": "vehicledelete",
+      "profile": "vehicle-challenge"
+    },
+    "HIKVISION_SUBSCRIBE": {
+      "prefix": "hiksubscribe",
+      "profile": "parking-signature"
+    },
+    "HIKVISION_UNSUBSCRIBE": {
+      "prefix": "hikunsubscribe",
+      "profile": "parking-signature"
+    },
+    "GAODE_OPEN": {
+      "prefix": "gaodeopen",
+      "profile": "gaode-open-key"
+    },
+    "HDMAP": {
+      "prefix": "hdmap",
+      "profile": "hdmap-token"
+    },
+    "AREA_CREATE": {
+      "prefix": "areacreate",
+      "profile": "public-json"
+    },
+    "SIGNAL_CONTROL": {
+      "prefix": "signalcontrol",
+      "profile": "public-json"
+    },
+    "GAODE_GRID": {
+      "prefix": "gaodegrid",
+      "profile": "sorted-query-body-key"
+    },
+    "GAODE_CREATE": {
+      "prefix": "gaodecreate",
+      "profile": "sorted-query-body-key"
+    },
+    "HIKVISION_PMS": {
+      "prefix": "hikpms",
+      "profile": "pms-token"
+    },
+    "FLEET": {
+      "prefix": "pony",
+      "profile": "pony-fleet-session"
+    },
+    "RES_PLATFORM": {
+      "prefix": "resplatform",
+      "profile": "platform-grant"
+    },
+    "RES_TRAFFIC": {
+      "prefix": "restraffic",
+      "profile": "public-json"
+    },
+    "KEDAQUERY": {
+      "prefix": "kedaquery",
+      "profile": "privilege-login"
+    },
+    "KEDAADD": {
+      "prefix": "kedaadd",
+      "profile": "privilege-login"
+    },
+    "KEDAEDIT": {
+      "prefix": "kedaedit",
+      "profile": "privilege-login"
+    },
+    "KEDADELETE": {
+      "prefix": "kedadelete",
+      "profile": "privilege-login"
+    },
+    "QYH_UAV": {
+      "prefix": "qyhuav",
+      "profile": "public-json"
+    },
+    "TRAFFIC_GEO": {
+      "prefix": "trafficgeo",
+      "profile": "idps-signature"
+    },
+    "TRAFFIC_MEIYA": {
+      "prefix": "trafficmeiya",
+      "profile": "traffic-key-check"
+    },
+    "VIDEOREAD": {
+      "prefix": "videoread",
+      "profile": "video-account"
+    },
+    "VIDEOPLAY": {
+      "prefix": "videoplay",
+      "profile": "video-account"
+    },
+    "VIDEOPRESET": {
+      "prefix": "videopreset",
+      "profile": "video-account"
+    },
+    "VIDEOPTZ": {
+      "prefix": "videoptz",
+      "profile": "video-account"
+    },
+    "VIDEOPLAN": {
+      "prefix": "videoplan",
+      "profile": "video-account"
+    },
+    "IVSPREAD": {
+      "prefix": "ivspread",
+      "profile": "ivsp-account"
+    },
+    "IVSPSUBSCRIBE": {
+      "prefix": "ivspsubscribe",
+      "profile": "ivsp-account"
+    },
+    "IVSPCANCEL": {
+      "prefix": "ivspcancel",
+      "profile": "ivsp-account"
+    },
+    "QYHVEHICLE": {
+      "prefix": "qyhvehicle",
+      "profile": "dataset-key"
+    },
+    "QYHTASK": {
+      "prefix": "qyhtask",
+      "profile": "dataset-key"
+    },
+    "PYZHBC": {
+      "prefix": "pyzhbc",
+      "profile": "parking-access"
+    },
+    "PCITIME": {
+      "prefix": "pcitime",
+      "profile": "public-json"
+    },
+    "PCISHORT": {
+      "prefix": "pcishort",
+      "profile": "public-json"
+    },
+    "PCIPEAK": {
+      "prefix": "pcipeak",
+      "profile": "peak-bearer"
+    },
+    "JINGYI": {
+      "prefix": "jingyi",
+      "profile": "unit-access"
+    },
+    "CHANGCHUN": {
+      "prefix": "changchun",
+      "profile": "roadnet-trace"
+    },
+    "OMOFCAMERA": {
+      "prefix": "omofcamera",
+      "profile": "omof-account"
+    },
+    "OMOFRAW": {
+      "prefix": "omofraw",
+      "profile": "omof-account"
+    },
+    "OMOFSHARE": {
+      "prefix": "omofshare",
+      "profile": "omof-account"
+    },
+    "XINSHIQI": {
+      "prefix": "xinshiqi",
+      "profile": "vehicle-access"
+    },
+    "TUQIANG": {
+      "prefix": "tuqiang",
+      "profile": "position-form"
+    },
+    "XINYUE": {
+      "prefix": "xinyue",
+      "profile": "track-body"
+    },
+    "NVLOOKUP": {
+      "prefix": "nvlookup",
+      "profile": "public-json"
+    },
+    "NVLEARNING": {
+      "prefix": "nvlearning",
+      "profile": "public-json"
+    },
+    "NVSYNC": {
+      "prefix": "nvsync",
+      "profile": "public-json"
+    },
+    "HIKIMAGE": {
+      "prefix": "hikimage",
+      "profile": "parking-signature"
+    },
+    "PMSIMAGE": {
+      "prefix": "pmsimage",
+      "profile": "pms-token"
+    },
+    "EMBEDDING": {
+      "prefix": "embedding",
+      "profile": "public-json"
+    },
+    "QYH_GPS": {
+      "prefix": "qyhgps",
+      "profile": "gps-session"
+    },
+    "UTCS_SITE": {
+      "prefix": "utcssite",
+      "profile": "public-json"
+    },
+    "UTCS_PHASE": {
+      "prefix": "utcsphase",
+      "profile": "public-json"
+    },
+    "UTCS_PLAN": {
+      "prefix": "utcsplan",
+      "profile": "public-json"
+    },
+    "TIMETABLE": {
+      "prefix": "timetable",
+      "profile": "public-json"
+    },
+    "VIEW_READS": {
+      "prefix": "viewreads",
+      "profile": "public-json"
+    },
+    "OCR_URL": {
+      "prefix": "ocrurl",
+      "profile": "public-json"
+    },
+    "OCR_BASE64": {
+      "prefix": "ocrbase64",
+      "profile": "public-json"
+    },
+    "GOLDMSG": {
+      "prefix": "goldmsg",
+      "profile": "file-ticket"
+    },
+    "RES_SHARE_WRITE": {
+      "prefix": "resshare",
+      "profile": "public-json"
+    },
+    "GZPARK_INSIDE": {
+      "prefix": "gzparkinside",
+      "profile": "public-json"
+    },
+    "GZPARK_OUTSIDE": {
+      "prefix": "gzparkoutside",
+      "profile": "public-json"
+    },
+    "GZPARK_GAMES": {
+      "prefix": "gzparkgames",
+      "profile": "public-json"
+    },
+    "GZGW_LOGIN": {
+      "prefix": "gzgwlogin",
+      "profile": "public-json"
+    },
+    "GZGW_FORECAST": {
+      "prefix": "gzgwforecast",
+      "profile": "public-json"
+    },
+    "HUADU": {
+      "prefix": "huadu",
+      "profile": "public-json"
+    },
+    "FUSION_PAGE": {
+      "prefix": "fusionpage",
+      "profile": "public-json"
+    },
+    "AGITS": {
+      "prefix": "agits",
+      "profile": "agits-grant"
+    },
+    "CETC": {
+      "prefix": "cetc",
+      "profile": "cetc-sm4-body-v1"
+    },
+    "DIKE": {
+      "prefix": "dike",
+      "profile": "public-json"
+    },
+    "UCC_READS": {
+      "prefix": "uccreads",
+      "profile": "public-json"
+    },
+    "NET_VIDEO": {
+      "prefix": "netvideo",
+      "profile": "public-json"
+    },
+    "YHB": {
+      "prefix": "yhb",
+      "profile": "yhb-user"
+    },
+    "HP_SMS": {
+      "prefix": "hpgovsms",
+      "profile": "public-json"
+    },
+    "PUBLIC_SSO": {
+      "prefix": "publicsso",
+      "profile": "public-json"
+    },
+    "PUBLIC_MODIFY": {
+      "prefix": "publicmodify",
+      "profile": "public-json"
+    },
+    "PUBLIC_RESET": {
+      "prefix": "publicreset",
+      "profile": "public-json"
+    },
+    "IDENTITY_SEARCH": {
+      "prefix": "identitysearch",
+      "profile": "resource-grant"
+    },
+    "HUAWEI_IVS": {
+      "prefix": "huawei-ivs",
+      "profile": "public-json"
+    },
+    "IDPS_USER": {
+      "prefix": "idpsuser",
+      "profile": "public-json"
+    },
+    "PUBLIC_INSERT": {
+      "prefix": "publicinsert",
+      "profile": "public-json"
+    },
+    "PUBLIC_UPDATE": {
+      "prefix": "publicupdate",
+      "profile": "public-json"
+    },
+    "PUBLIC_LOG": {
+      "prefix": "publiclog",
+      "profile": "public-json"
+    },
+    "PCI_STREAM": {
+      "prefix": "pcistream",
+      "profile": "public-json"
+    },
+    "TCPL_ALIVE": {
+      "prefix": "tcplalive",
+      "profile": "public-json"
+    }
+  },
+  "groups": [
+    "/operations/jiushi.json",
+    "/operations/artemis.json",
+    "/operations/fangwei.json",
+    "/operations/pilot.json",
+    "/operations/traffic.json",
+    "/operations/gaode.json",
+    "/operations/autonavi.json",
+    "/operations/gci.json",
+    "/operations/crossing.json",
+    "/operations/gaodetyped.json",
+    "/operations/navinfo.json",
+    "/operations/idps.json",
+    "/operations/signal.json",
+    "/operations/unify.json",
+    "/operations/meiya.json",
+    "/operations/idpsdetails.json",
+    "/operations/idpssuggestions.json",
+    "/operations/monitor.json",
+    "/operations/publicread.json",
+    "/operations/hikread.json",
+    "/operations/mapread.json",
+    "/operations/navprocess.json",
+    "/operations/keytop.json",
+    "/operations/shuyun.json",
+    "/operations/hikmore.json",
+    "/operations/publicmore.json",
+    "/operations/mapmore.json",
+    "/operations/metro.json",
+    "/operations/directory.json",
+    "/operations/vehicles.json",
+    "/operations/vehiclepages.json",
+    "/operations/vehicledevices.json",
+    "/operations/vehiclewrites.json",
+    "/operations/hikwrite.json",
+    "/operations/gaodeextra.json",
+    "/operations/hdmap.json",
+    "/operations/jsonwrites.json",
+    "/operations/gaodefinal.json",
+    "/operations/hikpms.json",
+    "/operations/fleet.json",
+    "/operations/resplatform.json",
+    "/operations/respost.json",
+    "/operations/keda.json",
+    "/operations/idpsindex.json",
+    "/operations/qyhuav.json",
+    "/operations/trafficgeo.json",
+    "/operations/trafficmeiya.json",
+    "/operations/videoapp.json",
+    "/operations/ivsp.json",
+    "/operations/qyhsupport.json",
+    "/operations/pyzhbc.json",
+    "/operations/pciflow.json",
+    "/operations/jingyi.json",
+    "/operations/changchun.json",
+    "/operations/omof.json",
+    "/operations/xinshiqi.json",
+    "/operations/tuqiang.json",
+    "/operations/xinyue.json",
+    "/operations/idpsnv.json",
+    "/operations/hikimage.json",
+    "/operations/embedding.json",
+    "/operations/qyhgps.json",
+    "/operations/utcssite.json",
+    "/operations/utcsphase.json",
+    "/operations/utcsplan.json",
+    "/operations/timetable.json",
+    "/operations/viewreads.json",
+    "/operations/dococr.json",
+    "/operations/goldmsg.json",
+    "/operations/resshare.json",
+    "/operations/gzpark.json",
+    "/operations/gzgateway.json",
+    "/operations/huadu.json",
+    "/operations/fusionpage.json",
+    "/operations/idpspark.json",
+    "/operations/agits.json",
+    "/operations/cetc.json",
+    "/operations/dike.json",
+    "/operations/uccreads.json",
+    "/operations/netvideo.json",
+    "/operations/yhb.json",
+    "/operations/hpgovsms.json",
+    "/operations/publicsso.json",
+    "/operations/publicpassword.json",
+    "/operations/resdownload.json",
+    "/operations/resdevice.json",
+    "/operations/viewdetail.json",
+    "/operations/identitysearch.json",
+    "/operations/huaweiivs.json",
+    "/operations/idpsuser.json",
+    "/operations/publicuser.json",
+    "/operations/publiclog.json",
+    "/operations/pcistream.json",
+    "/operations/tcplalive.json"
+  ]
+}

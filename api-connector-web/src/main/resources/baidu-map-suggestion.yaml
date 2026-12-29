@@ -1,0 +1,56 @@
+schema:
+  version: 1
+definition:
+  id: baidu-map.suggestion
+  revision: 1
+  authProfile: baidu-map-ak
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/baidu-map/ak
+    apiId: baidu-map.suggestion
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  query: { type: string, scope: EXECUTION }
+  region: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  suggestion:
+    method: GET
+    url: "{execution.baseUrl}/place/v2/suggestion"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      query: "{execution.query}"
+      region: "{execution.region}"
+      city_limit: "true"
+      output: json
+      ak: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: suggestion
+        request: suggestion
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

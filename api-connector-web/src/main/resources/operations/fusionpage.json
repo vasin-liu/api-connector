@@ -1,0 +1,200 @@
+[
+  {
+    "method": "GET",
+    "path": "/mapService/videoFusedInfoPage",
+    "instance": "FUSION_PAGE",
+    "id": "fusionpage.read",
+    "protocol": "/fusionpage/read.yaml",
+    "parameters": [
+      {
+        "name": "createTime",
+        "variable": "createTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "createUserId",
+        "variable": "createUserId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "createUserName",
+        "variable": "createUserName",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "devId",
+        "variable": "devId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "extData",
+        "variable": "extData",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "layersParam",
+        "variable": "layersParam",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "modifyTime",
+        "variable": "modifyTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "modifyUserId",
+        "variable": "modifyUserId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "modifyUserName",
+        "variable": "modifyUserName",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "name",
+        "variable": "name",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "pageNum",
+        "variable": "pageNum",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "videoAttachmentId",
+        "variable": "videoAttachmentId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "videoPlayUrl",
+        "variable": "videoPlayUrl",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "videoPreset",
+        "variable": "videoPreset",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "orderBy",
+        "variable": "orderBy",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "selectColumnNames",
+        "variable": "selectColumnNames",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "advancedFeature",
+        "variable": "advancedFeature",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/message",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "preserveCode": true,
+    "projection": {
+      "current": 1,
+      "size": 10,
+      "total": 0,
+      "pages": 0,
+      "records": [
+        {
+          "id": "$integer",
+          "createTime": "$integer",
+          "createUserId": "$string",
+          "createUserName": "$string",
+          "deviceId": "$string",
+          "extData": "$string",
+          "fusedParam": "$object",
+          "layersParam": "$string",
+          "modifyTime": "$integer",
+          "modifyUserId": "$string",
+          "modifyUserName": "$string",
+          "name": "$string",
+          "videoAttachmentId": "$string",
+          "videoPlayUrl": "$string",
+          "videoPreset": "$string"
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,71 @@
+schema: { version: 1 }
+definition:
+  id: fusionpage.read
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  createTime: { type: string, scope: EXECUTION }
+  createUserId: { type: string, scope: EXECUTION }
+  createUserName: { type: string, scope: EXECUTION }
+  devId: { type: string, scope: EXECUTION }
+  extData: { type: string, scope: EXECUTION }
+  id: { type: string, scope: EXECUTION }
+  layersParam: { type: string, scope: EXECUTION }
+  modifyTime: { type: string, scope: EXECUTION }
+  modifyUserId: { type: string, scope: EXECUTION }
+  modifyUserName: { type: string, scope: EXECUTION }
+  name: { type: string, scope: EXECUTION }
+  pageNum: { type: string, scope: EXECUTION }
+  pageSize: { type: string, scope: EXECUTION }
+  videoAttachmentId: { type: string, scope: EXECUTION }
+  videoPlayUrl: { type: string, scope: EXECUTION }
+  videoPreset: { type: string, scope: EXECUTION }
+  orderBy: { type: string, scope: EXECUTION }
+  selectColumnNames: { type: string, scope: EXECUTION }
+  advancedFeature: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/mapserver-service/videoFusedInfo/v2/page"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      createTime: { template: "{execution.createTime}", includeEmpty: false }
+      createUserId: { template: "{execution.createUserId}", includeEmpty: false }
+      createUserName: { template: "{execution.createUserName}", includeEmpty: false }
+      devId: { template: "{execution.devId}", includeEmpty: false }
+      extData: { template: "{execution.extData}", includeEmpty: false }
+      id: { template: "{execution.id}", includeEmpty: false }
+      layersParam: { template: "{execution.layersParam}", includeEmpty: false }
+      modifyTime: { template: "{execution.modifyTime}", includeEmpty: false }
+      modifyUserId: { template: "{execution.modifyUserId}", includeEmpty: false }
+      modifyUserName: { template: "{execution.modifyUserName}", includeEmpty: false }
+      name: { template: "{execution.name}", includeEmpty: false }
+      pageNum: { template: "{execution.pageNum}", includeEmpty: false }
+      pageSize: { template: "{execution.pageSize}", includeEmpty: false }
+      videoAttachmentId: { template: "{execution.videoAttachmentId}", includeEmpty: false }
+      videoPlayUrl: { template: "{execution.videoPlayUrl}", includeEmpty: false }
+      videoPreset: { template: "{execution.videoPreset}", includeEmpty: false }
+      orderBy: { template: "{execution.orderBy}", includeEmpty: false }
+      selectColumnNames: { template: "{execution.selectColumnNames}", includeEmpty: false }
+      advancedFeature: { template: "{execution.advancedFeature}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

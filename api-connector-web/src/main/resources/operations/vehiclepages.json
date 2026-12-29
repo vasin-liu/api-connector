@@ -1,0 +1,679 @@
+[
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/illegal/queryList",
+    "instance": "VEHICLES",
+    "id": "vehicles.MotorIllegalQuery",
+    "protocol": "/vehicles/MotorIllegalQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "filterPlateNums": [
+        "$string"
+      ],
+      "multiPlateNums": [
+        "$string"
+      ],
+      "carNumType": "$string",
+      "startTimeStr": "$string",
+      "endTimeStr": "$string",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "channelCodes": [
+        "$string"
+      ],
+      "plateTypes": [
+        "$string"
+      ],
+      "carWayCode": "$integer",
+      "recTypes": [
+        "$integer"
+      ],
+      "speedRange": "$string",
+      "carBrand": "$string",
+      "carDirect": "$string",
+      "carColor": "$integer",
+      "carColors": [
+        "$integer"
+      ],
+      "plateColors": [
+        "$string"
+      ],
+      "order": "$object"
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "nextPage": true,
+      "message": true,
+      "results": [
+        {
+          "recordId": true,
+          "plateNum": true,
+          "plateType": true,
+          "carNumTypeStr": true,
+          "carNumType": true,
+          "plateColor": true,
+          "plateColorStr": true,
+          "recType": true,
+          "recTypeStr": true,
+          "capTime": true,
+          "capTimeStr": true,
+          "capTimeStrSSS": true,
+          "channelCode": true,
+          "channelSn": true,
+          "channelId": true,
+          "channelName": true,
+          "saasChannelCode": true,
+          "deviceName": true,
+          "orgName": true,
+          "carSpeed": true,
+          "maxSpeed": true,
+          "minSpeed": true,
+          "scaleStr": true,
+          "carColor": true,
+          "carColorStr": true,
+          "carColorExt": true,
+          "carDirect": true,
+          "carDirectStr": true,
+          "carDirectExt": true,
+          "carBrand": true,
+          "carBrandStr": true,
+          "carWayCode": true,
+          "carWayCodeStr": true,
+          "carType": true,
+          "carTypeStr": true,
+          "illegalCarType": true,
+          "illegalAct": true,
+          "illegalCode": true,
+          "changePlateType": true,
+          "plateNumUrl": true,
+          "compositeCarImgUrl": true,
+          "createTime": true,
+          "createTimeStr": true,
+          "carImgUrlList": [
+            true
+          ],
+          "carImgUrlThumbnailList": [
+            true
+          ],
+          "carImgUrlCompositelList": [
+            true
+          ],
+          "videoImgUrlList": [
+            true
+          ],
+          "faceImgUrlList": [
+            true
+          ],
+          "imageList": [
+            {
+              "imgUrl": true,
+              "imgWidth": true,
+              "imgSize": true,
+              "imgIdx": true,
+              "imgHeight": true,
+              "id": true,
+              "imgDate": true,
+              "picRecordId": true,
+              "dpRecordId": true,
+              "imgPixel": true,
+              "parentImgIdx": true,
+              "objLeft": true,
+              "objRight": true,
+              "objTop": true,
+              "objBottom": true,
+              "imgType": true
+            }
+          ],
+          "flag": true,
+          "isSafed": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/nonMotorIllegal/queryList",
+    "instance": "VEHICLES",
+    "id": "vehicles.NonMotorIllegalQuery",
+    "protocol": "/vehicles/NonMotorIllegalQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "startTimeStr": "$string",
+      "endTimeStr": "$string",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "multiPlateNums": [
+        "$string"
+      ],
+      "recTypes": [
+        "$integer"
+      ],
+      "carColors": [
+        "$integer"
+      ],
+      "channelCodes": [
+        "$string"
+      ],
+      "vehicleColor": "$integer",
+      "vehicleType": "$integer",
+      "accompanyNumber": "$integer",
+      "gender": "$string"
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "nextPage": true,
+      "message": true,
+      "results": [
+        {
+          "recordId": true,
+          "sourceId": true,
+          "recType": true,
+          "recTypeStr": true,
+          "capTime": true,
+          "capTimeStr": true,
+          "capTimeStrSSS": true,
+          "capTimeStrUtc": true,
+          "channelCode": true,
+          "channelName": true,
+          "plateNum": true,
+          "accompanyNumber": true,
+          "age": true,
+          "gender": true,
+          "genderStr": true,
+          "hat": true,
+          "hasBag": true,
+          "coatColor": true,
+          "coatColorStr": true,
+          "coatLength": true,
+          "coatLengthStr": true,
+          "coatStyle": true,
+          "coatStyleStr": true,
+          "trousersColor": true,
+          "trousersColorStr": true,
+          "trousersLen": true,
+          "trousersLenStr": true,
+          "trousersStyle": true,
+          "trousersStyleStr": true,
+          "vehicleColor": true,
+          "vehicleColorStr": true,
+          "vehicleType": true,
+          "vehicleTypeStr": true,
+          "carImgUrlList": [
+            true
+          ],
+          "carImgUrl": true,
+          "carImgUrl1": true,
+          "faceImageUrl": true,
+          "imageList": [
+            {
+              "imgUrl": true,
+              "imgType": true,
+              "imgWidth": true,
+              "imgHeight": true
+            }
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/illegal/speed/records",
+    "instance": "VEHICLES",
+    "id": "vehicles.IllegalSpeedQuery",
+    "protocol": "/vehicles/IllegalSpeedQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "startTime": "$integer",
+      "endTime": "$integer",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "illegalType": "$integer",
+      "intervalIds": [
+        "$string"
+      ],
+      "plateTypes": [
+        "$string"
+      ],
+      "beginAvgSpeed": "$integer",
+      "endAvgSpeed": "$integer",
+      "filterPlateNums": [
+        "$string"
+      ],
+      "multiPlateNums": [
+        "$string"
+      ],
+      "scaleMin": "$string",
+      "scaleMax": "$string"
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "nextPage": true,
+      "message": true,
+      "results": [
+        {
+          "id": true,
+          "plateNumber": true,
+          "plateType": true,
+          "plateTypeName": true,
+          "avgSpeed": true,
+          "avgSpeedStr": true,
+          "avgTime": true,
+          "highestSpeed": true,
+          "lowestSpeed": true,
+          "speedLimit": true,
+          "speedLimitStr": true,
+          "speedScale": true,
+          "speedScaleStr": true,
+          "illegalType": true,
+          "illegalDesc": true,
+          "illegalCarType": true,
+          "carType": true,
+          "intervalCode": true,
+          "intervalName": true,
+          "illegalPlaceStart": true,
+          "illegalPlaceEnd": true,
+          "startChannelId": true,
+          "endChannelId": true,
+          "startDevId": true,
+          "endDevId": true,
+          "startTime": true,
+          "startTimeStr": true,
+          "startTimeStrSSS": true,
+          "endTime": true,
+          "endTimeStr": true,
+          "endTimeStrSSS": true,
+          "createTime": true,
+          "insertTime": true,
+          "updateTime": true,
+          "beginImgList": [
+            true
+          ],
+          "beginPlateImg": true,
+          "startImg01": true,
+          "endImgList": [
+            true
+          ],
+          "endImg01": true,
+          "endPlateImg": true,
+          "beginBindImages": [
+            "$object"
+          ],
+          "endBindImages": [
+            "$object"
+          ],
+          "startRecordId": true,
+          "endRecordId": true,
+          "startSpotId": true,
+          "endSpotId": true,
+          "startSpotName": true,
+          "endSpotName": true,
+          "startLaneNameStr": true,
+          "endLaneNameStr": true,
+          "startPlateColor": true,
+          "startPlateColorId": true,
+          "endPlateColor": true,
+          "endPlateColorId": true,
+          "startVehicleColor": true,
+          "startVehicleColorId": true,
+          "endVehicleColor": true,
+          "endVehicleColorId": true,
+          "startLng": true,
+          "startLat": true,
+          "endLng": true,
+          "endLat": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/multiIllegal",
+    "instance": "VEHICLES",
+    "id": "vehicles.MultiIllegalQuery",
+    "protocol": "/vehicles/MultiIllegalQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "startTimeStr": "$string",
+      "endTimeStr": "$string",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "channelCodes": [
+        "$string"
+      ],
+      "plateNum": "$string",
+      "illegalCountLeft": "$string",
+      "plateTypes": [
+        "$string"
+      ],
+      "carWayCode": "$integer",
+      "recTypes": [
+        "$integer"
+      ],
+      "speedRange": "$string",
+      "carBrand": "$string",
+      "carDirect": "$string",
+      "carColor": "$integer",
+      "carColors": [
+        "$integer"
+      ],
+      "plateColors": [
+        "$string"
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "nextPage": true,
+      "message": true,
+      "results": [
+        {
+          "illegalCount": true,
+          "carNumType": true,
+          "plateType": true,
+          "carNumTypeStr": true,
+          "plateNum": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/illegalLib",
+    "instance": "VEHICLES",
+    "id": "vehicles.IllegalLibQuery",
+    "protocol": "/vehicles/IllegalLibQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "filterPlateNums": [
+        "$string"
+      ],
+      "multiPlateNums": [
+        "$string"
+      ],
+      "startTimeStr": "$string",
+      "endTimeStr": "$string",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "channelCodes": [
+        "$string"
+      ],
+      "plateTypes": [
+        "$string"
+      ],
+      "recTypes": [
+        "$integer"
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "nextPage": true,
+      "message": true,
+      "results": [
+        {
+          "recordId": true,
+          "plateNum": true,
+          "plateType": true,
+          "carNumTypeStr": true,
+          "carNumType": true,
+          "plateColor": true,
+          "plateColorStr": true,
+          "recType": true,
+          "recTypeStr": true,
+          "capTime": true,
+          "capTimeStr": true,
+          "capTimeStrSSS": true,
+          "channelCode": true,
+          "channelSn": true,
+          "channelId": true,
+          "channelName": true,
+          "saasChannelCode": true,
+          "deviceName": true,
+          "orgName": true,
+          "carSpeed": true,
+          "maxSpeed": true,
+          "minSpeed": true,
+          "scaleStr": true,
+          "carColor": true,
+          "carColorStr": true,
+          "carColorExt": true,
+          "carDirect": true,
+          "carDirectStr": true,
+          "carDirectExt": true,
+          "carBrand": true,
+          "carBrandStr": true,
+          "carWayCode": true,
+          "carWayCodeStr": true,
+          "carType": true,
+          "carTypeStr": true,
+          "illegalCarType": true,
+          "illegalAct": true,
+          "illegalCode": true,
+          "changePlateType": true,
+          "plateNumUrl": true,
+          "compositeCarImgUrl": true,
+          "createTime": true,
+          "createTimeStr": true,
+          "carImgUrlList": [
+            true
+          ],
+          "carImgUrlThumbnailList": [
+            true
+          ],
+          "carImgUrlCompositelList": [
+            true
+          ],
+          "videoImgUrlList": [
+            true
+          ],
+          "faceImgUrlList": [
+            true
+          ],
+          "imageList": [
+            {
+              "imgUrl": true,
+              "imgWidth": true,
+              "imgSize": true,
+              "imgIdx": true,
+              "imgHeight": true,
+              "id": true,
+              "imgDate": true,
+              "picRecordId": true,
+              "dpRecordId": true,
+              "imgPixel": true,
+              "parentImgIdx": true,
+              "objLeft": true,
+              "objRight": true,
+              "objTop": true,
+              "objBottom": true,
+              "imgType": true
+            }
+          ],
+          "flag": true,
+          "isSafed": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/eventdetect/v1/trafficevent/trafficeventpagelist",
+    "instance": "VEHICLES",
+    "id": "vehicles.TrafficEventPageList",
+    "protocol": "/vehicles/TrafficEventPageList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "eventType": [
+        "$string"
+      ],
+      "pageNum": "$integer",
+      "pageSize": "$integer",
+      "isShowShieldData": "$integer",
+      "startTime": "$string",
+      "endTime": "$string",
+      "operStatus": "$integer",
+      "orgNodeId": [
+        "$string"
+      ],
+      "channelId": [
+        "$string"
+      ],
+      "deviceId": [
+        "$string"
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "nextPage": true,
+      "message": true,
+      "results": [
+        {
+          "id": true,
+          "recordId": true,
+          "eventType": true,
+          "eventTypeStr": true,
+          "capTime": true,
+          "channelCode": true,
+          "channelCodeName": true,
+          "channelId": true,
+          "userChannelCode": true,
+          "deviceId": true,
+          "category": true,
+          "dataSource": true,
+          "plateNum": true,
+          "plateType": true,
+          "plateTypeStr": true,
+          "plateColor": true,
+          "plateNumUrl": true,
+          "operStatus": true,
+          "operStatusStr": true,
+          "carSpeed": true,
+          "maxSpeed": true,
+          "jamRealLength": true,
+          "carBrand": true,
+          "carColor": true,
+          "carDirect": true,
+          "carHeight": true,
+          "carLength": true,
+          "carWidth": true,
+          "carType": true,
+          "carWayCode": true,
+          "createTime": true,
+          "userName": true,
+          "memo": true,
+          "carImgUrl": true,
+          "carImgUrlList": [
+            true
+          ],
+          "carImgUrlCompositelList": [
+            true
+          ],
+          "carImgUrlThumbnailList": [
+            true
+          ],
+          "videoImgUrlList": [
+            true
+          ],
+          "imageList": [
+            "$object"
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  }
+]

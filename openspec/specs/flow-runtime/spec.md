@@ -85,7 +85,11 @@ Variables SHALL have scopes GLOBAL, SESSION, EXECUTION, FLOW, and LOCAL. GLOBAL 
 - **THEN** the execution ends with CANCELLED and no additional outbound request is sent
 
 ### Requirement: Assign can stamp ISO-offset time and generate a nonce
-Flow assign SHALL support `{ now: epochMillis }`, `{ now: epochSeconds }`, `{ now: isoOffset }`, and `{ generate: nonce }`. `epochSeconds` MUST be the injected clock's millisecond instant divided by 1000, truncated toward zero, and assigned as an integer whose decimal text has no fraction. `isoOffset` MUST format the injected clock instant in that clock's zone as `yyyy-MM-dd'T'HH:mm:ssXXX`. `generate: nonce` MUST take the next value from an injectable nonce source so successive assigns (including after `RETRY_FLOW`) yield distinct values. Flow MUST NOT compute HMAC, sort query maps, or percent-encode query keys. An unknown `now` or `generate` form MUST fail validation.
+Flow assign SHALL support `{ now: epochMillis }`, `{ now: epochSeconds }`, `{ now: isoOffset }`, and `{ generate: nonce }`.
+
+#### Scenario: A flow evaluates a clock or nonce assignment
+- **WHEN** a flow evaluates a clock or nonce assignment
+- **THEN** `epochSeconds` MUST be the injected clock's millisecond instant divided by 1000, truncated toward zero, and assigned as an integer whose decimal text has no fraction. `isoOffset` MUST format the injected clock instant in that clock's zone as `yyyy-MM-dd'T'HH:mm:ssXXX`. `generate: nonce` MUST take the next value from an injectable nonce source so successive assigns (including after `RETRY_FLOW`) yield distinct values. Flow MUST NOT compute HMAC, sort query maps, or percent-encode query keys. An unknown `now` or `generate` form MUST fail validation.
 
 #### Scenario: isoOffset uses clock instant and zone
 - **WHEN** a step assigns `{ now: isoOffset }` with a clock instant of 1000 ms in UTC
@@ -104,7 +108,11 @@ Flow assign SHALL support `{ now: epochMillis }`, `{ now: epochSeconds }`, `{ no
 - **THEN** validation fails and the definition is not compiled
 
 ### Requirement: CONTINUE on HTTP 401 is not CHALLENGE
-When a step transition matches HTTP 401 (alone or with body conditions) and selects action `CONTINUE`, the system SHALL advance to the next step and MUST NOT classify that request step as `StepOutcome.CHALLENGE`, MUST NOT start Authentication Flow solely because of that transition, and MUST NOT treat the 401 as an unmatched failure. Challenge field binding SHALL use subsequent `EXTRACT` steps against the retained last response (request steps do not apply extract inline). Business-step `AUTHENTICATE` on 401 remains a separate transition action.
+When a step transition matches HTTP 401 (alone or with body conditions) and selects action `CONTINUE`, the system SHALL advance to the next step and MUST NOT classify that request step as `StepOutcome.CHALLENGE`, MUST NOT start Authentication Flow solely because of that transition, and MUST NOT treat the 401 as an unmatched failure.
+
+#### Scenario: The runtime follows CONTINUE after HTTP 401
+- **WHEN** the runtime follows CONTINUE after HTTP 401
+- **THEN** Challenge field binding SHALL use subsequent `EXTRACT` steps against the retained last response (request steps do not apply extract inline). Business-step `AUTHENTICATE` on 401 remains a separate transition action.
 
 #### Scenario: Auth hop continues after 401 challenge body
 - **WHEN** an authentication-flow request returns HTTP 401 with a JSON body containing challenge fields and the first matching transition is `CONTINUE`
@@ -135,3 +143,14 @@ When a completed response matches `RETRY_FLOW`, the runtime SHALL run that defin
 #### Scenario: Safe replay sends again with no authentication flow
 - **WHEN** a safely replayable request matches `RETRY_REQUEST` and the definition declares no authentication flow
 - **THEN** FakeTransport records a second request for that step and the authentication flow does not run
+
+### Requirement: 显式 JSON 对象绑定
+运行时 SHALL 在配置 input.object 时仅编码对应执行变量，缺失时拒绝发送，不回退到执行上下文。
+
+#### Scenario: 额外变量隔离
+- **WHEN** 步骤绑定一个对象且执行上下文还包含地址和内部调用标识
+- **THEN** 仅指定对象进入请求体
+
+#### Scenario: 对象引用不存在
+- **WHEN** 显式对象引用无法解析
+- **THEN** 不发送 HTTP 请求

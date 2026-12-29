@@ -1,0 +1,23 @@
+# path | upstream | required (!), integer (#) | expected data (page responses arrive as dataList)
+/event/alarmlist|/openapi/v2/event/alarmlist|nodeId roadType eventSource minIndex minMileage minDuration retCoordType returnType originType|[{"eventId":"E","baiduEvents":[]}]
+/event/alarmdetail|/openapi/v2/event/alarmdetail|!nodeId !eventId|{"eventId":"E","congestIndex":1.5}
+/event/alarmcurve|/openapi/v2/event/alarmcurve|!nodeId !eventId|[{"datatime":"t","speed":2.5}]
+/base/levelnodesinfo|/openapi/v2/base/levelnodesinfo|!nodeId !#nodeLevel !retCoordType|[{"nodeName":"路口"}]
+/jurisdiction/realdatatime|/openapi/v2/jurisdiction/realdatatime|!nodeId !#nodeType|{"valid":true}
+/jurisdiction/reallist|/openapi/v2/jurisdiction/reallist|nodeId nodeType roadType indexType nodeLevel orderBy|{"anaday":[{"nodeId":"N"}]}
+/jurisdiction/realindex|/openapi/v2/jurisdiction/realindex|nodeId nodeType roadType indexType withHis|{"comday":{"month":2,"nodeName":"A"}}
+/jurisdiction/realcurve|/openapi/v2/jurisdiction/realcurve|nodeId nodeType roadType indexType|{"anaday":[{"index":"1"}]}
+/jurisdiction/hislist|/openapi/v2/jurisdiction/hislist|nodeId nodeType roadType indexType nodeLevel orderBy searchType timeType dateType anaDate comDate|{"comday":[{"month":3,"index":"3"}]}
+/jurisdiction/hisindex|/openapi/v2/jurisdiction/hisindex|nodeId nodeType roadType indexType searchType timeType dateType anaDate comDate|{"anaday":{"date":"20260101"}}
+/jurisdiction/hiscurve|/openapi/v2/jurisdiction/hiscurve|nodeId nodeType roadType indexType searchType timeType dateType anaDate comDate|{"anaday":[{"hourMinute":"0100"}]}
+/keyroad/info|/openapi/v2/keyroad/info|nodeId roadNetworkLevel roadId roadsegId|{"list":[{"roadnameEN":"Road"}],"total":1}
+/keyroad/roadsegrank|/openapi/v2/keyroad/roadsegrank|nodeId roadNetworkLevel orderBy searchType datetime dateType timeType id #pageindex #pagecount|{"list":[{"rank":2}],"pagetotal":1}
+/keyroad/roadrank|/openapi/v2/keyroad/roadrank|nodeId roadNetworkLevel orderBy searchType datatime datetype timetype hour id #pageindex #pagecount|{"list":[{"roadnameEN":"Main","rank":1}],"datatime":1}
+/keyroad/roadsegdetail|/openapi/v2/keyroad/roadsegdetail|nodeId roadsegId analyzeDate analyzeDatetype compareDate compareDatetype granularity encode|{"total":{"roadsegLength":"10"},"list":[{"semantic":"A"}]}
+/keyroad/roaddetail|/openapi/v2/keyroad/roaddetail|nodeId roadId analyzeDate analyzeDatetype compareDate compareDatum granularity encode|{"compareList":[{"roadname":"A"}]}
+/openapi/v4/lukuang/linklist|/openapi/v4/lukuang/linklist|!nodeId !#page|{"list":[{"linkid":"L"}],"total":1}
+/lukuang/realtimelinktraffic|/openapi/v4/lukuang/realtimelinktraffic|!nodeId|[{"linkid":"L","speed":2}]
+/ledger/getRoadseg|/openapi/v2/ledger/getRoadseg|nodeId ledgerId crossId coordtrans|[{"lblink":[{"id":"1"}],"roadsegId":"R"}]
+/ledger/roadsegIndex|/openapi/v2/ledger/roadsegIndex|nodeId ledgerId roadsegId datatime|[{"datatime":"202601010800","index":[{"value":1.5}]}]
+/static/arterylist|/tesopenapi/v1/static/arterylist|userCode #areaCode|{"arteryList":[{"arteryId":"A"}]}
+/green/detailindex|/tesopenapi/v1/green/detailindex|userCode #areaCode arteryId date hourStr|{"detail":[{"name":"n","value":"v"}]}

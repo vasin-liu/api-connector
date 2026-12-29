@@ -1,0 +1,63 @@
+schema:
+  version: 1
+definition:
+  id: gaode.peopleflowAreaInsight
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: gaode.peopleflowAreaInsight
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: gaode.peopleflowAreaInsight
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  customAreaId: { type: string, scope: EXECUTION }
+  profile: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/support/survey/out/peopleflow/area/insight"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      customAreaId: { template: "{execution.customAreaId}", includeEmpty: true }
+      profile: { template: "{execution.profile}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+      userKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

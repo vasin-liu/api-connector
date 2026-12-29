@@ -1,0 +1,131 @@
+[
+  {
+    "method": "GET",
+    "path": "/parking-lot/keytop/getFreeSpaceNum",
+    "id": "keytop.getFreeSpaceNum",
+    "instance": "KEYTOP",
+    "protocol": "/keytop/getFreeSpaceNum.yaml",
+    "parkingService": "getFreeSpaceNum",
+    "parameters": [
+      {
+        "name": "parkId",
+        "variable": "parkId",
+        "query": {
+          "integer": true,
+          "optional": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "parkId": true,
+      "parkName": true,
+      "totalNum": true,
+      "freeSpaceNum": true
+    },
+    "response": {
+      "status": "/resCode",
+      "success": [
+        "0",
+        0,
+        "200",
+        200
+      ],
+      "message": "/resMsg",
+      "data": "/data",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/parking-lot/keytop/getCarInoutInfo",
+    "id": "keytop.getCarInoutInfo",
+    "instance": "KEYTOP",
+    "protocol": "/keytop/getCarInoutInfo.yaml",
+    "parkingService": "getCarInoutInfo",
+    "parameters": [
+      {
+        "name": "parkId",
+        "variable": "parkId",
+        "query": {
+          "integer": true,
+          "optional": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "maxNum",
+        "variable": "maxNum",
+        "query": {
+          "integer": true,
+          "optional": true,
+          "defaultValue": "1000"
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "integer": false,
+          "optional": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "integer": false,
+          "optional": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "pageIndex": true,
+      "pageSize": true,
+      "totalCount": true,
+      "detailList": [
+        {
+          "plateNo": true,
+          "capFlag": true,
+          "capTime": true,
+          "imgName": true,
+          "imgType": true,
+          "imgInfo": true,
+          "capPlace": true,
+          "carType": true,
+          "carColor": true,
+          "carStyle": true,
+          "carBrand": true,
+          "cardNo": true,
+          "passType": true,
+          "passRemark": true,
+          "trafficId": true,
+          "carSerial": true,
+          "nodeId": true,
+          "carOwnerName": true,
+          "operator": true,
+          "operName": true,
+          "serialType": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/resCode",
+      "success": [
+        "0",
+        0,
+        "200",
+        200
+      ],
+      "message": "/resMsg",
+      "data": "/data",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    }
+  }
+]

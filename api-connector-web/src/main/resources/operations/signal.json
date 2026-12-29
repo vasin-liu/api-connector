@@ -1,0 +1,1061 @@
+[
+  {
+    "method": "POST",
+    "instance": "OPTIMIZE",
+    "id": "signal.optimize",
+    "path": "/pciAlgorithm/signal/optimize",
+    "protocol": "/signal/optimize.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "areaCode": true,
+      "siteCode": true,
+      "siteCodes": true,
+      "spaceType": true,
+      "timeRange": true,
+      "timeRangeBegin": true,
+      "timeRangeEnd": true,
+      "interval": true,
+      "strategy": true,
+      "purpose": true
+    },
+    "projection": [
+      {
+        "seq": true,
+        "suggestId": true,
+        "siteCode": true,
+        "planDate": true,
+        "intervalBegin": true,
+        "intervalEnd": true,
+        "oldCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "maxCycleTime": true,
+          "minCycleTimie3": true,
+          "minCycleTimie1": true,
+          "minCycleTimie2": true,
+          "mainPhase": true,
+          "isDicycly": true
+        },
+        "newCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "isDicycly": true
+        },
+        "oldPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "newPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "prediction": {
+          "vehicleFlow": [
+            true
+          ],
+          "vehicleQueueLength": [
+            true
+          ],
+          "saturation": [
+            true
+          ]
+        },
+        "optimizeLogic": {
+          "logic": true
+        },
+        "requestVO": {
+          "areaCode": true,
+          "siteCode": true,
+          "siteCodes": true,
+          "spaceType": true,
+          "timeRange": true,
+          "timeRangeBegin": true,
+          "timeRangeEnd": true,
+          "interval": true,
+          "strategy": true,
+          "purpose": true
+        }
+      }
+    ],
+    "preserveCode": true,
+    "generateSequence": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "OPTIMIZE",
+    "id": "signal.optimizeV2",
+    "path": "/pciAlgorithm/signal/optimizeV2",
+    "protocol": "/signal/optimizeV2.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "areaCode": true,
+      "siteCode": true,
+      "siteCodes": true,
+      "spaceType": true,
+      "timeRange": true,
+      "timeRangeBegin": true,
+      "timeRangeEnd": true,
+      "interval": true,
+      "strategy": true,
+      "purpose": true
+    },
+    "projection": [
+      {
+        "seq": true,
+        "suggestId": true,
+        "siteCode": true,
+        "planDate": true,
+        "intervalBegin": true,
+        "intervalEnd": true,
+        "oldCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "maxCycleTime": true,
+          "minCycleTimie3": true,
+          "minCycleTimie1": true,
+          "minCycleTimie2": true,
+          "mainPhase": true,
+          "isDicycly": true
+        },
+        "newCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "isDicycly": true
+        },
+        "oldPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "newPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "prediction": {
+          "vehicleFlow": [
+            true
+          ],
+          "vehicleQueueLength": [
+            true
+          ],
+          "saturation": [
+            true
+          ]
+        },
+        "optimizeLogic": {
+          "logic": true
+        },
+        "requestVO": {
+          "areaCode": true,
+          "siteCode": true,
+          "siteCodes": true,
+          "spaceType": true,
+          "timeRange": true,
+          "timeRangeBegin": true,
+          "timeRangeEnd": true,
+          "interval": true,
+          "strategy": true,
+          "purpose": true
+        }
+      }
+    ],
+    "preserveCode": true,
+    "generateSequence": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "OPTIMIZE",
+    "id": "signal.optimizeV3",
+    "path": "/pciAlgorithm/signal/optimizeV3",
+    "protocol": "/signal/optimizeV3.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "areaCode": true,
+      "siteCode": true,
+      "siteCodes": true,
+      "spaceType": true,
+      "timeRange": true,
+      "timeRangeBegin": true,
+      "timeRangeEnd": true,
+      "interval": true,
+      "strategy": true,
+      "purpose": true
+    },
+    "projection": [
+      {
+        "seq": true,
+        "suggestId": true,
+        "siteCode": true,
+        "planDate": true,
+        "intervalBegin": true,
+        "intervalEnd": true,
+        "oldCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "maxCycleTime": true,
+          "minCycleTimie3": true,
+          "minCycleTimie1": true,
+          "minCycleTimie2": true,
+          "mainPhase": true,
+          "isDicycly": true
+        },
+        "newCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "isDicycly": true
+        },
+        "oldPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "newPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "prediction": {
+          "vehicleFlow": [
+            true
+          ],
+          "vehicleQueueLength": [
+            true
+          ],
+          "saturation": [
+            true
+          ]
+        },
+        "optimizeLogic": {
+          "logic": true
+        },
+        "requestVO": {
+          "areaCode": true,
+          "siteCode": true,
+          "siteCodes": true,
+          "spaceType": true,
+          "timeRange": true,
+          "timeRangeBegin": true,
+          "timeRangeEnd": true,
+          "interval": true,
+          "strategy": true,
+          "purpose": true
+        }
+      }
+    ],
+    "preserveCode": true,
+    "generateSequence": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "OPTIMIZE",
+    "id": "signal.optimizeV4",
+    "path": "/pciAlgorithm/signal/optimizeV4",
+    "protocol": "/signal/optimizeV4.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "areaCode": true,
+      "siteCode": true,
+      "siteCodes": true,
+      "spaceType": true,
+      "timeRange": true,
+      "timeRangeBegin": true,
+      "timeRangeEnd": true,
+      "interval": true,
+      "strategy": true,
+      "purpose": true
+    },
+    "projection": [
+      {
+        "seq": true,
+        "suggestId": true,
+        "siteCode": true,
+        "planDate": true,
+        "intervalBegin": true,
+        "intervalEnd": true,
+        "oldCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "maxCycleTime": true,
+          "minCycleTimie3": true,
+          "minCycleTimie1": true,
+          "minCycleTimie2": true,
+          "mainPhase": true,
+          "isDicycly": true
+        },
+        "newCycleConfig": {
+          "cycleModel": true,
+          "cycleTime": true,
+          "isDicycly": true
+        },
+        "oldPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "newPlanList": [
+          {
+            "siteCode": true,
+            "code": true,
+            "planNo": true,
+            "coordPhase": true,
+            "phaseOffset": true,
+            "phaseList": [
+              {
+                "stageNo": true,
+                "phaseNo": true,
+                "seqNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "lanes": true,
+                "redTime": true,
+                "yellowTime": true,
+                "phaseFuns": true,
+                "emptyGreen": true,
+                "flashGreen": true,
+                "minGreen": true,
+                "maxGreen": true,
+                "peopleClear": true,
+                "lateStart": true,
+                "beforeStart": true,
+                "change": true,
+                "changeType": true
+              }
+            ],
+            "stageList": [
+              {
+                "seqNo": true,
+                "stageNo": true,
+                "isHostStage": true,
+                "phaseNo": true,
+                "greenTime": true,
+                "greenTimeMode": true,
+                "yellowTime": true,
+                "redTime": true,
+                "stageFuns": true,
+                "lanes": true,
+                "minGreenTime": true,
+                "maxGreenTime": true
+              }
+            ],
+            "planCode": true,
+            "isDicycly": true,
+            "inPhaseOffsetPlanNo": true,
+            "inHighPhaseOffset": true,
+            "inLowPhaseOffset": true,
+            "outPhaseOffsetPlanNo": true,
+            "outHighPhaseOffset": true,
+            "outLowPhaseOffset": true,
+            "outCoordPhase": true,
+            "relativeSite": true,
+            "phaseNos": true,
+            "cycleLen": true,
+            "cycleConfig": {
+              "cycleModel": true,
+              "cycleTime": true,
+              "maxCycleTime": true,
+              "minCycleTimie3": true,
+              "minCycleTimie1": true,
+              "minCycleTimie2": true,
+              "mainPhase": true,
+              "isDicycly": true
+            }
+          }
+        ],
+        "prediction": {
+          "vehicleFlow": [
+            true
+          ],
+          "vehicleQueueLength": [
+            true
+          ],
+          "saturation": [
+            true
+          ]
+        },
+        "optimizeLogic": {
+          "logic": true
+        },
+        "requestVO": {
+          "areaCode": true,
+          "siteCode": true,
+          "siteCodes": true,
+          "spaceType": true,
+          "timeRange": true,
+          "timeRangeBegin": true,
+          "timeRangeEnd": true,
+          "interval": true,
+          "strategy": true,
+          "purpose": true
+        }
+      }
+    ],
+    "preserveCode": true,
+    "generateSequence": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "OPTIMIZE",
+    "id": "signal.generatestrategy",
+    "path": "/pciAlgorithm/signal/generatestrategy",
+    "protocol": "/signal/generatestrategy.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "areaCode": true,
+      "siteCode": true,
+      "tasklists": [
+        {
+          "scheduleWeeks": true,
+          "timelists": [
+            {
+              "timeBegin": true,
+              "timeEnd": true,
+              "interval": true
+            }
+          ]
+        }
+      ]
+    },
+    "projection": [
+      {
+        "siteCode": true,
+        "tasklists": [
+          {
+            "scheduleWeeks": true,
+            "timelists": [
+              {
+                "timeRangeBegin": true,
+                "timeRangeEnd": true,
+                "strategy": true,
+                "strategyExplain": true,
+                "importantDirList": [
+                  {
+                    "jkdfx": true,
+                    "turnTypes": [
+                      {
+                        "turn": true,
+                        "lanes": [
+                          {
+                            "cdxh": true,
+                            "cdgn": true
+                          }
+                        ]
+                      }
+                    ],
+                    "turn": true,
+                    "lanes": [
+                      {
+                        "cdxh": true,
+                        "cdgn": true
+                      }
+                    ],
+                    "queueThreshold": true
+                  }
+                ],
+                "sitecodex": true,
+                "interval": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "preserveCode": true,
+    "generateSequence": false,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "SITEAPPLY",
+    "id": "signal.site-apply",
+    "path": "/pciAlgorithm/signal/site/apply",
+    "protocol": "/signal/site-apply.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "siteCodes": true
+    },
+    "projection": true,
+    "preserveCode": true,
+    "generateSequence": false,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "instance": "SITESTATUS",
+    "id": "signal.site-status",
+    "path": "/pciAlgorithm/signal/site/status",
+    "protocol": "/signal/site-status.yaml",
+    "parameters": [
+      {
+        "name": "siteCodes",
+        "variable": "siteCodes",
+        "query": {
+          "optional": false
+        }
+      }
+    ],
+    "inputProjection": null,
+    "projection": [
+      {
+        "siteCode": true,
+        "isReady": true
+      }
+    ],
+    "preserveCode": true,
+    "generateSequence": false,
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true
+    }
+  }
+]

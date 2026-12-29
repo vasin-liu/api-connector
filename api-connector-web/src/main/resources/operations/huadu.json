@@ -1,0 +1,89 @@
+[
+  {
+    "method": "POST",
+    "path": "/device/listDeviceStatus",
+    "instance": "HUADU",
+    "id": "huadu.status",
+    "protocol": "/huadu/status.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "transno": "$string",
+      "source": "$string",
+      "data": {
+        "id": "$integer",
+        "searchParam": "$string",
+        "code": "$string",
+        "deviceCodeList": [
+          "$string"
+        ],
+        "name": "$string",
+        "type": "$string",
+        "typeList": [
+          "$string"
+        ],
+        "cameraTypeList": [
+          "$string"
+        ],
+        "heightType": "$string",
+        "site": "$string",
+        "siteLike": "$string",
+        "deviceIp": "$string",
+        "manufctCode": "$string",
+        "longitude": "$number",
+        "latitude": "$number",
+        "groupCodeLike": "$string",
+        "areaCode": "$string",
+        "areaCodeList": [
+          "$string"
+        ],
+        "areaCodeLike": "$string",
+        "areaName": "$string",
+        "isRelatedArea": "$string",
+        "districtCode": "$string",
+        "districtCodeLike": "$string",
+        "districtName": "$string",
+        "deptCodeLike": "$string",
+        "tenantId": "$string",
+        "status": "$string",
+        "deviceStatus": "$string",
+        "deviceStatusList": [
+          "$string"
+        ],
+        "directionList": [
+          "$string"
+        ],
+        "remark": "$string",
+        "updateTime": "$string",
+        "skipCache": "$boolean",
+        "current": "$integer",
+        "size": "$integer"
+      }
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/message",
+      "data": "/data"
+    },
+    "preserveCode": true,
+    "projection": [
+      {
+        "code": "$string",
+        "deviceStatus": "$string",
+        "type": "$string",
+        "name": "$string",
+        "areaName": "$string",
+        "site": "$string"
+      }
+    ]
+  }
+]

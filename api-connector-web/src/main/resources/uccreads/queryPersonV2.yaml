@@ -1,0 +1,44 @@
+schema: { version: 1 }
+definition:
+  id: uccreads.queryPersonV2
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  ids: { type: string, scope: EXECUTION }
+  wire: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: POST
+    url: "{execution.baseUrl}/uac/openAPI/queryPerson/v2?size=1&ids={execution.ids}"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes: [{ id: passthrough, type: passthrough }]
+    edges: []
+  jsonBody:
+    nodes:
+      - id: wire
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts: [{ var: execution.wire }]
+        ports:
+          out: { name: body, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: schedule
+        request: schedule
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

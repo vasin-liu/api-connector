@@ -1,0 +1,35 @@
+schema: { version: 1 }
+definition:
+  id: publicread.getUserInfoByIdCard
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  idCard: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/sysmanager/inner/sysUser/getUserInfoByIdCard"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      idCard: { template: "{execution.idCard}", includeEmpty: true }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

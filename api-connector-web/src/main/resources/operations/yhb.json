@@ -1,0 +1,42 @@
+[
+  {
+    "method": "POST",
+    "path": "/pygs/getExteriorAuthUser",
+    "instance": "YHB",
+    "id": "yhb.user",
+    "protocol": "/yhb/user.yaml",
+    "parameters": [
+      {
+        "name": "yhbToken",
+        "variable": "userToken",
+        "source": "POST_QUERY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": {
+      "userName": "$string",
+      "cretType": "$string",
+      "cretId": "$string",
+      "sex": "$string",
+      "email": "$string",
+      "mobile": "$string",
+      "code": "$string",
+      "companyName": "$string",
+      "companyCreditCode": "$string",
+      "companyRegNo": "$string",
+      "userLevel": "$string",
+      "remarkA": "$string",
+      "cnName": "$string",
+      "legalPerson": "$string",
+      "legalPersonCtype": "$string",
+      "legalPersonCid": "$string"
+    }
+  }
+]

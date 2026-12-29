@@ -1,0 +1,141 @@
+schema:
+  version: 1
+
+definition:
+  id: hikpms.getVehicleInOutRecordPage
+  revision: 1
+  authProfile: hikvision-pms-download-token-v1
+
+credentials:
+  appkey:
+    type: secret
+    valueRef: secret/hikvision-pms/appkey
+    apiId: hikpms.getVehicleInOutRecordPage
+  secretKey:
+    type: secret
+    valueRef: secret/hikvision-pms/secret-key
+    apiId: hikpms.getVehicleInOutRecordPage
+
+variables:
+  baseUrl:
+    type: string
+    scope: EXECUTION
+  callId: { type: string, scope: EXECUTION }
+  bodySuffix: { type: string, scope: EXECUTION }
+  uriPath:
+    type: string
+    scope: GLOBAL
+    value: "/getVehicleInOutRecordPage"
+  contentType:
+    type: string
+    scope: GLOBAL
+    value: "application/json;charset=UTF-8"
+  wireBody:
+    type: string
+    scope: EXECUTION
+  token:
+    type: string
+    scope: EXECUTION
+
+limits:
+  maxAuthAttempts: 0
+  maxAuthDepth: 0
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+
+requests:
+  pmsPost:
+    method: POST
+    url: "{execution.baseUrl}{global.uriPath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      Content-Type: "{global.contentType}"
+    query:
+      token: "{execution.token}"
+    body:
+      pipeline: sendBody
+    replay:
+      replayability: SAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  wireBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - value: '{"appkey":"'
+            - secretRef: appkey
+              sink: BODY
+            - value: '"'
+            - { var: execution.bodySuffix }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+
+  sendBody:
+    nodes:
+      - id: copy
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.wireBody }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+
+  tokenHash:
+    nodes:
+      - id: material
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: global.uriPath }
+            - { var: execution.wireBody }
+            - secretRef: secretKey
+              sink: HASH
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hasher
+        type: hasher.md5
+        config:
+          encoding: hex-upper
+        ports:
+          in: { name: in, type: bytes, required: true }
+          out: { name: md5, type: string }
+    edges:
+      - from: material.out
+        to: hasher.in
+
+flows:
+  business:
+    steps:
+      - id: assemble
+        pipeline: wireBody
+        output:
+          execution.wireBody: literal.out
+      - id: digest
+        pipeline: tokenHash
+        output:
+          execution.token: hasher.out
+      - id: pmsPost
+        request: pmsPost
+        pipeline: identity
+        transitions:
+          - when:
+              status: 200
+            action: SUCCESS

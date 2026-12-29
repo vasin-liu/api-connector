@@ -1,0 +1,70 @@
+schema:
+  version: 1
+definition:
+  id: gaode.indexDistrictRanking
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: gaode.indexDistrictRanking
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: gaode.indexDistrictRanking
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  adcode: { type: string, scope: EXECUTION }
+  district: { type: string, scope: EXECUTION }
+  types: { type: string, scope: EXECUTION }
+  withArea: { type: string, scope: EXECUTION }
+  ids: { type: string, scope: EXECUTION }
+  size: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/index/districtRanking"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      adcode: { template: "{execution.adcode}", includeEmpty: true }
+      district: { template: "{execution.district}", includeEmpty: true }
+      types: { template: "{execution.types}", includeEmpty: true }
+      withArea: { template: "{execution.withArea}", includeEmpty: true }
+      ids: { template: "{execution.ids}", includeEmpty: true }
+      size: { template: "{execution.size}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

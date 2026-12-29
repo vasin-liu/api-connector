@@ -1,0 +1,36 @@
+[
+  {
+    "method": "POST",
+    "path": "/qyh/supportVehicle/getGps",
+    "instance": "QYH_GPS",
+    "id": "qyhgps.query",
+    "protocol": "/qyhgps/query.yaml",
+    "parameters": [
+      {
+        "name": "plateNo",
+        "variable": "plateNo",
+        "source": "POST_QUERY"
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/result"
+    },
+    "projection": [
+      {
+        "direction": "$integer",
+        "speed": "$integer",
+        "gpsTime": "$string",
+        "height": "$integer",
+        "longitude": "$number",
+        "latitude": "$number",
+        "plateNo": "$string",
+        "updateTime": "$string"
+      }
+    ]
+  }
+]

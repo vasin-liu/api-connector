@@ -1,0 +1,1971 @@
+[
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/event/alarmlist",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.eventAlarmlist",
+    "protocol": "/traffic/eventAlarmlist.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "eventSource",
+        "variable": "eventSource",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "minIndex",
+        "variable": "minIndex",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "minMileage",
+        "variable": "minMileage",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "minDuration",
+        "variable": "minDuration",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "retCoordType",
+        "variable": "retCoordType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "returnType",
+        "variable": "returnType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "originType",
+        "variable": "originType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": [
+      {
+        "startTime": true,
+        "endTime": true,
+        "eventId": true,
+        "direction": true,
+        "roadType": true,
+        "roadName": true,
+        "location": true,
+        "nodeId": true,
+        "semantic": true,
+        "congestLength": true,
+        "speed": true,
+        "congestIndex": true,
+        "congestDuration": true,
+        "eventSource": true,
+        "nodeName": true,
+        "iconName": true,
+        "congestSourceLoc": true,
+        "congestSourceDesc": true,
+        "congestTailDesc": true,
+        "congestSourceAreaCode": true,
+        "congestSourceArea": true,
+        "congestAffectAreaCode": true,
+        "congestAffectArea": true,
+        "baiduEvents": [
+          true
+        ],
+        "congestSourcePile": true,
+        "congestTailPile": true,
+        "linkStates": true,
+        "abnormal": true
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/event/alarmdetail",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.eventAlarmdetail",
+    "protocol": "/traffic/eventAlarmdetail.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "eventId",
+        "variable": "eventId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "startTime": true,
+      "endTime": true,
+      "eventId": true,
+      "direction": true,
+      "roadType": true,
+      "roadName": true,
+      "location": true,
+      "nodeId": true,
+      "semantic": true,
+      "congestLength": true,
+      "speed": true,
+      "congestIndex": true,
+      "congestDuration": true,
+      "eventSource": true,
+      "nodeName": true,
+      "iconName": true,
+      "congestSourceLoc": true,
+      "congestSourceDesc": true,
+      "congestTailDesc": true,
+      "congestSourceAreaCode": true,
+      "congestSourceArea": true,
+      "congestAffectAreaCode": true,
+      "congestAffectArea": true,
+      "baiduEvents": [
+        true
+      ],
+      "congestSourcePile": true,
+      "congestTailPile": true,
+      "linkStates": true,
+      "abnormal": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/event/alarmcurve",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.eventAlarmcurve",
+    "protocol": "/traffic/eventAlarmcurve.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "eventId",
+        "variable": "eventId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": [
+      {
+        "linkStates": true,
+        "datatime": true,
+        "congestLength": true,
+        "speed": true,
+        "congestIndex": true,
+        "cmpSpeed": true,
+        "cmpCongestIndex": true
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/base/levelnodesinfo",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.baseLevelnodesinfo",
+    "protocol": "/traffic/baseLevelnodesinfo.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeLevel",
+        "variable": "nodeLevel",
+        "query": {
+          "optional": false,
+          "integer": true
+        }
+      },
+      {
+        "name": "retCoordType",
+        "variable": "retCoordType",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": [
+      {
+        "addBorder": true,
+        "addBorderCenterPoint": true,
+        "subTractBorder": true,
+        "subTractBorderCenterPoint": true,
+        "addRoadBorder": true,
+        "nodeId": true,
+        "nodeName": true,
+        "nodeType": true,
+        "codeId": true,
+        "roadType": true,
+        "retCoordType": true,
+        "fullNodename": true
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/realdatatime",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionRealdatatime",
+    "protocol": "/traffic/jurisdictionRealdatatime.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": false,
+          "integer": true
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "valid": true,
+      "date": true,
+      "time": true,
+      "dateType": true,
+      "timestamp": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/reallist",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionReallist",
+    "protocol": "/traffic/jurisdictionReallist.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "indexType",
+        "variable": "indexType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeLevel",
+        "variable": "nodeLevel",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "orderBy",
+        "variable": "orderBy",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "anaday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true
+        }
+      ],
+      "comday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true,
+          "month": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/realindex",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionRealindex",
+    "protocol": "/traffic/jurisdictionRealindex.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "indexType",
+        "variable": "indexType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "withHis",
+        "variable": "withHis",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "anaday": {
+        "date": true,
+        "hourMinute": true,
+        "roadType": true,
+        "indexType": true,
+        "index": true,
+        "nodeId": true,
+        "nodeName": true,
+        "indexDiff": true,
+        "dateType": true,
+        "yongduIndex": true,
+        "yongduLength": true,
+        "yongduSpeed": true,
+        "cityDiffIndex": true,
+        "yongduIndexDiff": true,
+        "yongduLengthDiff": true,
+        "yongduSpeedDiff": true,
+        "cityDiffIndexDiff": true,
+        "timestamp": true
+      },
+      "comday": {
+        "date": true,
+        "hourMinute": true,
+        "roadType": true,
+        "indexType": true,
+        "index": true,
+        "nodeId": true,
+        "nodeName": true,
+        "indexDiff": true,
+        "dateType": true,
+        "yongduIndex": true,
+        "yongduLength": true,
+        "yongduSpeed": true,
+        "cityDiffIndex": true,
+        "yongduIndexDiff": true,
+        "yongduLengthDiff": true,
+        "yongduSpeedDiff": true,
+        "cityDiffIndexDiff": true,
+        "timestamp": true,
+        "month": true
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/realcurve",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionRealcurve",
+    "protocol": "/traffic/jurisdictionRealcurve.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "indexType",
+        "variable": "indexType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "anaday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true
+        }
+      ],
+      "comday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true,
+          "month": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/hislist",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionHislist",
+    "protocol": "/traffic/jurisdictionHislist.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "indexType",
+        "variable": "indexType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeLevel",
+        "variable": "nodeLevel",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "orderBy",
+        "variable": "orderBy",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "searchType",
+        "variable": "searchType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "timeType",
+        "variable": "timeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateType",
+        "variable": "dateType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "anaDate",
+        "variable": "anaDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "comDate",
+        "variable": "comDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "anaday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true
+        }
+      ],
+      "comday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true,
+          "month": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/hisindex",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionHisindex",
+    "protocol": "/traffic/jurisdictionHisindex.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "indexType",
+        "variable": "indexType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "searchType",
+        "variable": "searchType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "timeType",
+        "variable": "timeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateType",
+        "variable": "dateType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "anaDate",
+        "variable": "anaDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "comDate",
+        "variable": "comDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "anaday": {
+        "date": true,
+        "hourMinute": true,
+        "roadType": true,
+        "indexType": true,
+        "index": true,
+        "nodeId": true,
+        "nodeName": true,
+        "indexDiff": true,
+        "dateType": true,
+        "yongduIndex": true,
+        "yongduLength": true,
+        "yongduSpeed": true,
+        "cityDiffIndex": true,
+        "yongduIndexDiff": true,
+        "yongduLengthDiff": true,
+        "yongduSpeedDiff": true,
+        "cityDiffIndexDiff": true,
+        "timestamp": true
+      },
+      "comday": {
+        "date": true,
+        "hourMinute": true,
+        "roadType": true,
+        "indexType": true,
+        "index": true,
+        "nodeId": true,
+        "nodeName": true,
+        "indexDiff": true,
+        "dateType": true,
+        "yongduIndex": true,
+        "yongduLength": true,
+        "yongduSpeed": true,
+        "cityDiffIndex": true,
+        "yongduIndexDiff": true,
+        "yongduLengthDiff": true,
+        "yongduSpeedDiff": true,
+        "cityDiffIndexDiff": true,
+        "timestamp": true,
+        "month": true
+      }
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/jurisdiction/hiscurve",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.jurisdictionHiscurve",
+    "protocol": "/traffic/jurisdictionHiscurve.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadType",
+        "variable": "roadType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "indexType",
+        "variable": "indexType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "searchType",
+        "variable": "searchType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "timeType",
+        "variable": "timeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateType",
+        "variable": "dateType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "anaDate",
+        "variable": "anaDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "comDate",
+        "variable": "comDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "anaday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true
+        }
+      ],
+      "comday": [
+        {
+          "date": true,
+          "hourMinute": true,
+          "roadType": true,
+          "indexType": true,
+          "index": true,
+          "nodeId": true,
+          "nodeName": true,
+          "indexDiff": true,
+          "dateType": true,
+          "yongduIndex": true,
+          "yongduLength": true,
+          "yongduSpeed": true,
+          "cityDiffIndex": true,
+          "yongduIndexDiff": true,
+          "yongduLengthDiff": true,
+          "yongduSpeedDiff": true,
+          "cityDiffIndexDiff": true,
+          "timestamp": true,
+          "month": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/keyroad/info",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.keyroadInfo",
+    "protocol": "/traffic/keyroadInfo.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadNetworkLevel",
+        "variable": "roadNetworkLevel",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadId",
+        "variable": "roadId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadsegId",
+        "variable": "roadsegId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true,
+      "aliases": {
+        "dataList": "list"
+      }
+    },
+    "projection": {
+      "list": [
+        {
+          "nodeName": true,
+          "roadId": true,
+          "roadname": true,
+          "roadNetworkName": true,
+          "roadnameEN": true,
+          "roadsegId": true,
+          "roadsegLength": true,
+          "semantic": true,
+          "roadsegStartName": true,
+          "roadsegEndName": true,
+          "direction": true,
+          "roadType": true,
+          "sparseLoc": true,
+          "roadIdBase64": true,
+          "roadsegIdBase64": true
+        }
+      ],
+      "datatime": true,
+      "pagetotal": true,
+      "total": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/keyroad/roadsegrank",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.keyroadRoadsegrank",
+    "protocol": "/traffic/keyroadRoadsegrank.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadNetworkLevel",
+        "variable": "roadNetworkLevel",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "orderBy",
+        "variable": "orderBy",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "searchType",
+        "variable": "searchType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "datetime",
+        "variable": "datetime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "dateType",
+        "variable": "dateType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "timeType",
+        "variable": "timeType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "pageindex",
+        "variable": "pageindex",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "pagecount",
+        "variable": "pagecount",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true,
+      "aliases": {
+        "dataList": "list"
+      }
+    },
+    "projection": {
+      "list": [
+        {
+          "rank": true,
+          "roadsegId": true,
+          "roadname": true,
+          "semantic": true,
+          "congestIndex": true,
+          "congestSpeed": true,
+          "congestLength": true,
+          "roadNetworkName": true,
+          "sparseLoc": true,
+          "roadsegIdBase64": true
+        }
+      ],
+      "datatime": true,
+      "pagetotal": true,
+      "total": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/keyroad/roadrank",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.keyroadRoadrank",
+    "protocol": "/traffic/keyroadRoadrank.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadNetworkLevel",
+        "variable": "roadNetworkLevel",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "orderBy",
+        "variable": "orderBy",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "searchType",
+        "variable": "searchType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "datatime",
+        "variable": "datatime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "datetype",
+        "variable": "datetype",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "timetype",
+        "variable": "timetype",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "hour",
+        "variable": "hour",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "pageindex",
+        "variable": "pageindex",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "pagecount",
+        "variable": "pagecount",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": "10"
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true,
+      "aliases": {
+        "dataList": "list"
+      }
+    },
+    "projection": {
+      "list": [
+        {
+          "rank": true,
+          "roadId": true,
+          "roadname": true,
+          "roadnameEN": true,
+          "congestIndex": true,
+          "congestSpeed": true,
+          "congestLength": true,
+          "roadNetworkName": true,
+          "sparseLoc": true,
+          "roadIdBase64": true
+        }
+      ],
+      "datatime": true,
+      "pagetotal": true,
+      "total": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/keyroad/roadsegdetail",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.keyroadRoadsegdetail",
+    "protocol": "/traffic/keyroadRoadsegdetail.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadsegId",
+        "variable": "roadsegId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "analyzeDate",
+        "variable": "analyzeDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "analyzeDatetype",
+        "variable": "analyzeDatetype",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "compareDate",
+        "variable": "compareDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "compareDatetype",
+        "variable": "compareDatetype",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "granularity",
+        "variable": "granularity",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "encode",
+        "variable": "encode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "total": {
+        "roadsegLength": true,
+        "avgCongestIndex": true,
+        "avgCongestLength": true,
+        "avgCongestSpeed": true,
+        "avgCityDiffIndex": true
+      },
+      "list": [
+        {
+          "datatime": true,
+          "roadname": true,
+          "semantic": true,
+          "congestIndex": true,
+          "congestSpeed": true,
+          "congestLength": true,
+          "cityDiffIndex": true
+        }
+      ],
+      "compareTotal": {
+        "roadsegLength": true,
+        "avgCongestIndex": true,
+        "avgCongestLength": true,
+        "avgCongestSpeed": true,
+        "avgCityDiffIndex": true
+      },
+      "compareList": [
+        {
+          "datatime": true,
+          "roadname": true,
+          "semantic": true,
+          "congestIndex": true,
+          "congestSpeed": true,
+          "congestLength": true,
+          "cityDiffIndex": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/keyroad/roaddetail",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.keyroadRoaddetail",
+    "protocol": "/traffic/keyroadRoaddetail.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadId",
+        "variable": "roadId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "analyzeDate",
+        "variable": "analyzeDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "analyzeDatetype",
+        "variable": "analyzeDatetype",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "compareDate",
+        "variable": "compareDate",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "compareDatum",
+        "variable": "compareDatum",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "granularity",
+        "variable": "granularity",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "encode",
+        "variable": "encode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "total": {
+        "roadLength": true,
+        "avgCongestLength": true,
+        "avgCongestSpeed": true,
+        "avgCityDiffIndex": true,
+        "avgCongestIndex": true
+      },
+      "list": [
+        {
+          "roadname": true,
+          "datatime": true,
+          "congestLength": true,
+          "cityDiffIndex": true,
+          "congestSpeed": true,
+          "congestIndex": true
+        }
+      ],
+      "compareTotal": {
+        "roadLength": true,
+        "avgCongestLength": true,
+        "avgCongestSpeed": true,
+        "avgCityDiffIndex": true,
+        "avgCongestIndex": true
+      },
+      "compareList": [
+        {
+          "roadname": true,
+          "datatime": true,
+          "congestLength": true,
+          "cityDiffIndex": true,
+          "congestSpeed": true,
+          "congestIndex": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/openapi/v4/lukuang/linklist",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.lukuangLinklist",
+    "protocol": "/traffic/lukuangLinklist.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": false,
+          "integer": true
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true,
+      "aliases": {
+        "dataList": "list"
+      }
+    },
+    "projection": {
+      "list": [
+        {
+          "linkid": true,
+          "name": true,
+          "location": true,
+          "roadtype": true
+        }
+      ],
+      "datatime": true,
+      "pagetotal": true,
+      "total": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/lukuang/realtimelinktraffic",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.lukuangRealtimelinktraffic",
+    "protocol": "/traffic/lukuangRealtimelinktraffic.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": [
+      {
+        "linkid": true,
+        "speed": true,
+        "state": true
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/ledger/getRoadseg",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.ledgerGetRoadseg",
+    "protocol": "/traffic/ledgerGetRoadseg.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "ledgerId",
+        "variable": "ledgerId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "crossId",
+        "variable": "crossId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "coordtrans",
+        "variable": "coordtrans",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": [
+      {
+        "roadsegId": true,
+        "roadsegName": true,
+        "logicDirection": true,
+        "realDirection": true,
+        "semantic": true,
+        "startCrossId": true,
+        "endCrossId": true,
+        "startBranchId": true,
+        "endBranchId": true,
+        "length": true,
+        "crossLength": true,
+        "roadtype": true,
+        "roadName": true,
+        "geometry": true,
+        "lblink": [
+          {
+            "id": true,
+            "length": true,
+            "geometry": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/ledger/roadsegIndex",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.ledgerRoadsegIndex",
+    "protocol": "/traffic/ledgerRoadsegIndex.yaml",
+    "parameters": [
+      {
+        "name": "nodeId",
+        "variable": "nodeId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "ledgerId",
+        "variable": "ledgerId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "roadsegId",
+        "variable": "roadsegId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "datatime",
+        "variable": "datatime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": [
+      {
+        "datatime": true,
+        "roadsegId": true,
+        "index": [
+          {
+            "name": true,
+            "value": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/static/arterylist",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.staticArterylist",
+    "protocol": "/traffic/staticArterylist.yaml",
+    "parameters": [
+      {
+        "name": "userCode",
+        "variable": "userCode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "areaCode",
+        "variable": "areaCode",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "areaCode": true,
+      "arteryList": [
+        {
+          "arteryId": true,
+          "arteryName": true,
+          "location": true,
+          "crossNum": true,
+          "createTime": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/baiduJiaotong/green/detailindex",
+    "instance": "BAIDU_TRAFFIC",
+    "id": "traffic.greenDetailindex",
+    "protocol": "/traffic/greenDetailindex.yaml",
+    "parameters": [
+      {
+        "name": "userCode",
+        "variable": "userCode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "areaCode",
+        "variable": "areaCode",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "arteryId",
+        "variable": "arteryId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "date",
+        "variable": "date",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "hourStr",
+        "variable": "hourStr",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    },
+    "projection": {
+      "areaCode": true,
+      "date": true,
+      "arteryId": true,
+      "hourStr": true,
+      "detail": [
+        {
+          "name": true,
+          "value": true
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "method": "POST",
+    "path": "/unify/signal/scheduleList",
+    "instance": "UNIFY_SIGNAL_SERVICE",
+    "id": "fangwei.schedule",
+    "protocol": "/fangwei-schedule.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload",
+        "fields": [
+          "siteCode",
+          "dayTime",
+          "timeInterval"
+        ],
+        "required": [
+          "siteCode"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "enrich": {
+        "siteCode": "/payload/siteCode"
+      }
+    },
+    "projection": [
+      {
+        "siteCode": true,
+        "scheduleName": true,
+        "scheduleWeeks": true,
+        "scheduleDays": true,
+        "scheduleMonths": true,
+        "scheduleNameTxt": true,
+        "seqNo": true,
+        "dayPlanCode": true,
+        "isScheduleRun": true,
+        "scheduleCode": true,
+        "dayPlanList": [
+          {
+            "dayPlanCode": true,
+            "controlName": true,
+            "dayPlanName": true,
+            "planCode": true,
+            "dayPlanTime": true,
+            "cycleTime": true,
+            "isDayPlanRun": true,
+            "cycleConfig": true
+          }
+        ]
+      }
+    ]
+  }
+]

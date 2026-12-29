@@ -1,0 +1,88 @@
+[
+  {
+    "method": "POST",
+    "path": "/schedulePlan/getPlanData",
+    "instance": "UTCS_PLAN",
+    "id": "utcsplan.plans",
+    "protocol": "/utcsplan/plans.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "crossId": "$string",
+      "code3rd": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "defaultMessage": "处理成功"
+    },
+    "projection": {
+      "signalPlanDTOS": [
+        {
+          "siteCode": "$string",
+          "planCode": "$string",
+          "planNo": "$string",
+          "inPhaseOffsetPlanNo": "$string",
+          "coordPhase": "$string",
+          "outPhaseOffsetPlanNo": "$string",
+          "outCoordPhase": "$string",
+          "relativeSite": "$string",
+          "phaseOffset": "$integer",
+          "inHighPhaseOffset": "$integer",
+          "inLowPhaseOffset": "$integer",
+          "outHighPhaseOffset": "$integer",
+          "outLowPhaseOffset": "$integer",
+          "isDicycly": "$boolean",
+          "cycleConfig": {
+            "cycleModel": "$integer",
+            "cycleTime": "$integer",
+            "maxCycleTime": "$integer",
+            "minCycleTimie3": "$integer",
+            "minCycleTimie2": "$integer",
+            "minCycleTimie1": "$integer",
+            "mainPhase": "$integer"
+          },
+          "stageList": [
+            {
+              "stageCode": "$string",
+              "phaseCode": "$string",
+              "greenTimeMode": "$string",
+              "stageFuns": "$string",
+              "lanes": "$string",
+              "seqIndex": "$integer",
+              "isHostStage": "$integer",
+              "greenTime": "$integer",
+              "yellowTime": "$integer",
+              "redFullTime": "$integer",
+              "greenMinTime": "$integer",
+              "greenMaxTime": "$integer"
+            }
+          ]
+        }
+      ],
+      "signalPhaseDTOS": [
+        {
+          "crossId": "$string",
+          "stageNo": "$string",
+          "phaseName": "$string",
+          "phaseCode": "$string",
+          "laneIdList": "$string",
+          "laneDirection": "$string",
+          "laneMovement": "$string",
+          "laneLightCodes": "$string",
+          "laneDetectorCodes": "$string"
+        }
+      ]
+    }
+  }
+]

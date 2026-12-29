@@ -1,0 +1,657 @@
+[
+  {
+    "method": "GET",
+    "path": "/trafficDaHua/videoService/devicesManager/deviceTree",
+    "instance": "VEHICLES",
+    "id": "vehicles.DeviceTree",
+    "protocol": "/vehicles/DeviceTree.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "nodeType",
+        "variable": "nodeType",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "typeCode",
+        "variable": "typeCode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "cascading",
+        "variable": "cascading",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "deep",
+        "variable": "deep",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "orgCode",
+        "variable": "orgCode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "keyWord",
+        "variable": "keyWord",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "searchType",
+        "variable": "searchType",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "isConfig",
+        "variable": "isConfig",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      }
+    ],
+    "projection": {
+      "code": true,
+      "message": true,
+      "totalCount": true,
+      "nextPage": true,
+      "results": [
+        {
+          "nodeType": true,
+          "domainId": true,
+          "icon": true,
+          "id": true,
+          "isFullCheck": true,
+          "isHalfCheck": true,
+          "isParent": true,
+          "name": true,
+          "orgCode": true,
+          "orgName": true,
+          "orgSn": true,
+          "orgType": true,
+          "parentId": true,
+          "sn": true,
+          "sort": true,
+          "updateTime": true,
+          "subCount": true,
+          "parentNodeType": true,
+          "category": true,
+          "deviceId": true,
+          "intelliFlag": true,
+          "ip": true,
+          "manufacturer": true,
+          "online": true,
+          "subType": true,
+          "deviceCode": true,
+          "deviceName": true,
+          "isOnline": true,
+          "paasId": true,
+          "resourceCode": true,
+          "resourceName": true,
+          "gpsX": true,
+          "gpsY": true,
+          "cameraType": true,
+          "channelId": true,
+          "channelSeq": true,
+          "channelType": true,
+          "intelliState": true,
+          "unitType": true,
+          "status": true,
+          "channelCode": true,
+          "channelName": true,
+          "channelSn": true,
+          "stat": true
+        }
+      ],
+      "currentPage": true,
+      "totalPage": true,
+      "pageSize": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/trafficDaHua/videoService/devicesManager/searchDevices",
+    "instance": "VEHICLES",
+    "id": "vehicles.SearchDevices",
+    "protocol": "/vehicles/SearchDevices.yaml",
+    "parameters": [
+      {
+        "name": "orgCode",
+        "variable": "orgCode",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "isSubOrg",
+        "variable": "isSubOrg",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "keyWord",
+        "variable": "keyWord",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "page",
+        "variable": "page",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "orderType",
+        "variable": "orderType",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "direction",
+        "variable": "direction",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "deviceCategory",
+        "variable": "deviceCategory",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "paasId",
+        "variable": "paasId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "cascading",
+        "variable": "cascading",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "deviceManufacturer",
+        "variable": "deviceManufacturer",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "onlineStatus",
+        "variable": "onlineStatus",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "deviceName",
+        "variable": "deviceName",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "deviceIp",
+        "variable": "deviceIp",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "code": true,
+      "message": true,
+      "totalCount": true,
+      "nextPage": true,
+      "results": [
+        {
+          "addType": true,
+          "deviceIp": true,
+          "deviceCode": true,
+          "decodeMode": true,
+          "deviceCategory": true,
+          "deviceName": true,
+          "deviceType": true,
+          "deviceManufacturer": true,
+          "orgCode": true,
+          "orgName": true,
+          "paasId": true,
+          "regionId": true,
+          "regionName": true,
+          "stat": true,
+          "status": true,
+          "offlineReason": true,
+          "syncIntelligence": true,
+          "domainId": true,
+          "userName": true,
+          "bindAccount": true,
+          "shareAccount": true
+        }
+      ],
+      "currentPage": true,
+      "totalPage": true,
+      "pageSize": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/trafficDaHua/videoService/devicesManager/deviceAllOrg",
+    "instance": "VEHICLES",
+    "id": "vehicles.DeviceAllOrg",
+    "protocol": "/vehicles/DeviceAllOrg.yaml",
+    "parameters": [
+      {
+        "name": "orgType",
+        "variable": "orgType",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "orgCodes",
+        "variable": "orgCodes",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "needXpathName",
+        "variable": "needXpathName",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "code": true,
+      "message": true,
+      "totalCount": true,
+      "nextPage": true,
+      "results": [
+        {
+          "orgCode": true,
+          "sort": true,
+          "name": true,
+          "hasData": true,
+          "parentOrgCode": true,
+          "sn": true,
+          "subOrgCount": true,
+          "updateTime": true,
+          "domainId": true,
+          "platformCode": true,
+          "orgType": true,
+          "truePermission": true,
+          "statusTime": true,
+          "version": true,
+          "xpath": true,
+          "xpathName": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/trafficDaHua/videoService/devicesManager/roles/userOrgTypes",
+    "instance": "VEHICLES",
+    "id": "vehicles.UserOrgTypes",
+    "protocol": "/vehicles/UserOrgTypes.yaml",
+    "parameters": [],
+    "projection": {
+      "orgs": [
+        {
+          "orgType": true,
+          "orgName": true,
+          "snType": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/videoService/devicesManager/devicesInfo",
+    "instance": "VEHICLES",
+    "id": "vehicles.DevicesInfo",
+    "protocol": "/vehicles/DevicesInfo.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "projection": {
+      "devices": [
+        {
+          "paasDeviceId": true,
+          "code": true,
+          "name": true,
+          "category": true,
+          "type": true,
+          "model": true,
+          "status": true,
+          "statusTime": true,
+          "sn": true,
+          "registDeviceCode": true,
+          "protocolType": true,
+          "manufacturer": true,
+          "deviceIp": true,
+          "devicePort": true,
+          "userName": true,
+          "callNumber": true,
+          "loginType": true,
+          "orgCode": true,
+          "paasId": true,
+          "domainId": true,
+          "domainSet": true,
+          "platformCode": true,
+          "platformCodeSet": true,
+          "updateTime": true,
+          "offlineReason": true,
+          "units": [
+            {
+              "unitType": true,
+              "unitSeq": true,
+              "assistStream": true,
+              "zeroChnEncode": true,
+              "ssServiceId": true,
+              "ptsServiceId": true,
+              "streamType": true,
+              "decodeMode": true,
+              "streamMode": true,
+              "conbineStatus": true,
+              "thirdPartyControl": true,
+              "voiceServerIp": true,
+              "voiceServerPort": true,
+              "voiceStatusPort": true,
+              "voiceClientIp": true,
+              "dynCode": true,
+              "dynName": true,
+              "dynType": true,
+              "channels": [
+                {
+                  "channelId": true,
+                  "channelCode": true,
+                  "channelSeq": true,
+                  "channelName": true,
+                  "status": true,
+                  "statusTime": true,
+                  "sn": true,
+                  "keyCode": true,
+                  "db33Code": true,
+                  "gbCode": true,
+                  "gpsX": true,
+                  "gpsY": true,
+                  "mapId": true,
+                  "cameraType": true,
+                  "channelType": true,
+                  "remoteType": true,
+                  "cameraFunctions": true,
+                  "multicastIp": true,
+                  "multicastPort": true,
+                  "ipcIp": true,
+                  "recordType": true,
+                  "forPeopleCount": true,
+                  "maxSplitNum": true,
+                  "interfaceType": true,
+                  "alarmType": true,
+                  "alarmLevel": true,
+                  "signalType": true,
+                  "accessType": true,
+                  "posType": true,
+                  "posModel": true,
+                  "intelliState": true,
+                  "isEnabled": true,
+                  "updateTime": true,
+                  "subMulticastIp": true,
+                  "subMulticastPort": true,
+                  "streamType": true,
+                  "domainId": true,
+                  "domainSet": true,
+                  "platformCode": true,
+                  "platformCodeSet": true,
+                  "paasId": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "orgCode": "$string",
+      "deviceCodes": [
+        "$string"
+      ],
+      "categories": [
+        "$string"
+      ],
+      "unitTypes": [
+        "$integer"
+      ],
+      "filter": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/gretrieval/vehicle/carSeries",
+    "instance": "VEHICLES",
+    "id": "vehicles.VehicleCarSeries",
+    "protocol": "/vehicles/VehicleCarSeries.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "projection": {
+      "code": true,
+      "message": true,
+      "totalCount": true,
+      "nextPage": true,
+      "results": [
+        {
+          "id": true,
+          "manufacturerName": true,
+          "manufacturerCode": true,
+          "manufacturerKey": true,
+          "modelName": true,
+          "modelCode": true,
+          "modelKey": true,
+          "styleName": true,
+          "styleCode": true,
+          "styleKey": true,
+          "manufacturerIcon": true,
+          "status": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "manufacturerCode": "$string",
+      "modelCode": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/vehicleStatistic/carStatistic/vehicleStatistic",
+    "instance": "VEHICLES",
+    "id": "vehicles.VehicleStatistic",
+    "protocol": "/vehicles/VehicleStatistic.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "projection": {
+      "average": true,
+      "totalCount": true,
+      "cltj09-1": true,
+      "cltj09-2": true,
+      "cltj09-3": true,
+      "results": [
+        {
+          "statisticTime": true,
+          "statisticNum": true,
+          "statisticType": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "reportShowType": "$string",
+      "reportType": "$string",
+      "startTime": "$string",
+      "endTime": "$string",
+      "channelCodes": [
+        "$string"
+      ],
+      "statisticNum": "$string",
+      "statisticType": "$string",
+      "vehicleProvince": "$string",
+      "vehicleLocal": "$string",
+      "top": "$integer"
+    }
+  }
+]

@@ -1,0 +1,444 @@
+[
+  {
+    "method": "POST",
+    "path": "/hikvision/resourcesPage",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.resourcesPage",
+    "protocol": "/hikread/resourcesPage.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    },
+    "projection": {
+      "camera": [
+        {
+          "indexCode": true,
+          "regionIndexCode": true,
+          "regionPath": true,
+          "externalIndexCode": true,
+          "name": true,
+          "parentIndexCode": true,
+          "longitude": true,
+          "latitude": true,
+          "elevation": true,
+          "cameraType": true,
+          "installLocation": true,
+          "chanNum": true,
+          "cascadeCode": true,
+          "dacIndexCode": true,
+          "capability": true,
+          "recordLocation": true,
+          "channelType": true,
+          "transType": true,
+          "treatyType": true,
+          "createTime": true,
+          "updateTime": true
+        }
+      ],
+      "guideLed": [
+        {
+          "resourceType": true,
+          "indexCode": true,
+          "name": true,
+          "regionIndexCode": true,
+          "regionPath": true,
+          "ip": true,
+          "port": true,
+          "deviceCode": true,
+          "connectType": true,
+          "ledType": true,
+          "createTime": true,
+          "updateTime": true
+        }
+      ]
+    },
+    "inputProjection": {
+      "pageNo": true,
+      "pageSize": true,
+      "resourceType": true
+    },
+    "deviceRead": "RESOURCE_PAGE"
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/resourceDetail",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.resourceDetail",
+    "protocol": "/hikread/resourceDetail.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    },
+    "projection": {
+      "camera": [
+        {
+          "indexCode": true,
+          "regionIndexCode": true,
+          "regionPath": true,
+          "externalIndexCode": true,
+          "name": true,
+          "parentIndexCode": true,
+          "longitude": true,
+          "latitude": true,
+          "elevation": true,
+          "cameraType": true,
+          "installLocation": true,
+          "chanNum": true,
+          "cascadeCode": true,
+          "dacIndexCode": true,
+          "capability": true,
+          "recordLocation": true,
+          "channelType": true,
+          "transType": true,
+          "treatyType": true,
+          "createTime": true,
+          "updateTime": true
+        }
+      ],
+      "guideLed": [
+        {
+          "resourceType": true,
+          "indexCode": true,
+          "name": true,
+          "regionIndexCode": true,
+          "regionPath": true,
+          "ip": true,
+          "port": true,
+          "deviceCode": true,
+          "connectType": true,
+          "ledType": true,
+          "createTime": true,
+          "updateTime": true
+        }
+      ]
+    },
+    "inputProjection": {
+      "resourceType": true,
+      "resourceIndexCodes": [
+        true
+      ]
+    },
+    "deviceRead": "RESOURCE_LIST"
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/monitoringPointSearch",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.monitoringPointSearch",
+    "protocol": "/hikread/monitoringPointSearch.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "resourceType": true,
+        "indexCode": true,
+        "name": true,
+        "channelNo": true,
+        "channelType": true,
+        "regionIndexCode": true,
+        "regionPath": true,
+        "regionPathName": true,
+        "regionName": true,
+        "capability": true,
+        "transType": true,
+        "dataVersion": true,
+        "disOrder": true,
+        "sort": true,
+        "parentIndexCode": true,
+        "treatyType": true,
+        "createTime": true,
+        "updateTime": true,
+        "decodeTag": true,
+        "belongIndexCode": true,
+        "status": true,
+        "externalIndexCode": true
+      }
+    ],
+    "inputProjection": {
+      "name": true,
+      "isSubRegion": true,
+      "pageNo": true,
+      "pageSize": true,
+      "orderBy": true,
+      "orderType": true,
+      "regionIndexCodes": [
+        true
+      ],
+      "capabilitySet": [
+        true
+      ]
+    },
+    "deviceRead": "DEFAULTED_PAGE"
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/monitoringPointTimeRange",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.monitoringPointTimeRange",
+    "protocol": "/hikread/monitoringPointTimeRange.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "resourceType": true,
+        "indexCode": true,
+        "name": true,
+        "channelNo": true,
+        "channelType": true,
+        "regionIndexCode": true,
+        "regionPath": true,
+        "regionPathName": true,
+        "regionName": true,
+        "capability": true,
+        "transType": true,
+        "dataVersion": true,
+        "disOrder": true,
+        "sort": true,
+        "parentIndexCode": true,
+        "treatyType": true,
+        "createTime": true,
+        "updateTime": true,
+        "decodeTag": true,
+        "belongIndexCode": true,
+        "status": true,
+        "externalIndexCode": true
+      }
+    ],
+    "inputProjection": {
+      "startTime": true,
+      "endTime": true,
+      "pageNo": true,
+      "pageSize": true
+    },
+    "deviceRead": "DEFAULTED_PAGE"
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/getOnlineEncodeDevice",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.getOnlineEncodeDevice",
+    "protocol": "/hikread/getOnlineEncodeDevice.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "deviceType": true,
+        "regionIndexCode": true,
+        "collectTime": true,
+        "deviceIndexCode": true,
+        "port": true,
+        "regionName": true,
+        "ip": true,
+        "indexCode": true,
+        "online": true,
+        "cn": true,
+        "treatyType": true,
+        "manufacturer": true
+      }
+    ],
+    "inputProjection": {
+      "regionId": true,
+      "includeSubNode": true,
+      "pageNo": true,
+      "pageSize": true,
+      "ip": true,
+      "status": true,
+      "indexCodes": [
+        true
+      ]
+    },
+    "deviceRead": "PAGE"
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/publishTerminalDeviceList",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.publishTerminalDeviceList",
+    "protocol": "/hikread/publishTerminalDeviceList.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    },
+    "projection": [
+      {
+        "terminalId": true,
+        "terminalNo": true,
+        "terminalName": true,
+        "characteristicCode": true,
+        "placeCode": true,
+        "deviceIndexCode": true,
+        "deviceName": true,
+        "ipv4Address": true,
+        "ipv6Address": true,
+        "isOnline": true,
+        "isOnlineName": true,
+        "orgIndexCode": true,
+        "orgName": true,
+        "resolution": true,
+        "terminalType": true,
+        "terminalTypeName": true,
+        "terminalVersion": true,
+        "netDomainId": true,
+        "netDomainName": true,
+        "createTime": true,
+        "updateTime": true,
+        "longitude": true,
+        "latitude": true
+      }
+    ],
+    "inputProjection": {
+      "pageNo": 1,
+      "pageSize": 500,
+      "param": {
+        "terminalType": true,
+        "terminalName": true,
+        "placeCode": true,
+        "orgIndexCodes": [
+          true
+        ],
+        "ids": [
+          true
+        ]
+      }
+    },
+    "deviceRead": "DEFAULTED_PAGE"
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/eventService/eventSubscriptionView",
+    "instance": "HIKVISION_READ",
+    "id": "hikread.eventSubscriptionView",
+    "protocol": "/hikread/eventSubscriptionView.yaml",
+    "parameters": [
+      {
+        "source": "EMPTY_BODY",
+        "name": "",
+        "variable": "bodyJson"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "defaultMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    },
+    "projection": {
+      "detail": [
+        {
+          "eventTypes": [
+            true
+          ],
+          "eventDest": true
+        }
+      ]
+    }
+  }
+]

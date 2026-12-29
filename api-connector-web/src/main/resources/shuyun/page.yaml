@@ -1,0 +1,138 @@
+schema:
+  version: 1
+
+definition:
+  id: shuyun.page
+  revision: 1
+  authProfile: shuyun-sm3-header-v1
+
+credentials:
+  appSecret:
+    type: secret
+    valueRef: secret/shuyun/app-secret
+    apiId: shuyun.page
+
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  payload: { type: string, scope: EXECUTION }
+  appId: { type: string, scope: EXECUTION }
+  operationUserId: { type: string, scope: EXECUTION }
+  operationUserName: { type: string, scope: EXECUTION }
+  operationUserCode: { type: string, scope: EXECUTION }
+  operationAppCode: { type: string, scope: EXECUTION }
+  uriPath: { type: string, scope: GLOBAL, value: "/sznszhddpt/rest/event/pageList" }
+  contentType: { type: string, scope: GLOBAL, value: "application/json;charset=UTF-8" }
+  timestamp:
+    type: string
+    scope: EXECUTION
+  nonce:
+    type: string
+    scope: EXECUTION
+  signature:
+    type: string
+    scope: FLOW
+  signed:
+    type: boolean
+    scope: FLOW
+    value: false
+
+limits:
+  maxAuthAttempts: 2
+  maxAuthDepth: 1
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+  onStaleFlowBinding: FAIL
+
+requests:
+  listEvent:
+    method: POST
+    url: "{execution.baseUrl}{global.uriPath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      Content-Type: "{global.contentType}"
+      x-app-id: "{execution.appId}"
+      nonce: "{execution.nonce}"
+      timestamp: "{execution.timestamp}"
+      signature: "{flow.signature}"
+      operationUserId: "{execution.operationUserId}"
+      operationUserName: "{execution.operationUserName}"
+      operationUserCode: "{execution.operationUserCode}"
+      operationAppCode: "{execution.operationAppCode}"
+    body:
+      pipeline: wireBody
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  wireBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.payload }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+
+  signHeaders:
+    nodes:
+      - id: material
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.appId }
+            - secretRef: appSecret
+              sink: HASH
+            - { var: execution.timestamp }
+            - { var: execution.nonce }
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hasher
+        type: hasher.sm3
+        config:
+          encoding: hex
+        ports:
+          in: { name: in, type: bytes, required: true }
+          out: { name: hex, type: string }
+    edges:
+      - from: material.out
+        to: hasher.in
+
+flows:
+  business:
+    steps:
+      - id: stamp
+        assign:
+          execution.timestamp: { now: epochMillis }
+      - id: nonce
+        assign:
+          execution.nonce: { generate: nonce }
+      - id: sign
+        pipeline: signHeaders
+        output:
+          flow.signature: hasher.out
+      - id: markSigned
+        assign:
+          flow.signed: true
+      - id: listEvent
+        request: listEvent
+        pipeline: identity
+        transitions:
+          - when:
+              status: 200
+            action: SUCCESS

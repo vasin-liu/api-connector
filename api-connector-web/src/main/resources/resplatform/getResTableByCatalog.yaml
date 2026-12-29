@@ -1,0 +1,104 @@
+schema: { version: 1 }
+definition:
+  id: resplatform.getResTableByCatalog
+  revision: 1
+  authProfile: platform-grant
+credentials:
+  platformUser: { type: secret, valueRef: secret/resplatform/user, apiId: resplatform.getResTableByCatalog }
+  platformDigest: { type: secret, valueRef: secret/resplatform/digest, apiId: resplatform.getResTableByCatalog }
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  catId: { type: string, scope: EXECUTION }
+  catType: { type: string, scope: EXECUTION }
+  dataFormat: { type: string, scope: EXECUTION }
+  keyword: { type: string, scope: EXECUTION }
+  pageNum: { type: string, scope: EXECUTION }
+  pageSize: { type: string, scope: EXECUTION }
+  loginJson: { type: string, scope: GLOBAL, value: "null" }
+  platformUser: { type: secret, scope: EXECUTION }
+  platformDigest: { type: secret, scope: EXECUTION }
+  token: { type: secret, scope: SESSION }
+session: { ttl: 24h, loginBeforeBusiness: true, failureCooldown: 5s }
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 16, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  login:
+    method: POST
+    url: "{execution.baseUrl}/device-viid/viid/login"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      Content-Type: application/json
+    query:
+      password: { secretVar: execution.platformDigest, sink: QUERY }
+      userId: { secretVar: execution.platformUser, sink: QUERY }
+    body: { pipeline: nullBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+  read:
+    method: GET
+    url: "{execution.baseUrl}/mdiap-app/DataAsset/Traffic/GetResTableByCatalog"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      x_auth_token: { secretVar: session.token, sink: HEADER }
+    query:
+      catId: { template: "{execution.catId}", includeEmpty: false }
+      catType: { template: "{execution.catType}", includeEmpty: false }
+      dataFormat: { template: "{execution.dataFormat}", includeEmpty: false }
+      keyword: { template: "{execution.keyword}", includeEmpty: false }
+      pageNum: { template: "{execution.pageNum}", includeEmpty: false }
+      pageSize: { template: "{execution.pageSize}", includeEmpty: false }
+    replay: { replayability: SAFE, allowAutomaticReplay: true, maxAttempts: 2 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+  nullBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: global.loginJson }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 401 }
+            action: AUTHENTICATE
+            then: REPLAY_REQUEST
+          - when: { status: 200 }
+            action: SUCCESS
+  authentication:
+    steps:
+      - id: user
+        assign:
+          execution.platformUser: { credential: platformUser.value }
+      - id: digest
+        assign:
+          execution.platformDigest: { credential: platformDigest.value }
+      - id: login
+        request: login
+        pipeline: identity
+        transitions:
+          - when:
+              all:
+                - status: 200
+                - jsonpath: { path: $.ok, equals: true }
+            action: CONTINUE
+          - when: { status: { from: 100, to: 599 } }
+            action: FAIL
+            session: AUTH_FAILED
+      - id: storeToken
+        extract:
+          from: { jsonpath: $.token, as: secret }
+          to: session.token
+        onCommit: { sessionStatus: VALID, generation: increment }

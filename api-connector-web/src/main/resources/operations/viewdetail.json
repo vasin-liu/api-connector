@@ -1,0 +1,128 @@
+[
+  {
+    "method": "POST",
+    "path": "/viewlib/archivePerson/{personId}",
+    "instance": "VIEW_READS",
+    "id": "viewdetail.person",
+    "protocol": "/viewdetail/person.yaml",
+    "parameters": [
+      {
+        "name": "personId",
+        "variable": "personId",
+        "source": "PATH"
+      },
+      {
+        "name": "supplierCode",
+        "variable": "supplierCode",
+        "source": "POST_QUERY",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    },
+    "projection": {
+      "actualSrc": "$integer",
+      "actualSrcDesc": "$string",
+      "algorithmName": "$string",
+      "algorithmVersion": "$string",
+      "archiveStatus": "$integer",
+      "birthday": "$string",
+      "contactAddress": "$string",
+      "createTime": "$integer",
+      "createdBy": "$string",
+      "dataSource": "$integer",
+      "engineIdNumber": "$string",
+      "engineIdType": "$string",
+      "engineIdTypeName": "$string",
+      "enginePersonId": "$string",
+      "enginePersonName": "$string",
+      "ethic": "$string",
+      "ethicCode": "$string",
+      "extraInfo": "$object",
+      "faceImage": "$string",
+      "firstDevice": {
+        "deviceAddr": "$string",
+        "deviceId": "$string",
+        "infoId": "$string",
+        "latitude": "$integer",
+        "longitude": "$integer",
+        "time": "$string"
+      },
+      "gender": "$string",
+      "genderCode": "$integer",
+      "historyTrackNum": "$integer",
+      "hukouAddress": "$string",
+      "idNumber": "$string",
+      "idType": "$integer",
+      "idTypeName": "$string",
+      "imageId": "$string",
+      "imageUrl": "$string",
+      "isActual": "$integer",
+      "lastDevice": {
+        "deviceAddr": "$string",
+        "deviceId": "$string",
+        "infoId": "$string",
+        "latitude": "$integer",
+        "longitude": "$integer",
+        "time": "$string"
+      },
+      "latestTrackNum": "$integer",
+      "nationality": "$string",
+      "nationallity": "$string",
+      "nationallityCode": "$string",
+      "nativeCity": "$string",
+      "nativeCityCode": "$string",
+      "personId": "$string",
+      "personName": "$string",
+      "personRecordId": "$string",
+      "profileID": "$string",
+      "racialType": "$integer",
+      "telephones": "$object",
+      "trackNum": "$integer",
+      "updateTime": "$integer",
+      "vendor": "$string",
+      "wgrrydajbxxRybh": "$string",
+      "dbList": [
+        {
+          "code": "$string",
+          "name": "$string"
+        }
+      ],
+      "personRecordIds": [
+        true
+      ],
+      "specialTopicDbs": [
+        {
+          "dbCode": "$string",
+          "dbName": "$string",
+          "directoryCode": "$string",
+          "directoryName": "$string"
+        }
+      ],
+      "tagCodeList": [
+        true
+      ],
+      "tagList": [
+        {
+          "code": "$string",
+          "name": "$string"
+        }
+      ],
+      "telephoneList": [
+        "$string"
+      ]
+    }
+  }
+]

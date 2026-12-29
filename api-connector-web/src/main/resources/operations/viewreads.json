@@ -1,0 +1,304 @@
+[
+  {
+    "method": "POST",
+    "path": "/viewlib/person/v2/structPage",
+    "instance": "VIEW_READS",
+    "id": "viewreads.archive",
+    "protocol": "/viewreads/archive.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "birthday": "$string",
+      "enginePersonIdList": [
+        true
+      ],
+      "idNumber": "$string",
+      "idType": "$string",
+      "type": "$string",
+      "contactAddress": "$string",
+      "beginTime": "$string",
+      "racialType": "$string",
+      "personIdList": [
+        true
+      ],
+      "latestTrackSum": "$integer",
+      "sort": "$string",
+      "pageNum": "$integer",
+      "pageSize": "$integer",
+      "searchTag": "$boolean",
+      "trackSumFilterType": "$integer",
+      "personName": "$string",
+      "genderCode": "$string",
+      "actualSrc": "$string",
+      "latestTrackSumFilterType": "$integer",
+      "nationallityCode": "$string",
+      "sortOrder": "$string",
+      "archiveStatus": "$string",
+      "dbIdList": [
+        true
+      ],
+      "hukouAddress": "$string",
+      "trackSum": "$integer",
+      "endTime": "$string",
+      "algorithmId": "$string"
+    },
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "rowAliases": {
+        "ProfileId": "profileId",
+        "Similarity": "similarity",
+        "TagCodeList": "tagCodeList",
+        "IdNumber": "idNumber",
+        "DbNameList": "dbNameList",
+        "LatestTrackNum": "latestTrackNum",
+        "Birthday": "birthday",
+        "IsActual": "isActual",
+        "TrackNum": "trackNum",
+        "TagNameList": "tagNameList",
+        "LastDeviceTime": "lastDeviceTime",
+        "NationallityCode": "nationallityCode",
+        "DeviceAddr": "deviceAddr",
+        "GenderCode": "genderCode",
+        "PersonName": "personName",
+        "IdImage": "idImage",
+        "CreateTime": "createTime",
+        "LabelList": "labelList",
+        "Vendor": "vendor",
+        "FirstDeviceTime": "firstDeviceTime",
+        "RacialType": "racialType",
+        "Nationality": "nationality",
+        "IdType": "idType",
+        "IdTypeName": "idTypeName",
+        "PersonId": "personId",
+        "AlgorithmVersion": "algorithmVersion",
+        "UpdateTime": "updateTime",
+        "LastDeviceAddr": "lastDeviceAddr",
+        "LastDeviceId": "lastDeviceId",
+        "DirectoryCodeList": "directoryCodeList",
+        "FaceImage": "faceImage",
+        "DbIdList": "dbIdList",
+        "FirstDeviceId": "firstDeviceId",
+        "EnginePersonId": "enginePersonId"
+      }
+    },
+    "projection": [
+      {
+        "profileId": "$string",
+        "similarity": "$integer",
+        "tagCodeList": [
+          "$string"
+        ],
+        "idNumber": "$string",
+        "dbNameList": [
+          "$string"
+        ],
+        "latestTrackNum": "$integer",
+        "birthday": "$integer",
+        "isActual": "$integer",
+        "trackNum": "$integer",
+        "tagNameList": [
+          "$string"
+        ],
+        "lastDeviceTime": "$string",
+        "nationallityCode": "$string",
+        "deviceAddr": "$string",
+        "genderCode": "$integer",
+        "personName": "$string",
+        "idImage": "$string",
+        "createTime": "$string",
+        "labelList": [
+          "$string"
+        ],
+        "vendor": "$string",
+        "firstDeviceTime": "$string",
+        "racialType": "$integer",
+        "nationality": "$string",
+        "idType": "$string",
+        "idTypeName": "$string",
+        "personId": "$string",
+        "algorithmVersion": "$string",
+        "updateTime": "$string",
+        "lastDeviceAddr": "$string",
+        "lastDeviceId": "$string",
+        "directoryCodeList": [
+          "$string"
+        ],
+        "faceImage": "$string",
+        "dbIdList": [
+          "$string"
+        ],
+        "firstDeviceId": "$string",
+        "enginePersonId": "$string"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/viewlib/track/person",
+    "instance": "VIEW_READS",
+    "id": "viewreads.track",
+    "protocol": "/viewreads/track.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "deviceIds": [
+        "$string"
+      ],
+      "algorithmVersion": "$integer",
+      "dataStatTypes": [
+        "$string"
+      ],
+      "pageSize": "$integer",
+      "pageNum": "$integer",
+      "sort": "$string",
+      "sortOrder": "$string",
+      "personIds": [
+        "$string"
+      ],
+      "personId": "$string",
+      "beginTime": "$string",
+      "endTime": "$string",
+      "dataStatType": "$string",
+      "infoIds": [
+        "$string"
+      ],
+      "dataSrc": [
+        "$string"
+      ]
+    },
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "rowAliases": {
+        "StorageTime": "shotTime",
+        "ShotTime": "storageTime",
+        "FaceId": "faceId",
+        "ProfileId": "profileId",
+        "DeviceId": "deviceId",
+        "InfoId": "infoId",
+        "DataSrc": "dataSrc",
+        "Latitude": "latitude",
+        "DataSrcCn": "dataSrcCn",
+        "DeviceVendor": "deviceVendor",
+        "ShotDate": "shotDate",
+        "DeviceAddr": "deviceAddr",
+        "ShotHour": "shotHour",
+        "CreateTime": "createTime",
+        "Longitude": "longitude",
+        "DataSource": "dataSource",
+        "ManagerUnit": "managerUnit",
+        "Area": "area",
+        "BackgroundImage": "backgroundImage",
+        "PersonId": "personId",
+        "ConstructionUnit": "constructionUnit",
+        "PointType": "pointType",
+        "FaceImage": "faceImage",
+        "FaceScore": "faceScore",
+        "DeviceName": "deviceName"
+      }
+    },
+    "projection": [
+      {
+        "shotTime": "$string",
+        "storageTime": "$string",
+        "faceId": "$string",
+        "profileId": "$string",
+        "deviceId": "$string",
+        "infoId": "$string",
+        "dataSrc": "$string",
+        "latitude": "$string",
+        "dataSrcCn": "$string",
+        "deviceVendor": "$string",
+        "shotDate": "$string",
+        "deviceAddr": "$string",
+        "shotHour": "$string",
+        "createTime": "$string",
+        "longitude": "$string",
+        "dataSource": "$integer",
+        "managerUnit": "$string",
+        "area": "$string",
+        "backgroundImage": "$string",
+        "personId": "$string",
+        "constructionUnit": "$string",
+        "pointType": "$string",
+        "faceImage": "$string",
+        "faceScore": "$integer",
+        "deviceName": "$string"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/viewlib/track/person/getPersonTrackCount",
+    "instance": "VIEW_READS",
+    "id": "viewreads.count",
+    "protocol": "/viewreads/count.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "deviceIds": [
+        "$string"
+      ],
+      "algorithmVersion": "$integer",
+      "dataStatTypes": [
+        "$string"
+      ],
+      "pageSize": "$integer",
+      "pageNum": "$integer",
+      "sort": "$string",
+      "sortOrder": "$string",
+      "personIds": [
+        "$string"
+      ],
+      "personId": "$string",
+      "beginTime": "$string",
+      "endTime": "$string",
+      "dataStatType": "$string",
+      "infoIds": [
+        "$string"
+      ],
+      "dataSrc": [
+        "$string"
+      ]
+    },
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": "$integer"
+  }
+]

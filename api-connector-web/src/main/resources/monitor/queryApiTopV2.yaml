@@ -1,0 +1,46 @@
+schema: { version: 1 }
+definition:
+  id: monitor.queryApiTopV2
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  catId: { type: string, scope: EXECUTION }
+  createMode: { type: string, scope: EXECUTION }
+  endDate: { type: string, scope: EXECUTION }
+  idNoOrClientIp: { type: string, scope: EXECUTION }
+  num: { type: string, scope: EXECUTION }
+  provider: { type: string, scope: EXECUTION }
+  resourceId: { type: string, scope: EXECUTION }
+  startDate: { type: string, scope: EXECUTION }
+  statType: { type: string, scope: EXECUTION }
+  subUserCode: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: GET
+    url: "{execution.baseUrl}/data-market/serverMonit/queryApiTopV2"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      catId: { template: "{execution.catId}", includeEmpty: false }
+      createMode: { template: "{execution.createMode}", includeEmpty: false }
+      endDate: { template: "{execution.endDate}", includeEmpty: false }
+      idNoOrClientIp: { template: "{execution.idNoOrClientIp}", includeEmpty: false }
+      num: { template: "{execution.num}", includeEmpty: false }
+      provider: { template: "{execution.provider}", includeEmpty: false }
+      resourceId: { template: "{execution.resourceId}", includeEmpty: false }
+      startDate: { template: "{execution.startDate}", includeEmpty: false }
+      statType: { template: "{execution.statType}", includeEmpty: false }
+      subUserCode: { template: "{execution.subUserCode}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+flows:
+  business:
+    steps:
+      - id: schedule
+        request: schedule
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

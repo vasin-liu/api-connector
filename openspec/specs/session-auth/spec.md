@@ -22,7 +22,11 @@ Authentication SHALL run as a Flow triggered by SESSION_MISSING, SESSION_EXPIRED
 - **THEN** the execution fails with AUTH_ATTEMPT_EXCEEDED and MUST NOT start another authentication flow
 
 ### Requirement: Session key and generation
-A recorded SessionKey SHALL include api id, definition revision, auth profile, and credential ref, without tenant or caller identity. The **lookup key** for reuse SHALL be `(apiId, authProfile, credentialRef)` plus the compatibility predicate: a stored session is reusable across revisions only when `authProfile` and `credentialRef` are unchanged. The system MUST NOT use equality of the full SessionKey (including revision) as the reuse test. Successful authentication SHALL increment generation. Waiters MUST re-read the session after refresh and MUST NOT reuse a pre-wait token snapshot.
+A recorded SessionKey SHALL include api id, definition revision, auth profile, and credential ref, without tenant or caller identity.
+
+#### Scenario: The runtime records or reuses a session
+- **WHEN** the runtime records or reuses a session
+- **THEN** The **lookup key** for reuse SHALL be `(apiId, authProfile, credentialRef)` plus the compatibility predicate: a stored session is reusable across revisions only when `authProfile` and `credentialRef` are unchanged. The system MUST NOT use equality of the full SessionKey (including revision) as the reuse test. Successful authentication SHALL increment generation. Waiters MUST re-read the session after refresh and MUST NOT reuse a pre-wait token snapshot.
 
 #### Scenario: Concurrent expiry has one authentication owner
 - **WHEN** one hundred executions observe the same expired session
@@ -81,3 +85,18 @@ Authentication Flow SHALL support a request hop that returns HTTP 401 with chall
 #### Scenario: Missing challenge fields fail without token hop
 - **WHEN** authentication request A returns 401 but required challenge fields are absent so CONTINUE does not match or extracts cannot bind them
 - **THEN** authentication fails, shared failure plus cooldown apply, and the token hop MUST NOT run
+
+### Requirement: 首次登录与响应有效期
+启用 loginBeforeBusiness 的协议 SHALL 在无可用会话时先执行认证 Flow，并按 ttlSecondsPath 指定的正整数秒数确定有效期。刷新必须检查发起挑战的会话代次。
+
+#### Scenario: 精确到期
+- **WHEN** 当前时间达到会话截止时间
+- **THEN** 新请求不会继续使用旧令牌，先获取新代次
+
+#### Scenario: 并发旧代挑战
+- **WHEN** 同一代次收到多个挑战且已完成一次刷新
+- **THEN** 其余调用复用已刷新的新代次
+
+#### Scenario: 无效期限
+- **WHEN** 指定了有效期路径但未得到正整数秒数
+- **THEN** 不发布可复用会话

@@ -1,0 +1,103 @@
+[
+  {
+    "method": "POST",
+    "instance": "PCITIME",
+    "id": "pciflow.traffic-signal-timing-division",
+    "path": "/pciAlgorithm/getTrafficSignalTimingDivision",
+    "protocol": "/pciflow/pcitime.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "crossId": "$string",
+      "startDate": "$string",
+      "endDate": "$string",
+      "timeStep": "$integer",
+      "minLimit": "$integer",
+      "maxLimit": "$integer",
+      "splitTimeThreshold": "$integer",
+      "flowData": [
+        {
+          "period": "$integer",
+          "time": "$string",
+          "flow": "$integer"
+        }
+      ]
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data"
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "PCISHORT",
+    "id": "pciflow.short-term-prediction",
+    "path": "/pciAlgorithm/flow/indicatorPrediction",
+    "protocol": "/pciflow/pcishort.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "crossId": "$string",
+      "quotaCode": "$string",
+      "statBeginTime": "$string"
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data"
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "PCIPEAK",
+    "id": "pciflow.peak-traffic-flow",
+    "path": "/pciAlgorithm/flow/peakPrediction",
+    "protocol": "/pciflow/pcipeak.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "crossId": "$string",
+      "quotaCode": "$string",
+      "statBeginTime": "$string",
+      "statEndTime": "$string",
+      "evaluateDateType": "$string",
+      "isCommercial": "$string"
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data"
+    }
+  }
+]

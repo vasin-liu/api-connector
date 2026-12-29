@@ -1,0 +1,91 @@
+[
+  {
+    "method": "GET",
+    "path": "/huawei/usersLogout",
+    "instance": "HUAWEI_IVS",
+    "id": "huaweiivs.usersLogout",
+    "protocol": "/huaweiivs/usersLogout.yaml",
+    "parameters": [
+      {
+        "name": "code3rd",
+        "variable": "code3rd",
+        "source": "QUERY"
+      }
+    ],
+    "response": {
+      "status": "/resultCode",
+      "success": [
+        "0"
+      ],
+      "message": "/resultCode",
+      "data": "/data"
+    },
+    "projection": true
+  },
+  {
+    "method": "POST",
+    "path": "/huawei/deviceDeviceList",
+    "instance": "HUAWEI_IVS",
+    "id": "huaweiivs.deviceDeviceList",
+    "protocol": "/huaweiivs/deviceDeviceList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/resultCode",
+      "success": [
+        "0"
+      ],
+      "message": "/resultCode",
+      "data": "/data"
+    },
+    "projection": true,
+    "inputProjection": {
+      "deviceType": "$string",
+      "fromIndex": "$string",
+      "toIndex": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/huawei/videoRtspurl",
+    "instance": "HUAWEI_IVS",
+    "id": "huaweiivs.videoRtspurl",
+    "protocol": "/huaweiivs/videoRtspurl.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/resultCode",
+      "success": [
+        "0"
+      ],
+      "message": "/resultCode",
+      "data": "/data"
+    },
+    "projection": true,
+    "inputProjection": {
+      "cameraCode": "$string",
+      "mediaURLParam": {
+        "serviceType": "$integer",
+        "packProtocolType": "$integer",
+        "streamType": "$integer",
+        "protocolType": "$integer",
+        "transMode": "$integer",
+        "broadCastType": "$integer",
+        "timeSpan": {
+          "startTime": "$string",
+          "endTime": "$string"
+        }
+      }
+    }
+  }
+]

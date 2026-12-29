@@ -1,0 +1,154 @@
+[
+  {
+    "method": "POST",
+    "path": "/bigData/totalStatV2",
+    "instance": "MONITOR",
+    "id": "monitor.totalStatV2",
+    "protocol": "/monitor/totalStatV2.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "FORM",
+        "variable": "filters",
+        "fields": [
+          "catId",
+          "createMode",
+          "endDate",
+          "provider",
+          "startDate",
+          "userCode"
+        ],
+        "integerFields": [
+          "createMode"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "omitNulls": true
+    },
+    "preserveCode": true,
+    "projection": {
+      "ApiAccessFail": true,
+      "ApiAccessFailRate": true,
+      "ApiAccessSuccess": true,
+      "ApiAccessTotal": true,
+      "ApiOnline": true,
+      "ApiOnlineRate": true,
+      "ApiTotal": true,
+      "UserCanceled": true,
+      "UserExpired": true,
+      "UserTotal": true,
+      "UserValid": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/bigData/queryApiTopV2",
+    "instance": "MONITOR",
+    "id": "monitor.queryApiTopV2",
+    "protocol": "/monitor/queryApiTopV2.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "FIELD_QUERY",
+        "variable": "filters",
+        "fields": [
+          "catId",
+          "createMode",
+          "endDate",
+          "idNoOrClientIp",
+          "num",
+          "provider",
+          "resourceId",
+          "startDate",
+          "statType",
+          "subUserCode"
+        ],
+        "integerFields": [
+          "num"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "omitNulls": true
+    },
+    "preserveCode": true,
+    "projection": [
+      {
+        "Count": true,
+        "CreateTime": true,
+        "Creator": true,
+        "FailCount": true,
+        "FailRate": true,
+        "Name": true,
+        "Uri": true,
+        "Uuid": true
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/bigData/queryApiTrendV2",
+    "instance": "MONITOR",
+    "id": "monitor.queryApiTrendV2",
+    "protocol": "/monitor/queryApiTrendV2.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "FORM",
+        "variable": "filters",
+        "fields": [
+          "apiPathOrName",
+          "catId",
+          "createMode",
+          "endDate",
+          "idNoOrClientIp",
+          "pageNum",
+          "pageSize",
+          "provider",
+          "resourceId",
+          "startDate",
+          "userCode"
+        ],
+        "integerFields": [
+          "createMode",
+          "pageNum",
+          "pageSize"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "omitNulls": true
+    },
+    "preserveCode": true,
+    "projection": [
+      {
+        "Count": true,
+        "FailCount": true,
+        "FailRate": true,
+        "Index": true
+      }
+    ]
+  }
+]

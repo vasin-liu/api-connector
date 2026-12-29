@@ -1,0 +1,73 @@
+schema:
+  version: 1
+definition:
+  id: gaodefinal.customAreaCreate
+  revision: 1
+  authProfile: sorted-query-body-key
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: gaodefinal.customAreaCreate
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: gaodefinal.customAreaCreate
+  bodyKey:
+    type: secret
+    valueRef: secret/gaode/body-key
+    apiId: gaodefinal.customAreaCreate
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  payload: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: POST
+    url: "{execution.baseUrl}/support/survey/out/custom/edit/area/create"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    query:
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    body: { pipeline: jsonBody }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  jsonBody:
+    nodes:
+      - id: envelope
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - value: '{"userKey":'
+            - { secretRef: bodyKey, sink: BODY }
+            - { var: execution.payload }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: jsonBody
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

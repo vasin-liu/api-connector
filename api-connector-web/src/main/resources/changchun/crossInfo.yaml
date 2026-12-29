@@ -1,0 +1,45 @@
+schema: { version: 1 }
+definition:
+  id: changchun.crossInfo
+  revision: 1
+  authProfile: roadnet-trace
+variables:
+  traceDate: { type: string, scope: EXECUTION }
+  traceId: { type: string, scope: EXECUTION }
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  payload: { type: object, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: POST
+    url: "{execution.baseUrl}/api/v1/traffic/congestion/crossInfo"
+    headers:
+      Content-Type: application/json
+      Accept: application/json
+      X-Ait-Date: "{execution.traceDate}"
+      X-Ait-Request-Id: "{execution.traceId}"
+      X-Internal-Call: "{execution.callId}"
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  jsonBody:
+    nodes:
+      - id: json
+        type: codec.json
+        ports:
+          in: { name: object, type: object, required: true }
+          out: { name: body, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: schedule
+        request: schedule
+        pipeline: jsonBody
+        input:
+          object: "{execution.payload}"
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

@@ -1,0 +1,84 @@
+[
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/illegalLib/insert",
+    "instance": "VEHICLE_INSERT",
+    "id": "vehicles.insert",
+    "protocol": "/vehicles/insert.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "recordId": "$string",
+      "carType": "$string",
+      "maxSpeed": "$integer",
+      "minSpeed": "$integer",
+      "recType": "$integer",
+      "carDirect": "$string",
+      "carSpeed": "$integer",
+      "deviceName": "$string",
+      "carColor": "$integer",
+      "changePlateType": "$string",
+      "capTime": "$integer",
+      "channelId": "$string",
+      "channelCode": "$string",
+      "carWayCode": "$integer",
+      "carBrand": "$string",
+      "carNumType": "$string",
+      "orgName": "$string",
+      "plateType": "$string",
+      "plateNum": "$string",
+      "createTime": "$integer",
+      "saasChannelCode": "$string",
+      "channelName": "$string"
+    },
+    "projection": {
+      "code": true,
+      "message": true,
+      "insertCount": true,
+      "plateNum": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/eventdetect/v1/trafficevent/deletetrafficevent",
+    "instance": "VEHICLE_DELETE",
+    "id": "vehicles.delete",
+    "protocol": "/vehicles/delete.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "recordId": [
+        "$string"
+      ]
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  }
+]

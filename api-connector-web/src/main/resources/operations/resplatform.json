@@ -1,0 +1,693 @@
+[
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getCatalogTree",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.getCatalogTree",
+    "protocol": "/resplatform/getCatalogTree.yaml",
+    "parameters": [
+      {
+        "name": "catType",
+        "variable": "catType",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "id": "$integer",
+        "catName": "$string",
+        "code": "$string",
+        "count": "$integer",
+        "subCatalogs": true
+      }
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getResTableByCatalog",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.getResTableByCatalog",
+    "protocol": "/resplatform/getResTableByCatalog.yaml",
+    "parameters": [
+      {
+        "name": "catId",
+        "variable": "catId",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "catType",
+        "variable": "catType",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "dataFormat",
+        "variable": "dataFormat",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "keyword",
+        "variable": "keyword",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "pageNum",
+        "variable": "pageNum",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "10"
+        }
+      }
+    ],
+    "projection": {
+      "current": "$integer",
+      "size": "$integer",
+      "total": "$integer",
+      "pages": "$integer",
+      "records": [
+        {
+          "id": "$integer",
+          "shareTypeText": "$string",
+          "dictTableName": "$string",
+          "dictTableDesc": "$string",
+          "updateCycle": "$string",
+          "dataRange": "$string",
+          "dataSourceSystem": "$string",
+          "catId": "$string",
+          "catName": "$string",
+          "dictTableLabel": "$string",
+          "totalCount": "$string",
+          "fieldCount": "$integer",
+          "fieldList": [
+            {
+              "describe": "$string",
+              "fieldLabel": "$string",
+              "isNullable": "$integer",
+              "dataSize": "$integer",
+              "dataType": "$string",
+              "fieldName": "$string"
+            }
+          ],
+          "createTime": "$string",
+          "updateTime": "$string"
+        }
+      ]
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getResTableDetail",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.getResTableDetail",
+    "protocol": "/resplatform/getResTableDetail.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "id": "$integer",
+      "shareTypeText": "$string",
+      "dictTableName": "$string",
+      "dictTableDesc": "$string",
+      "updateCycle": "$string",
+      "dataRange": "$string",
+      "dataSourceSystem": "$string",
+      "catId": "$string",
+      "catName": "$string",
+      "dictTableLabel": "$string",
+      "totalCount": "$string",
+      "fieldCount": "$integer",
+      "fieldList": [
+        {
+          "describe": "$string",
+          "fieldLabel": "$string",
+          "isNullable": "$integer",
+          "dataSize": "$integer",
+          "dataType": "$string",
+          "fieldName": "$string"
+        }
+      ],
+      "createTime": "$string",
+      "updateTime": "$string"
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getResTableFields",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.getResTableFields",
+    "protocol": "/resplatform/getResTableFields.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "describe": "$string",
+        "fieldLabel": "$string",
+        "isNullable": "$integer",
+        "dataSize": "$integer",
+        "dataType": "$string",
+        "fieldName": "$string"
+      }
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getResTableQueryApi",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.getResTableQueryApi",
+    "protocol": "/resplatform/getResTableQueryApi.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "resTable": [
+        {
+          "id": "$integer",
+          "shareTypeText": "$string",
+          "dictTableName": "$string",
+          "dictTableDesc": "$string",
+          "updateCycle": "$string",
+          "dataRange": "$string",
+          "dataSourceSystem": "$string",
+          "catId": "$string",
+          "catName": "$string",
+          "dictTableLabel": "$string",
+          "totalCount": "$string",
+          "fieldCount": "$integer",
+          "fieldList": [
+            {
+              "describe": "$string",
+              "fieldLabel": "$string",
+              "isNullable": "$integer",
+              "dataSize": "$integer",
+              "dataType": "$string",
+              "fieldName": "$string"
+            }
+          ],
+          "createTime": "$string",
+          "updateTime": "$string"
+        }
+      ],
+      "url": "$string",
+      "description": "$string",
+      "dataFormat": "$string",
+      "example": "$string",
+      "apiParams": [
+        {
+          "describe": "$string",
+          "fieldLabel": "$string",
+          "isNullable": "$integer",
+          "dataSize": "$integer",
+          "dataType": "$string",
+          "fieldName": "$string"
+        }
+      ],
+      "apiResponse": [
+        {
+          "describe": "$string",
+          "fieldLabel": "$string",
+          "isNullable": "$integer",
+          "dataSize": "$integer",
+          "dataType": "$string",
+          "fieldName": "$string"
+        }
+      ]
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getResTableDownloadInfo",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.getResTableDownloadInfo",
+    "protocol": "/resplatform/getResTableDownloadInfo.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "id": "$integer",
+        "fileName": "$string",
+        "updateTime": "$string",
+        "fileSize": "$integer"
+      }
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/query",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.query",
+    "protocol": "/resplatform/query.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "pageNum",
+        "variable": "pageNum",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "10"
+        }
+      }
+    ],
+    "projection": {
+      "current": "$integer",
+      "size": "$integer",
+      "total": "$integer",
+      "pages": "$integer",
+      "records": [
+        "$object"
+      ]
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/getTrafficFlowByKkbh",
+    "instance": "RES_TRAFFIC",
+    "id": "resplatform.getTrafficFlowByKkbh",
+    "protocol": "/resplatform/getTrafficFlowByKkbh.yaml",
+    "parameters": [
+      {
+        "name": "kkbh",
+        "variable": "kkbh",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "endTime": "$string",
+      "flow": "$integer",
+      "kkbh": "$string",
+      "kkmc": "$string",
+      "pictureUrl": "$string",
+      "startTime": "$string",
+      "v50Speed": "$number",
+      "v85Speed": "$number",
+      "avgSpeed": "$number",
+      "videoUrl": "$string",
+      "laneFlowList": [
+        {
+          "flow": "$integer",
+          "lane": "$integer"
+        }
+      ]
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/searchTrendTop",
+    "instance": "RES_TRAFFIC",
+    "id": "resplatform.searchTrendTop",
+    "protocol": "/resplatform/searchTrendTop.yaml",
+    "parameters": [
+      {
+        "name": "beginTime",
+        "variable": "beginTime",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "latitude",
+        "variable": "latitude",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "longitude",
+        "variable": "longitude",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "pageNo",
+        "variable": "pageNo",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "name": "$string",
+        "rank": "$integer",
+        "heat": "$integer",
+        "latitude": "$number",
+        "longitude": "$number",
+        "address": "$string",
+        "placeType": "$integer",
+        "placeTypeView": "$string"
+      }
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/realTimePersonCountTop",
+    "instance": "RES_TRAFFIC",
+    "id": "resplatform.realTimePersonCountTop",
+    "protocol": "/resplatform/realTimePersonCountTop.yaml",
+    "parameters": [
+      {
+        "name": "beginTime",
+        "variable": "beginTime",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "latitude",
+        "variable": "latitude",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "longitude",
+        "variable": "longitude",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "pageNo",
+        "variable": "pageNo",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "keyword",
+        "variable": "keyword",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "placeType",
+        "variable": "placeType",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "name": "$string",
+        "rank": "$integer",
+        "heat": "$integer",
+        "latitude": "$number",
+        "longitude": "$number",
+        "address": "$string",
+        "placeType": "$integer",
+        "placeTypeView": "$string"
+      }
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/populationHeatmap",
+    "instance": "RES_TRAFFIC",
+    "id": "resplatform.populationHeatmap",
+    "protocol": "/resplatform/populationHeatmap.yaml",
+    "parameters": [
+      {
+        "name": "mapSize",
+        "variable": "mapSize",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      [
+        {
+          "count": "$integer",
+          "lng": "$number",
+          "lat": "$number"
+        }
+      ]
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

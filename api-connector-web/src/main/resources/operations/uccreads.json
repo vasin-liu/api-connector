@@ -1,0 +1,141 @@
+[
+  {
+    "method": "GET",
+    "path": "/gz/ucc/validateUserToken",
+    "instance": "UCC_READS",
+    "id": "uccreads.validateUserToken",
+    "protocol": "/uccreads/validateUserToken.yaml",
+    "parameters": [
+      {
+        "name": "userToken",
+        "variable": "subject"
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "0000"
+      ],
+      "message": "/message",
+      "data": "/result"
+    },
+    "projection": "$boolean"
+  },
+  {
+    "method": "GET",
+    "path": "/gz/ucc/validateAppToken",
+    "instance": "UCC_READS",
+    "id": "uccreads.validateAppToken",
+    "protocol": "/uccreads/validateAppToken.yaml",
+    "parameters": [
+      {
+        "name": "appToken",
+        "variable": "subject"
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "0000"
+      ],
+      "message": "/message",
+      "data": "/result"
+    },
+    "projection": "$boolean"
+  },
+  {
+    "method": "POST",
+    "path": "/gz/ucc/queryOrgV2",
+    "instance": "UCC_READS",
+    "id": "uccreads.queryOrgV2",
+    "protocol": "/uccreads/queryOrgV2.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "0000"
+      ],
+      "message": "/message",
+      "data": "/result"
+    },
+    "projection": {
+      "current": "$integer",
+      "size": "$integer",
+      "total": "$integer",
+      "pages": "$integer",
+      "records": [
+        {
+          "id": "$string",
+          "orgCode": "$string",
+          "orgName": "$string",
+          "parentCode": "$string",
+          "policeType": "$string",
+          "isTemp": "$boolean",
+          "orgSort": "$integer"
+        }
+      ]
+    },
+    "inputProjection": {
+      "data": {
+        "id": "$string",
+        "orgCode": "$string",
+        "start": "$integer",
+        "size": "$integer"
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gz/ucc/queryPersonV2",
+    "instance": "UCC_READS",
+    "id": "uccreads.queryPersonV2",
+    "protocol": "/uccreads/queryPersonV2.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/status",
+      "success": [
+        "0000"
+      ],
+      "message": "/message",
+      "data": "/result"
+    },
+    "projection": {
+      "current": "$integer",
+      "size": "$integer",
+      "total": "$integer",
+      "pages": "$integer",
+      "records": [
+        {
+          "id": "$string",
+          "idcard": "$string",
+          "userName": "$string",
+          "orgCode": "$string",
+          "orgName": "$string",
+          "policeType": "$string",
+          "positionCode": "$string",
+          "dutyCode": "$string",
+          "policeNo": "$string",
+          "mobile": "$string",
+          "telephone": "$string"
+        }
+      ]
+    },
+    "inputProjection": {
+      "data": {
+        "ids": "$string"
+      }
+    }
+  }
+]

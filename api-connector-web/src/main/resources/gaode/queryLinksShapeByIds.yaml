@@ -1,0 +1,72 @@
+schema:
+  version: 1
+definition:
+  id: gaode.queryLinksShapeByIds
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: gaode.queryLinksShapeByIds
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: gaode.queryLinksShapeByIds
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  adcode: { type: string, scope: EXECUTION }
+  type: { type: string, scope: EXECUTION }
+  ids: { type: string, scope: EXECUTION }
+  isRarefy: { type: string, scope: EXECUTION }
+  rarefyMeter: { type: string, scope: EXECUTION }
+  rarefyPointNum: { type: string, scope: EXECUTION }
+  validTopology: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/index/queryLinksShapeByIds"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      adcode: { template: "{execution.adcode}", includeEmpty: true }
+      type: { template: "{execution.type}", includeEmpty: true }
+      ids: { template: "{execution.ids}", includeEmpty: true }
+      isRarefy: { template: "{execution.isRarefy}", includeEmpty: true }
+      rarefyMeter: { template: "{execution.rarefyMeter}", includeEmpty: true }
+      rarefyPointNum: { template: "{execution.rarefyPointNum}", includeEmpty: true }
+      validTopology: { template: "{execution.validTopology}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

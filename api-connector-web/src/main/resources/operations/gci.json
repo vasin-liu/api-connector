@@ -1,0 +1,2296 @@
+[
+  {
+    "method": "POST",
+    "path": "/gci/parkingLotPage",
+    "instance": "GCI",
+    "id": "gci.parkingLotPage",
+    "protocol": "/gci/parkingLotPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "获取停车场基础信息",
+      "businessId": "zhtc_jgpt_parking_lot",
+      "parking": true,
+      "filters": {
+        "areaName": {
+          "wire": "areaName",
+          "type": "String"
+        },
+        "registrationNumber": {
+          "wire": "registrationNumber",
+          "type": "String"
+        },
+        "startRegistrationTime": {
+          "wire": "startRegistrationTime",
+          "type": "String"
+        },
+        "endRegistrationTime": {
+          "wire": "endRegistrationTime",
+          "type": "String"
+        },
+        "parkingLotName": {
+          "wire": "parkingLotName",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true,
+      "rowAliases": {
+        "DAY_TIME_CHARGE_STANDARD": "dayTimeChargeStandard",
+        "REGISTRATION_TIME": "registrationTime",
+        "OPERATOR_UNIT": "operatorUnit",
+        "NIGHT_TIME_CHARGE_STANDARD": "nightTimeChargeStandard",
+        "EXIT_ADDRESS": "exitAddress",
+        "EQUIPMENT_SUPPLIER_NAME": "equipmentSupplierName",
+        "PARKING_SPACES": "parkingSpaces",
+        "AREA_NAME": "areaName",
+        "REGISTRATION_NUMBER": "registrationNumber",
+        "PAYMENT_METHOD": "paymentMethod",
+        "PARKING_LOT_NAME": "parkingLotName",
+        "MAX24_HOUR_CHARGE": "max24HourCharge",
+        "CHARGING_PARKING_SPACES": "chargingParkingSpaces",
+        "BILLING_METHOD": "billingMethod",
+        "SOCIAL_CREDIT_CODE": "socialCreditCode",
+        "MANAGER_PHONE": "managerPhone",
+        "ADDRESS": "address",
+        "EXIT_COORDINATES": "exitCoordinates",
+        "CREATE_BY": "createBy",
+        "TOWN_STREET": "townStreet",
+        "CHARGE_TYPE": "chargeType",
+        "ID": "id",
+        "CREATE_TIME": "createTime",
+        "PARKING_MANAGER_NAME": "parkingManagerName"
+      }
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "dayTimeChargeStandard": true,
+          "registrationTime": true,
+          "operatorUnit": true,
+          "nightTimeChargeStandard": true,
+          "exitAddress": true,
+          "equipmentSupplierName": true,
+          "parkingSpaces": true,
+          "areaName": true,
+          "registrationNumber": true,
+          "paymentMethod": true,
+          "parkingLotName": true,
+          "max24HourCharge": true,
+          "chargingParkingSpaces": true,
+          "billingMethod": true,
+          "socialCreditCode": true,
+          "managerPhone": true,
+          "address": true,
+          "exitCoordinates": true,
+          "createBy": true,
+          "townStreet": true,
+          "chargeType": true,
+          "id": true,
+          "createTime": true,
+          "parkingManagerName": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/caseInformationPage",
+    "instance": "GCICASEINFO",
+    "id": "gci.caseInformationPage",
+    "protocol": "/gci/caseInformationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "番禺区执法案件数据",
+      "businessId": "PANYU_T_CASE_INFORMATION",
+      "parking": false,
+      "filters": {}
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "ID": true,
+          "FILE_CODE": true,
+          "NAME": true,
+          "LICENSE": true,
+          "COLOR": true,
+          "ILL_TIME": true,
+          "ADDRESS": true,
+          "CASE_STATE": true,
+          "ADMINISTRATION": true,
+          "CATEGORY": true,
+          "SPECIFIC_VIOLATIONS": true,
+          "PENALTY_AMOUNT": true,
+          "DECISION_TIME": true,
+          "CASE_NAME": true,
+          "ORGANIZATION": true,
+          "IDENTITY": true,
+          "T_ACTION": true,
+          "INCTYPE": true,
+          "INCTYPE_DATE": true,
+          "CREAT_DATE": true,
+          "UPDATE_TIME": true,
+          "BACKUP1": true,
+          "BACKUP2": true,
+          "BACKUP3": true,
+          "BACKUP4": true,
+          "C_TIME": true,
+          "U_TIME": true,
+          "OPERATION_DESCRIPTION": true,
+          "OPERATION_LOGS": true,
+          "ILLEGALITY_CONTENT": true,
+          "GHOST_CAR": true,
+          "VIOLATION_ORDINANCE": true,
+          "PUNISHMENT_ORDINANCE": true,
+          "WRIT_CODE_P": true,
+          "PUNISHMENT_CONTENT": true,
+          "LABEL": true,
+          "DEPT_NAME": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/parkingLotEquipmentSupplierPage",
+    "instance": "GCI",
+    "id": "gci.parkingLotEquipmentSupplierPage",
+    "protocol": "/gci/parkingLotEquipmentSupplierPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "停车场获取设备商信息",
+      "businessId": "zhtc_jgpt_parking_equipment_supplier",
+      "parking": false,
+      "filters": {
+        "ID": {
+          "wire": "ID",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "ID": true,
+          "PARK_ID": true,
+          "CREATE_BY": true,
+          "CREATE_TIME": true,
+          "MOBILENUMBER": true,
+          "NAME": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/employeeQualificationPage",
+    "instance": "GCI",
+    "id": "gci.employeeQualificationPage",
+    "protocol": "/gci/employeeQualificationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "新市运政从业人员资格（番禺）",
+      "businessId": "zhxzgl_shiyz_cyryzg_py",
+      "parking": false,
+      "filters": {
+        "xingming": {
+          "wire": "xingming",
+          "type": "String"
+        },
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "CONGYEZIGENGZHENGLB": true,
+          "CONGYEZIGEZHENGYXRQ": true,
+          "SHENGFENGZHENGLX": true,
+          "FAZHENGJIGOUMC": true,
+          "SHENGFENZHENGHM": true,
+          "XINGMING": true,
+          "CONGYEZIGEZHENGFZRQ": true,
+          "CONGYEZIGENZH": true,
+          "SID": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/employeeEmploymentPage",
+    "instance": "GCI",
+    "id": "gci.employeeEmploymentPage",
+    "protocol": "/gci/employeeEmploymentPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台从业人员就业（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_cyryjy_py",
+      "parking": false,
+      "filters": {
+        "xingming": {
+          "wire": "xingming",
+          "type": "String"
+        },
+        "qiyemingcheng": {
+          "wire": "qiyemingcheng",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "SHENFENZHENGHAOMA": true,
+          "XINGBIE": true,
+          "QIYEMINGCHENG": true,
+          "ID": true,
+          "XINGMING": true,
+          "ZAIGANGZT": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/employeeIllegalPage",
+    "instance": "GCI",
+    "id": "gci.employeeIllegalPage",
+    "protocol": "/gci/employeeIllegalPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台从业人员违章（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_cyrywz_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "yehu": {
+          "wire": "yehu",
+          "type": "String"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "C_ZHUANGTAI": true,
+          "C_WEIZHANGZT": true,
+          "C_YEHUMC": true,
+          "C_FAKUAN": true,
+          "C_ID": true,
+          "C_WEIZHANGRQ": true,
+          "C_WEIZHANGDD": true,
+          "C_WEIZHANGNR": true,
+          "C_ZHIFAFD": true,
+          "C_JUEDINGSHUDATE": true,
+          "C_WEIZHANGLX": true,
+          "ID": true,
+          "C_ANHAO": true,
+          "C_DANGSHIR": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/busCompanyDistrictPage",
+    "instance": "GCI",
+    "id": "gci.busCompanyDistrictPage",
+    "protocol": "/gci/busCompanyDistrictPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "市运政公交车企业信息（番禺）",
+      "businessId": "zhxzgl_shiyz_bus_qypy",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "qiyemingcheng": {
+          "wire": "qiyemingcheng",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "JINGJILX": true,
+          "TONGYIXINYONGDM": true,
+          "ZHUANGTAI": true,
+          "CHENGLIRQ": true,
+          "ZHUCEHAO": true,
+          "UPDATE_TIME": true,
+          "QID": true,
+          "FADINGDBR": true,
+          "XUKEJYFW": true,
+          "DENGJIJG": true,
+          "SYNCTIME": true,
+          "QIYEMINGCHENG": true,
+          "DIZHI": true,
+          "HEZHUNRQ": true,
+          "SUOSHUXQ": true,
+          "RN": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/taxiCompanyDistrictPage",
+    "instance": "GCI",
+    "id": "gci.taxiCompanyDistrictPage",
+    "protocol": "/gci/taxiCompanyDistrictPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "市运政出租车企业信息（番禺）",
+      "businessId": "zhxzgl_shiyz_taxi_qypy",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "qiyemingcheng": {
+          "wire": "qiyemingcheng",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "TONGYIXINYONGDM": true,
+          "ZHUANGTAI": true,
+          "CHENGLIRQ": true,
+          "ZHUCEHAO": true,
+          "LIANXIREN": true,
+          "SUOSHUDW": true,
+          "FAZHENGJG": true,
+          "SYNCTIME": true,
+          "DIZHI": true,
+          "CREATE_TIME": true,
+          "TEMP_ROWNUM": true,
+          "QIYEJIANCHENG": true,
+          "JINGYINGXKZH": true,
+          "YINGYEQX": true,
+          "UPDATE_TIME": true,
+          "QID": true,
+          "JINGYINGFW": true,
+          "QIYEBIANHAO": true,
+          "KAIYERQ": true,
+          "FADINGDBR": true,
+          "JINGYINGXKZZ": true,
+          "DENGJIJG": true,
+          "QIYEMINGCHENG": true,
+          "SUOSHUXQ": true,
+          "RN": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/taxiVehicleDistrictPage",
+    "instance": "GCI",
+    "id": "gci.taxiVehicleDistrictPage",
+    "protocol": "/gci/taxiVehicleDistrictPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "市运政出租车车辆信息（番禺）",
+      "businessId": "zhxzgl_shiyz_taxi_clpy",
+      "parking": false,
+      "filters": {
+        "chepaihm": {
+          "wire": "chepaihm",
+          "type": "String"
+        },
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "TONGYIXINYONGDM": true,
+          "CHELIANGZL": true,
+          "ZHUANGTAI": true,
+          "BAOFEINX": true,
+          "CHEPAIHM": true,
+          "SHIFOUQYJY": true,
+          "FAZHENGRQ": true,
+          "SHANGCITCSJ": true,
+          "SYNCTIME": true,
+          "SHIBIEDH": true,
+          "DIZHI": true,
+          "SUODINGZT": true,
+          "CHELIANGDJRQ": true,
+          "CREATE_TIME": true,
+          "CHEPAIYS": true,
+          "YINGYUNZYXQD": true,
+          "YINGYUNZYXQC": true,
+          "JINGYINGXKZH": true,
+          "ZHUXIAORQ": true,
+          "RANLIAOLX": true,
+          "UPDATE_TIME": true,
+          "DAOLUYSZH": true,
+          "XINGHAO": true,
+          "GOUCHERQ": true,
+          "VID": true,
+          "QIYEMINGCHENG": true,
+          "DAOLUYSZZ": true,
+          "SFZHUANLP": true,
+          "SUOSHUXQ": true,
+          "RN": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/busVehicleDistrictPage",
+    "instance": "GCI",
+    "id": "gci.busVehicleDistrictPage",
+    "protocol": "/gci/busVehicleDistrictPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "市运政公交车车辆信息（番禺）",
+      "businessId": "zhxzgl_shiyz_bus_clpy",
+      "parking": false,
+      "filters": {
+        "chepaihm": {
+          "wire": "chepaihm",
+          "type": "String"
+        },
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "BAOTINGRQ": true,
+          "TONGYIXINYONGDM": true,
+          "CHELIANGZL": true,
+          "ZHUANGTAI": true,
+          "ZUOWEILX": true,
+          "BAOFEINX": true,
+          "CHECHANG": true,
+          "NIANSHENRQ": true,
+          "CHEPAIHM": true,
+          "JIANSHENYXQ": true,
+          "FAZHENGRQ": true,
+          "SYNCTIME": true,
+          "ZHENGJIANZT": true,
+          "CHELIANGDJRQ": true,
+          "GENGXINGRQ": true,
+          "CREATE_TIME": true,
+          "CHEGAO": true,
+          "GONGJIAOXL": true,
+          "TEMP_ROWNUM": true,
+          "CHEPAIYS": true,
+          "YINGYUNZHENGQZYXQZ": true,
+          "CHEKUANG": true,
+          "ZHUXIAORQ": true,
+          "RANLIAOLX": true,
+          "SHIFOUYQNS": true,
+          "UPDATE_TIME": true,
+          "DAOLUYSZH": true,
+          "JINGYINGFW": true,
+          "CHELIANGDJ": true,
+          "VID": true,
+          "YINGYUNZHENGQZYXQQ": true,
+          "QIYEMINGCHENG": true,
+          "STOPCAUSE": true,
+          "SUOSHUXQ": true,
+          "ZUOWEISHU": true,
+          "RN": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/blackListCompanyPage",
+    "instance": "GCI",
+    "id": "gci.blackListCompanyPage",
+    "protocol": "/gci/blackListCompanyPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台黑榜企业清单（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_hbqyqd_py",
+      "parking": false,
+      "filters": {
+        "unit_name": {
+          "wire": "unit_name",
+          "type": "String"
+        },
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "unit_id": true,
+          "unit_name": true,
+          "area": true,
+          "industry": true,
+          "list_reasons_time": true,
+          "list_reasons": true,
+          "temp_rownum": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/passengerTransCertPage",
+    "instance": "GCI",
+    "id": "gci.passengerTransCertPage",
+    "protocol": "/gci/passengerTransCertPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台客运两类人员（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_cskyllry_py",
+      "parking": false,
+      "filters": {
+        "personName": {
+          "wire": "personName",
+          "type": "String"
+        },
+        "companyName": {
+          "wire": "companyName",
+          "type": "String"
+        },
+        "startTime": {
+          "wire": "startTime",
+          "type": "LocalDate"
+        },
+        "endTime": {
+          "wire": "endTime",
+          "type": "LocalDate"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "PERSON_NAME": true,
+          "EXAM_DATE": true,
+          "ID_NUMBER": true,
+          "SCORE": true,
+          "INDUSTRY": true,
+          "SUBJECT_TYPE": true,
+          "SERIAL_NUMBER": true,
+          "COMPANY_NAME": true,
+          "STATUS": true,
+          "AREA": true,
+          "CERT_VALIDITY_LDATE": true,
+          "MOBILE": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/longDistanceTransMonPage",
+    "instance": "GCI",
+    "id": "gci.longDistanceTransMonPage",
+    "protocol": "/gci/longDistanceTransMonPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台长距离运行（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_cjlyx_py",
+      "parking": false,
+      "filters": {
+        "start_date": {
+          "wire": "start_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "vehicleno": {
+          "wire": "vehicleno",
+          "type": "String"
+        },
+        "ownername": {
+          "wire": "ownername",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "vehicleno": true,
+          "vehicletypename": true,
+          "distance": true,
+          "ownername": true,
+          "xstime": true,
+          "endtime": true,
+          "pdate2": true,
+          "starttime": true,
+          "rn": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/longTermRemoteMonPage",
+    "instance": "GCI",
+    "id": "gci.longTermRemoteMonPage",
+    "protocol": "/gci/longTermRemoteMonPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台长期异地运行（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_cqydyx_py",
+      "parking": false,
+      "filters": {
+        "start_date": {
+          "wire": "start_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        },
+        "yehu_name": {
+          "wire": "yehu_name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "GPSTIME": true,
+          "CITYNAME": true,
+          "GPSLAT": true,
+          "LNG": true,
+          "PLATENO": true,
+          "EVENT_DIFFDAY": true,
+          "EVENT_TIME": true,
+          "GPSLNG": true,
+          "DISTRICTNAME": true,
+          "YEHU_NAME": true,
+          "PROVINCENAME": true,
+          "PDATE": true,
+          "PLATE_COLOR": true,
+          "LAT": true,
+          "PLATE_TYPE": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/dangerVehRouteAlarmPage",
+    "instance": "GCI",
+    "id": "gci.dangerVehRouteAlarmPage",
+    "protocol": "/gci/dangerVehRouteAlarmPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台不按线路行驶（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_baxlxs_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "yehu": {
+          "wire": "yehu",
+          "type": "String"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "YEHU": true,
+          "BILLNO": true,
+          "PLATECOLOR": true,
+          "WARN_DATE": true,
+          "BILL_SRCSITE": true,
+          "PLATENO": true,
+          "BILL_TASKSITE": true,
+          "XIAQU": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/dangerVehNoWaybillPage",
+    "instance": "GCI",
+    "id": "gci.dangerVehNoWaybillPage",
+    "protocol": "/gci/dangerVehNoWaybillPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台无运单出车（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_wydcc_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "yehu": {
+          "wire": "yehu",
+          "type": "String"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "YEHU": true,
+          "PLATECOLOR": true,
+          "RUN_ENDON": true,
+          "RUN_BEGINON": true,
+          "WARN_DATE": true,
+          "PLATENO": true,
+          "XIAQU": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/gpsAlarmPage",
+    "instance": "GCI",
+    "id": "gci.gpsAlarmPage",
+    "protocol": "/gci/gpsAlarmPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台GPS异常预警（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_gpsycyj_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        },
+        "company": {
+          "wire": "company",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "PLATECOLOR": true,
+          "ALARMID": true,
+          "EVENTNAME": true,
+          "PLATENO": true,
+          "ID": true,
+          "IMGTIME": true,
+          "IMGURL": true,
+          "DNAME": true,
+          "GPSTM": true,
+          "COMPANY": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/trafficViolationPage",
+    "instance": "GCI",
+    "id": "gci.trafficViolationPage",
+    "protocol": "/gci/trafficViolationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台违法记录（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_jtwf_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        },
+        "company": {
+          "wire": "company",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "WEIFAXINGWEI": true,
+          "AREA": true,
+          "INDUSTRY": true,
+          "C_ID": true,
+          "HAOPAIHAOMA": true,
+          "SHIYONGXINGZHI": true,
+          "SUOYOUREN": true,
+          "WEIFASHIJIAN": true,
+          "ID": true,
+          "WEIFADIZHI": true,
+          "DANGSHIREN": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/operationalViolationPage",
+    "instance": "GCI",
+    "id": "gci.operationalViolationPage",
+    "protocol": "/gci/operationalViolationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台违章记录（番禺）",
+      "businessId": "zhjt_hyaqscgl_aqscpt_yywz_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "yehu": {
+          "wire": "yehu",
+          "type": "String"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "C_WEIZHANGNR": true,
+          "AREA": true,
+          "INDUSTRY": true,
+          "C_ZHUANGTAI": true,
+          "C_WEIZHANGZT": true,
+          "C_YEHUMC": true,
+          "C_ID": true,
+          "ID": true,
+          "C_WEIZHANGRQ": true,
+          "C_DANGSHIR": true,
+          "C_WEIZHANGDD": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/trafficAccidentPage",
+    "instance": "GCI",
+    "id": "gci.trafficAccidentPage",
+    "protocol": "/gci/trafficAccidentPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "安全生产平台事故记录（番禺）",
+      "businessId": "zhxzgl_aqscpt_aqsg_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "driver": {
+          "wire": "driver",
+          "type": "String"
+        },
+        "company": {
+          "wire": "company",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "REGISTER_NO": true,
+          "COMPANY_NAME": true,
+          "AREA": true,
+          "VEHICLE_NO": true,
+          "SURVEY_INJURED": true,
+          "DRIVER_NAME": true,
+          "SURVEY_TIME": true,
+          "ID": true,
+          "SURVEY_DEATH": true,
+          "CASE_SOURCE": true,
+          "IS_DELETE": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/drivingSchoolRegistrationPage",
+    "instance": "GCI",
+    "id": "gci.drivingSchoolRegistrationPage",
+    "protocol": "/gci/drivingSchoolRegistrationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "学驾平台驾培机构信息（番禺）",
+      "businessId": "zhxzgl_xuejia_jigou_py",
+      "parking": false,
+      "filters": {
+        "name": {
+          "wire": "name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "DISTRICT": true,
+          "LICETIME": true,
+          "LEVE1": true,
+          "LEGAL": true,
+          "BUSISTATUS": true,
+          "BUSISCOPE": true,
+          "RN": true,
+          "NAME": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/coachRegistrationPage",
+    "instance": "GCI",
+    "id": "gci.coachRegistrationPage",
+    "protocol": "/gci/coachRegistrationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "学驾平台教练员信息（番禺）",
+      "businessId": "zhxzgl_xuejia_jiaolian_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "name": {
+          "wire": "name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "DISTRICT": true,
+          "IDCARD": true,
+          "PMONTH": true,
+          "SEX": true,
+          "JGNAME": true,
+          "TEACHPERMITTED": true,
+          "NAME": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/coachVehicleRegistrationPage",
+    "instance": "GCI",
+    "id": "gci.coachVehicleRegistrationPage",
+    "protocol": "/gci/coachVehicleRegistrationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "学驾平台教练车信息（番禺）",
+      "businessId": "zhxzgl_xuejia_che_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDate"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDate"
+        },
+        "licnum": {
+          "wire": "licnum",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "DISTRICT": true,
+          "PLATECOLOR": true,
+          "LICNUM": true,
+          "PMONTH": true,
+          "JGNAME": true,
+          "PERDRITYPE": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/driverRegistrationPage",
+    "instance": "GCI",
+    "id": "gci.driverRegistrationPage",
+    "protocol": "/gci/driverRegistrationPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "学驾平台学员信息（番禺）",
+      "businessId": "zhxzgl_xuejia_xueyuan_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDateTime"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDateTime"
+        },
+        "name": {
+          "wire": "name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "STATUS": true,
+          "IDCARD": true,
+          "SEX": true,
+          "JGNAME": true,
+          "APPLYDATE": true,
+          "CARDTYPE": true,
+          "TRAINTYPE": true,
+          "RN": true,
+          "BUSITYPE": true,
+          "NAME": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/maintenanceCompanyPage",
+    "instance": "GCI",
+    "id": "gci.maintenanceCompanyPage",
+    "protocol": "/gci/maintenanceCompanyPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "维修行业平台企业信息（番禺）",
+      "businessId": "zhxzgl_weixiu_qiye_py",
+      "parking": false,
+      "filters": {
+        "name": {
+          "wire": "name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "CORP_AREA": true,
+          "IS_MSTATION": true,
+          "SERVICE_HOTLINE": true,
+          "LEGAL_PERSON": true,
+          "PQWR_QYC": true,
+          "CORP_TYPE": true,
+          "CORP_NAME": true,
+          "CORP_ID": true,
+          "IS_SEC_MAINTAIN": true,
+          "CHARGE_PERSON": true,
+          "SHXHDM": true,
+          "STATUS": true,
+          "PQWR_CYC": true,
+          "CORP_ADD": true,
+          "IS_S4": true,
+          "REPAIR_TYPES": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/projectBasicPage",
+    "instance": "GCI",
+    "id": "gci.projectBasicPage",
+    "protocol": "/gci/projectBasicPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "工程一体化平台工程信息（番禺）",
+      "businessId": "zhxzgl_gongcheng_gc_py",
+      "parking": false,
+      "filters": {
+        "name": {
+          "wire": "name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "TOTALAMOUNT": true,
+          "PLANSTARTDATE": true,
+          "ENGINEENAME": true,
+          "PERMITNO": true,
+          "PROJECTUSENAME": true,
+          "PLANCOMPLETEDATE": true,
+          "ENGINEEID": true,
+          "ENGINEESCALE": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/badCreditPage",
+    "instance": "GCI",
+    "id": "gci.badCreditPage",
+    "protocol": "/gci/badCreditPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "工程一体化平台不良信用行为（番禺）",
+      "businessId": "zhxzgl_gongcheng_blxyxw_py",
+      "parking": false,
+      "filters": {
+        "name": {
+          "wire": "name",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "MANAGEORGNAME": true,
+          "BEHAVIOR_ID": true,
+          "ENGINEE_ID": true,
+          "CHECK_DATE": true,
+          "OBJECT_NAME": true,
+          "BEHAVIOR_NAME": true,
+          "U_TIME": true,
+          "CORP_AREA": true,
+          "IS_MSTATION": true,
+          "SERVICE_HOTLINE": true,
+          "LEGAL_PERSON": true,
+          "CORP_NAME": true,
+          "CORP_TYPE": true,
+          "PQWR_QYC": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/caseArchivePage",
+    "instance": "GCICASEARCHIVE",
+    "id": "gci.caseArchivePage",
+    "protocol": "/gci/caseArchivePage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "综合执法信息系统案件档案信息（番禺）",
+      "businessId": "zhjtzf_dzzf_dzzfpt_ajdaxx_py",
+      "parking": false,
+      "filters": {
+        "beginDate": {
+          "wire": "beginDate",
+          "type": "LocalDateTime"
+        },
+        "endDate": {
+          "wire": "endDate",
+          "type": "LocalDateTime"
+        },
+        "license": {
+          "wire": "license",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "ADMINISTRATION": true,
+          "SCOPE": true,
+          "ENFORCEMENT_WAY": true,
+          "FILE_CODE": true,
+          "STATUS": true,
+          "LICENSE_NUMBER": true,
+          "YEHU_ADDRESS": true,
+          "CATEGORY": true,
+          "COLOR": true,
+          "GOODS_NAME": true,
+          "LABEL": true,
+          "ID": true,
+          "LICENSE": true,
+          "REMARK": true,
+          "CASE_STATE": true,
+          "TEMP_ROWNUM": true,
+          "YEHUNAME": true,
+          "ILL_TIME": true,
+          "CASE_NAME": true,
+          "CASE_TIME": true,
+          "VEHICLE_TYPE": true,
+          "PENALTY_MONEY": true,
+          "NAME": true,
+          "IDENTITY": true,
+          "CLOSE_DATE": true,
+          "WITHHOLD_LICENSE": true,
+          "PUNISHMENT_ORDINANCE": true,
+          "ADDRESS": true,
+          "PENALTY_AMOUNT": true,
+          "CREAT_DATE": true,
+          "ILLEGALITY_CONTENT": true,
+          "ILLEGAL_SUBJECT": true,
+          "DECISION_TIME": true,
+          "PUNISHMENT_TYPE": true,
+          "FILE_TYPE": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/violationTypePage",
+    "instance": "GCIVIOLATIONTYPE",
+    "id": "gci.violationTypePage",
+    "protocol": "/gci/violationTypePage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "综合执法信息系统违法类型信息（番禺）",
+      "businessId": "zhjtzf_dzzf_dzzfpt_wflxxx_py",
+      "parking": false,
+      "filters": {
+        "beginDate": {
+          "wire": "beginDate",
+          "type": "LocalDateTime"
+        },
+        "endDate": {
+          "wire": "endDate",
+          "type": "LocalDateTime"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "DEPT_NAME": true,
+          "ADMINISTRATION": true,
+          "CATEGORY": true,
+          "CATEGORY_CODE": true,
+          "STATUS": true,
+          "REMARK": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/violationBehaviorPage",
+    "instance": "GCIVIOLATIONBEHAVIOR",
+    "id": "gci.violationBehaviorPage",
+    "protocol": "/gci/violationBehaviorPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "综合执法信息系统违法行为信息（番禺）",
+      "businessId": "zhjtzf_dzzf_dzzfpt_wfxwxx_py",
+      "parking": false,
+      "filters": {
+        "beginDate": {
+          "wire": "beginDate",
+          "type": "LocalDateTime"
+        },
+        "endDate": {
+          "wire": "endDate",
+          "type": "LocalDateTime"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "STATUS": true,
+          "ADMINISTRATION": true,
+          "SCORE": true,
+          "CATEGORY": true,
+          "ILLEGALITY_CONTENT": true,
+          "ILLEGALITY_NUMBER": true,
+          "ILLEGALITY_CODE": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/violationBehaviorDetailPage",
+    "instance": "GCIVIOLATIONBEHAVIORDETAIL",
+    "id": "gci.violationBehaviorDetailPage",
+    "protocol": "/gci/violationBehaviorDetailPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "综合执法信息系统违法行为情节明细信息（番禺）",
+      "businessId": "zhjtzf_dzzf_dzzfpt_wfxwqj_py",
+      "parking": false,
+      "filters": {
+        "beginDate": {
+          "wire": "beginDate",
+          "type": "LocalDateTime"
+        },
+        "endDate": {
+          "wire": "endDate",
+          "type": "LocalDateTime"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "SITUATION_CODE": true,
+          "DEPT_NAME": true,
+          "PUNISHMENT_TEMPLATE": true,
+          "SITUATION_DESCRIPE": true,
+          "MAX_MULTIPLE": true,
+          "PUNISHMENT_STANDARD": true,
+          "PENALTY_LIMIT_LOW": true,
+          "STATUS": true,
+          "PUNISHMENT_ORDINANCE": true,
+          "SITUATION_DEGREE": true,
+          "VIOLATION_ORDINANCE": true,
+          "PENALTY_LIMIT_STANDARD": true,
+          "PENALTY_LIMIT_HIGH": true,
+          "ILLEGALITY_NUMBER": true,
+          "SITUATION_LEVEL": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/documentTemplatePage",
+    "instance": "GCIDOCUMENTTEMPLATE",
+    "id": "gci.documentTemplatePage",
+    "protocol": "/gci/documentTemplatePage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "综合执法信息系统文书模板信息（番禺）",
+      "businessId": "zhjtzf_dzzf_dzzfpt_wsmbxx_py",
+      "parking": false,
+      "filters": {
+        "beginDate": {
+          "wire": "beginDate",
+          "type": "LocalDateTime"
+        },
+        "endDate": {
+          "wire": "endDate",
+          "type": "LocalDateTime"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "CASE_NAME": true,
+          "DEPT_NAME": true,
+          "ADMINISTRATION": true,
+          "CATEGORY": true,
+          "ILLEGALITY_SUBJECT": true,
+          "CONTENT": true,
+          "REMARK": true,
+          "QA_LIST": true,
+          "TEMP_ROWNUM": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gci/taxiVehicleOverSpeedPage",
+    "instance": "GCITAXIVEHICLEOVERSPEED",
+    "id": "gci.taxiVehicleOverSpeedPage",
+    "protocol": "/gci/taxiVehicleOverSpeedPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "出租车区域内车辆超速明细（番禺）",
+      "businessId": "csczc_jgpt_wsmbxx_py",
+      "parking": false,
+      "filters": {
+        "begin_date": {
+          "wire": "begin_date",
+          "type": "LocalDateTime"
+        },
+        "end_date": {
+          "wire": "end_date",
+          "type": "LocalDateTime"
+        },
+        "yehu": {
+          "wire": "yehu",
+          "type": "String"
+        },
+        "plateno": {
+          "wire": "plateno",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retCode",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "plate_no": true,
+          "company_name": true,
+          "end_time": true,
+          "begin_time": true,
+          "max_speed": true,
+          "threshold": true,
+          "id": true,
+          "over_speed_fence_name": true
+        }
+      ]
+    }
+  }
+]

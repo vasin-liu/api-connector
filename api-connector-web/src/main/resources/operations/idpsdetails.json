@@ -1,0 +1,69 @@
+[
+  {
+    "method": "GET",
+    "id": "idps.congestion-reasons-suggestions-details",
+    "instance": "IDPS",
+    "path": "/idps/api/v2/biz-empower/traffic-situation/congestion-reasons-suggestions-details",
+    "protocol": "/idps/congestion-reasons-suggestions-details.yaml",
+    "parameters": [
+      {
+        "name": "crossid",
+        "variable": "crossid",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "date_type",
+        "variable": "date_type",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "from_time",
+        "variable": "from_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "to_time",
+        "variable": "to_time",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": [
+      {
+        "date": true,
+        "period": true,
+        "advice": true,
+        "direction": true,
+        "status": true
+      }
+    ],
+    "congestionMetrics": false,
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "errorCode": "/code"
+    }
+  }
+]

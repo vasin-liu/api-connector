@@ -174,7 +174,8 @@ public final class FlowRuntime {
         DefaultVariableRuntime variables = new DefaultVariableRuntime(plan.variables());
         seedExecutionInput(variables, input);
         SessionKey requested = plan.sessionKey();
-        sessions.findReusable(requested).ifPresent(bound -> variables.bindSession(bound.materials()));
+        SessionBinding binding = new SessionBinding();
+        sessions.findReusable(requested).ifPresent(bound -> binding.bind(bound, variables));
         Frame frame = new Frame(
                 plan,
                 transport,
@@ -182,6 +183,7 @@ public final class FlowRuntime {
                 sessions,
                 variables,
                 requested,
+                binding,
                 clock == null ? Clock.systemUTC() : clock,
                 new boolean[] {false},
                 secrets == null ? CredentialResolver.phase0(new MapSecretProvider()) : secrets,
@@ -200,7 +202,16 @@ public final class FlowRuntime {
                     cooled
             );
         }
-        ExecutionResult result = runFlow(frame, plan.business(), 0, 0, null);
+        int authAttempts = 0;
+        if (plan.sessionPolicy().loginBeforeBusiness() && binding.current == null) {
+            AuthThen login = authenticate(frame, new OriginalRequestTemplate(""), TransitionAction.CONTINUE,
+                    0, 0, null);
+            if (login.terminal.isPresent()) {
+                return login.terminal.get();
+            }
+            authAttempts = login.authAttempts;
+        }
+        ExecutionResult result = runFlow(frame, plan.business(), 0, authAttempts, null);
         Optional<SessionSnapshot> snapshot = sessions.snapshot(requested.lookupKey());
         return new ExecutionResult(result.outcome(), result.httpStatus(), result.body(), frame.trace.snapshot(), snapshot);
     }
@@ -280,8 +291,11 @@ public final class FlowRuntime {
                 frame.variables.discard(mutation);
                 return StepResult.done(cancelled(frame), last, authAttempts);
             }
-            CookieStore cookies = frame.sessions.cookies(frame.requested.lookupKey());
-            long observedGeneration = frame.sessions.reRead(frame.requested.lookupKey())
+            // Send the same cookie generation as the token, even while another request refreshes.
+            var bound = depth == 0 && frame.plan.sessionPolicy().loginBeforeBusiness()
+                    ? frame.binding.current : null;
+            CookieStore cookies = bound != null ? bound.cookies() : frame.sessions.cookies(frame.requested.lookupKey());
+            long observedGeneration = frame.binding.current != null ? frame.binding.current.generation() : frame.sessions.reRead(frame.requested.lookupKey())
                     .map(SessionCoordinator.BoundSession::generation)
                     .orElse(0L);
             runBeforeSend(frame, request);
@@ -417,6 +431,13 @@ public final class FlowRuntime {
                 return StepResult.next(last, authAttempts);
             }
             if (action == TransitionAction.AUTHENTICATE || action == TransitionAction.REFRESH_SESSION) {
+                if (bound != null && (sends >= request.replay().maxAttempts()
+                        || downgrade(request, TransitionAction.REPLAY_REQUEST) == TransitionAction.FAIL)) {
+                    frame.variables.discard(mutation);
+                    frame.sessions.reject(frame.requested.lookupKey(), observedGeneration);
+                    return StepResult.done(new ExecutionResult(StepOutcomeType.FAILURE, Optional.of(last.status()),
+                            new ResponseBody.EmptyBody(), frame.trace.snapshot(), Optional.empty()), last, authAttempts);
+                }
                 frame.trace.add("AUTH_TRIGGER", action.name(), "AUTH_CHALLENGE", Map.of(
                         "status", String.valueOf(last.status())
                 ));
@@ -428,7 +449,7 @@ public final class FlowRuntime {
                 }
                 mutation = frame.variables.beginLocal();
                 Optional<SessionCoordinator.BoundSession> refreshed = frame.sessions.reRead(frame.requested.lookupKey());
-                if (refreshed.isPresent()
+                if (bound == null && refreshed.isPresent()
                         && "VALID".equals(refreshed.get().status())
                         && refreshed.get().generation() > observedGeneration) {
                     rebind(frame);
@@ -519,7 +540,11 @@ public final class FlowRuntime {
             )));
         }
         SessionLookupKey lookup = frame.requested.lookupKey();
-        AuthLease lease = frame.sessions.acquire(lookup);
+        boolean eager = frame.plan.sessionPolicy().loginBeforeBusiness();
+        AuthLease lease = eager || frame.binding.current != null
+                ? frame.sessions.acquireAfter(frame.requested,
+                        frame.binding.current == null ? 0L : frame.binding.current.generation(), eager)
+                : frame.sessions.acquire(lookup);
         if (lease.role() == AuthLease.Role.COOLDOWN) {
             return new AuthThen(then, authAttempts, Optional.of(new ExecutionResult(
                     lease.cooldownOutcome().outcome(),
@@ -531,7 +556,6 @@ public final class FlowRuntime {
         }
         if (lease.role() == AuthLease.Role.WAITER) {
             AuthOutcome waited = await(lease, frame.plan.limits().executionTimeout());
-            rebind(frame);
             if (!waited.success()) {
                 return new AuthThen(then, authAttempts, Optional.of(new ExecutionResult(
                         waited.outcome(),
@@ -541,10 +565,14 @@ public final class FlowRuntime {
                         Optional.empty()
                 )));
             }
+            rebind(frame);
             return new AuthThen(then, authAttempts, Optional.empty());
         }
         authAttempts += 1;
         frame.variables.clearScope(VariableScope.FLOW);
+        if (eager) {
+            frame.variables.clearScope(VariableScope.SESSION);
+        }
         try {
             ExecutionResult authResult = runFlow(frame, authentication, depth + 1, authAttempts, challenge);
             if (authResult.outcome() == StepOutcomeType.CANCELLED) {
@@ -564,15 +592,34 @@ public final class FlowRuntime {
                     frame.requested,
                     frame.variables.sessionMaterials(),
                     frame.sessions.cookies(lookup),
-                    frame.plan.sessionPolicy().ttl()
+                    sessionTtl(frame, authResult)
             );
             frame.trace.add("SESSION", "VALID", "GENERATION_INCREMENT", Map.of());
             rebind(frame);
             return new AuthThen(then, authAttempts, Optional.empty());
         } catch (RuntimeException ex) {
-            frame.sessions.completeFailure(lookup, StepOutcomeType.FAILURE, Optional.empty());
+            frame.sessions.completeFailure(lookup, StepOutcomeType.FAILURE, frame.plan.sessionPolicy().failureCooldown());
             throw ex;
         }
+    }
+
+    private static Optional<Duration> sessionTtl(Frame frame, ExecutionResult login) {
+        var policy = frame.plan.sessionPolicy();
+        if (policy.ttlSecondsPath().isEmpty()) {
+            return policy.ttl();
+        }
+        var selected = RestrictedJsonPath.select(bodyJson(login.body()), policy.ttlSecondsPath().get());
+        if (selected instanceof RestrictedJsonPath.JsonSelect.Found found) {
+            try {
+                long seconds = Long.parseLong(String.valueOf(found.value()));
+                if (seconds > 0 && seconds <= Integer.MAX_VALUE) {
+                    return Optional.of(Duration.ofSeconds(seconds));
+                }
+            } catch (NumberFormatException ignored) {
+                // Do not include vendor response fields in diagnostics.
+            }
+        }
+        throw new IllegalArgumentException("Invalid login lifetime");
     }
 
     private static AuthThen retryFlow(Frame frame, RawHttpResponse last, int depth, int authAttempts) {
@@ -724,6 +771,36 @@ public final class FlowRuntime {
         if (pipeline == null) {
             return Optional.empty();
         }
+        // Explicit bindings must never fall back to serializing unrelated execution variables.
+        Map<String, Object> input = step.stepInput().orElse(Map.of());
+        if (input.containsKey("fields")) {
+            if (input.containsKey("object") || !(input.get("fields") instanceof java.util.List<?> names)
+                    || names.isEmpty()) throw new IllegalArgumentException("Invalid JSON field selection");
+            Map<String, DataValue> selected = new LinkedHashMap<>();
+            for (Object field : names) {
+                if (!(field instanceof String name) || name.isBlank() || selected.containsKey(name))
+                    throw new IllegalArgumentException("Invalid JSON field name");
+                selected.put(name, frame.variables.get(VariableScope.EXECUTION, name)
+                        .orElseThrow(() -> new IllegalArgumentException("Missing JSON field")));
+            }
+            return Optional.of(PipelineExecutor.encodeJsonBody(pipeline, frame.plan, frame.variables,
+                    new DataValue.ObjectValue(Collections.unmodifiableMap(selected)), frame.secrets, frame.sinks));
+        }
+        if (input.containsKey("object")) {
+            if (!(input.get("object") instanceof String reference)
+                    || !reference.startsWith("{execution.") || !reference.endsWith("}")) {
+                throw new IllegalArgumentException("Expected an execution variable for input.object");
+            }
+            DataValue value = frame.variables.get(VariableScope.EXECUTION,
+                            reference.substring("{execution.".length(), reference.length() - 1))
+                    .orElseThrow(() -> new IllegalArgumentException("Missing input.object variable"));
+            if (!(value instanceof DataValue.ObjectValue || value instanceof DataValue.JsonValue
+                    || value instanceof DataValue.ListValue)) {
+                throw new IllegalArgumentException("Invalid input.object type");
+            }
+            return Optional.of(PipelineExecutor.encodeJsonBody(
+                    pipeline, frame.plan, frame.variables, value, frame.secrets, frame.sinks));
+        }
         Map<String, DataValue> fields = new LinkedHashMap<>();
         frame.plan.variables().forEach((name, variable) -> {
             if (variable.scope() == VariableScope.EXECUTION) {
@@ -747,7 +824,7 @@ public final class FlowRuntime {
 
     private static void rebind(Frame frame) {
         frame.sessions.reRead(frame.requested.lookupKey())
-                .ifPresent(bound -> frame.variables.bindSession(bound.materials()));
+                .ifPresent(bound -> frame.binding.bind(bound, frame.variables));
     }
 
     private static void applySessionCommit(Frame frame, CompiledStep step) {
@@ -804,6 +881,13 @@ public final class FlowRuntime {
         }
         String json = bodyJson(last.body());
         RestrictedJsonPath.JsonSelect selected = RestrictedJsonPath.select(json, path);
+        if (plan.sessionPolicy().loginBeforeBusiness() && scope == VariableScope.SESSION
+                && "secret".equals(YamlMaps.stringOrNull(from.get("as")))
+                && (!(selected instanceof RestrictedJsonPath.JsonSelect.Found match)
+                || !(match.value() instanceof String token) || token.isBlank()
+                || token.chars().anyMatch(Character::isISOControl))) {
+            throw new IllegalArgumentException("Invalid login token");
+        }
         if (!(selected instanceof RestrictedJsonPath.JsonSelect.Found found) || found.value() == null) {
             return;
         }
@@ -918,6 +1002,15 @@ public final class FlowRuntime {
         );
     }
 
+    private static final class SessionBinding {
+        private SessionCoordinator.BoundSession current;
+
+        private void bind(SessionCoordinator.BoundSession session, DefaultVariableRuntime variables) {
+            current = session;
+            variables.bindSession(session.materials());
+        }
+    }
+
     private record Frame(
             ExecutionPlan plan,
             HttpTransport transport,
@@ -925,6 +1018,7 @@ public final class FlowRuntime {
             SessionCoordinator sessions,
             DefaultVariableRuntime variables,
             SessionKey requested,
+            SessionBinding binding,
             Clock clock,
             boolean[] nonceConsumed,
             CredentialResolver secrets,

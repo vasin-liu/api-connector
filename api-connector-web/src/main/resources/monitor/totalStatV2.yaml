@@ -1,0 +1,40 @@
+schema: { version: 1 }
+definition:
+  id: monitor.totalStatV2
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  form: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  schedule:
+    method: POST
+    url: "{execution.baseUrl}/data-market/serverMonit/totalStatV2"
+    headers:
+      Content-Type: application/x-www-form-urlencoded
+      X-Internal-Call: "{execution.callId}"
+    body: { pipeline: wireBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  wireBody:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.form }
+        ports:
+          out: { name: canonical, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: schedule
+        request: schedule
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

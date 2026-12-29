@@ -1,0 +1,48 @@
+[
+  {
+    "method": "GET",
+    "path": "/qyh/metro/inOutRecord",
+    "instance": "METRO",
+    "id": "qyh-metro",
+    "protocol": "/qyh-metro.yaml",
+    "parameters": [
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": [
+      {
+        "xlm": true,
+        "zdm": true,
+        "time": true,
+        "num": true,
+        "flag": true,
+        "insert_time": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/msg",
+      "data": "/data/data",
+      "discardErrorData": true,
+      "omitNulls": true,
+      "successMessage": "处理成功"
+    }
+  }
+]

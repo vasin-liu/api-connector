@@ -1,0 +1,46 @@
+schema:
+  version: 1
+
+definition:
+  id: idpsuser.idps
+  revision: 1
+  authProfile: none
+
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  emptyBody: { type: string, scope: GLOBAL, value: "{}" }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 15s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  lookup:
+    method: POST
+    url: "{execution.baseUrl}/brain-auth/check/getUserInfo"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      Content-Type: application/json
+    body: { pipeline: emptyJson }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes: [{ id: passthrough, type: passthrough }]
+    edges: []
+  emptyJson:
+    nodes:
+      - id: literal
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts: [{ var: global.emptyBody }]
+        ports:
+          out: { name: out, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: lookup
+        request: lookup
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

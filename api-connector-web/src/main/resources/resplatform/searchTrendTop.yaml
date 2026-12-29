@@ -1,0 +1,45 @@
+schema: { version: 1 }
+definition:
+  id: resplatform.searchTrendTop
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  beginTime: { type: string, scope: EXECUTION }
+  endTime: { type: string, scope: EXECUTION }
+  latitude: { type: string, scope: EXECUTION }
+  longitude: { type: string, scope: EXECUTION }
+  pageNo: { type: string, scope: EXECUTION }
+  pageSize: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 16, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/traffic-data-serv/rank/searchHotRank"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      beginTime: { template: "{execution.beginTime}", includeEmpty: false }
+      endTime: { template: "{execution.endTime}", includeEmpty: false }
+      latitude: { template: "{execution.latitude}", includeEmpty: false }
+      longitude: { template: "{execution.longitude}", includeEmpty: false }
+      pageNo: { template: "{execution.pageNo}", includeEmpty: false }
+      pageSize: { template: "{execution.pageSize}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

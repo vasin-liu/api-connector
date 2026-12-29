@@ -1,0 +1,32 @@
+[
+  {
+    "method": "GET",
+    "path": "/resourcePlatform/downloadResTableData",
+    "instance": "RES_PLATFORM",
+    "id": "resdownload.downloadResTableData",
+    "protocol": "/resdownload/downloadResTableData.yaml",
+    "parameters": [
+      {
+        "name": "id",
+        "variable": "id",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

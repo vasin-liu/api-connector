@@ -1,0 +1,46 @@
+[
+  {
+    "method": "POST",
+    "path": "/jiushi/getTrackList",
+    "instance": "JIUSHIWULIAN",
+    "id": "jiushi.track",
+    "protocol": "/jiushi-track.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload",
+        "fields": [
+          "imei",
+          "beginTime",
+          "endTime"
+        ],
+        "rename": {
+          "beginTime": "startTime"
+        }
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "fixed": {
+        "success": "处理成功",
+        "failure": "服务错误",
+        "failureCode": "500"
+      }
+    },
+    "projection": [
+      {
+        "imei": true,
+        "speed": true,
+        "time": true,
+        "lat": true,
+        "lon": true
+      }
+    ]
+  }
+]

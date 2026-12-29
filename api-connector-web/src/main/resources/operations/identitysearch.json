@@ -1,0 +1,94 @@
+[
+  {
+    "method": "POST",
+    "path": "/meiYa/identity/face/search",
+    "instance": "IDENTITY_SEARCH",
+    "id": "identitysearch.search",
+    "protocol": "/identitysearch/search.yaml",
+    "parameters": [
+      {
+        "name": "imgUrl",
+        "variable": "payload",
+        "source": "POST_QUERY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        1
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": true,
+    "resourcePath": "/search/viia/web/identity/faceSearch"
+  },
+  {
+    "method": "POST",
+    "path": "/personIdentify/getPersonInfo",
+    "instance": "IDENTITY_SEARCH",
+    "id": "identitysearch.single",
+    "protocol": "/identitysearch/single.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        1
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "inputProjection": {
+      "faceImageList": [
+        {
+          "personId": "$string",
+          "faceImageUrl": "$string"
+        }
+      ]
+    },
+    "projection": true,
+    "resourcePath": "/search/viia/web/identity/faceSearch"
+  },
+  {
+    "method": "POST",
+    "path": "/third/faceService/identityVerification",
+    "instance": "IDENTITY_SEARCH",
+    "id": "identitysearch.batch",
+    "protocol": "/identitysearch/batch.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        1
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "inputProjection": {
+      "condition": {
+        "topN": "$integer",
+        "threshold": "$number"
+      },
+      "faceImageList": [
+        {
+          "retrievalId": "$string",
+          "imageUrl": "$string"
+        }
+      ]
+    },
+    "projection": true,
+    "resourcePath": "/search/viia/web/identity/faceSearch"
+  }
+]

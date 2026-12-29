@@ -1,0 +1,74 @@
+[
+  {
+    "method": "POST",
+    "path": "/navinfo/gzjj-qyh/dashboard/aoti/addDefineArea",
+    "instance": "AREA_CREATE",
+    "id": "writes.addDefineArea",
+    "protocol": "/addDefineArea.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "jsonWrite": "AREA",
+    "inputProjection": {
+      "areaName": "$string",
+      "subjectId": "$string",
+      "geoJson": true
+    },
+    "projection": {
+      "areaId": true,
+      "areaName": true,
+      "subjectId": true
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/result",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/unify/signal/changeStatusControl",
+    "instance": "SIGNAL_CONTROL",
+    "id": "writes.changeStatusControl",
+    "protocol": "/changeStatusControl.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "jsonWrite": "CONTROL",
+    "inputProjection": {
+      "siteCode": "$string",
+      "controlType": "$integer",
+      "value": "$integer",
+      "operateUser": "$string",
+      "userName": "$string"
+    },
+    "projection": {
+      "flag": "$boolean"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "fallback": "/data",
+      "defaultMessage": "处理成功",
+      "omitNulls": true
+    }
+  }
+]

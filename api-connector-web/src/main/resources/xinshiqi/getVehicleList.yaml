@@ -1,0 +1,63 @@
+schema: { version: 1 }
+definition:
+  id: xinshiqi.getVehicleList
+  revision: 1
+  authProfile: vehicle-access
+credentials:
+  vehicleClient: { type: secret, valueRef: secret/xinshiqi/client-id, apiId: xinshiqi.getVehicleList }
+  vehicleSecret: { type: secret, valueRef: secret/xinshiqi/client-secret, apiId: xinshiqi.getVehicleList }
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  token: { type: secret, scope: SESSION }
+session: { ttl: 1m, loginBeforeBusiness: true, failureCooldown: 5s }
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 16, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  login:
+    method: GET
+    url: "{execution.baseUrl}/openapi-platform/api/getAccessToken"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+  read:
+    method: GET
+    url: "{execution.baseUrl}/openapi-server/slvapi/getVehicleList"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      X-Vehicle-Session: { secretVar: session.token, sink: HEADER }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS
+  authentication:
+    steps:
+      - id: login
+        request: login
+        pipeline: identity
+        transitions:
+          - when:
+              all:
+                - status: 200
+                - jsonpath: { path: $.data.accessToken }
+            action: CONTINUE
+          - when: { status: { from: 100, to: 599 } }
+            action: FAIL
+            session: AUTH_FAILED
+      - id: storeToken
+        extract:
+          from: { jsonpath: $.data.accessToken, as: secret }
+          to: session.token
+        onCommit: { sessionStatus: VALID, generation: increment }

@@ -1,0 +1,35 @@
+[
+  {
+    "method": "POST",
+    "path": "/resourcePlatform/listDevice",
+    "instance": "RES_PLATFORM",
+    "id": "resdevice.list",
+    "protocol": "/resdevice/list.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "deviceAlias": "$string",
+      "ljxy": "$string",
+      "pageNum": "$integer",
+      "sxjgnlx": "$string",
+      "ts": "$string"
+    },
+    "projection": true,
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

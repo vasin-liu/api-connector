@@ -1,0 +1,91 @@
+[
+  {
+    "method": "POST",
+    "path": "/navinfo/service/general/trafficjam/process/listProcess",
+    "instance": "NAV_PROCESS",
+    "id": "navprocess.listProcess",
+    "protocol": "/navprocess.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "FIELD_QUERY",
+        "variable": "filters",
+        "fields": [
+          "areaType",
+          "startTime",
+          "endTime",
+          "geomShow",
+          "roadKinds",
+          "tag",
+          "areaID",
+          "jamReason",
+          "jamType",
+          "limit",
+          "page",
+          "roadName",
+          "status"
+        ],
+        "integerFields": [
+          "areaType",
+          "geomShow",
+          "limit",
+          "page",
+          "status"
+        ],
+        "dateFields": [
+          "startTime",
+          "endTime"
+        ]
+      }
+    ],
+    "response": {
+      "status": "/errcode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/errmsg",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "projection": {
+      "total": true,
+      "datas": [
+        {
+          "jamTime": true,
+          "endRticID": true,
+          "roadGeometry": "$object",
+          "roadCenter": "$object",
+          "processStatus": true,
+          "jamStatus": true,
+          "endLinkID": true,
+          "userid": true,
+          "speed": true,
+          "areaName": true,
+          "startLinkName": true,
+          "id": true,
+          "timestamp": true,
+          "direction": true,
+          "startLinkID": true,
+          "kind": true,
+          "warntime": true,
+          "roadID": true,
+          "abnormalFlag": true,
+          "endLinkName": true,
+          "jamStart": true,
+          "abnormalFlag2": true,
+          "startRticID": true,
+          "areaId": true,
+          "processID": true,
+          "sourceType": true,
+          "startRticName": true,
+          "name": true,
+          "startLinkBarycenter": true,
+          "jamLength": true,
+          "endRticName": true,
+          "status": true
+        }
+      ]
+    }
+  }
+]

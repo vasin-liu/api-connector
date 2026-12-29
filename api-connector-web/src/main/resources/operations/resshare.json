@@ -1,0 +1,35 @@
+[
+  {
+    "method": "POST",
+    "path": "/resourcePlatform/updateSysPlatformShare",
+    "instance": "RES_SHARE_WRITE",
+    "id": "resshare.update",
+    "protocol": "/resshare/update.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "jsonWrite": "SHARE",
+    "inputProjection": {
+      "id": "$integer",
+      "platFlag": "$string",
+      "platName": "$string",
+      "isSignal": "$integer",
+      "isTrafficFlow": "$integer",
+      "isPicture": "$integer"
+    },
+    "response": {
+      "status": "/statusCode",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/OpDesc",
+      "data": "/data"
+    },
+    "projection": "$boolean"
+  }
+]

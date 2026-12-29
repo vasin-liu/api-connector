@@ -1,0 +1,68 @@
+schema:
+  version: 1
+definition:
+  id: traffic.eventAlarmlist
+  revision: 1
+  authProfile: baidu-map-ak
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/baidu-map/ak
+    apiId: traffic.eventAlarmlist
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  nodeId: { type: string, scope: EXECUTION }
+  roadType: { type: string, scope: EXECUTION }
+  eventSource: { type: string, scope: EXECUTION }
+  minIndex: { type: string, scope: EXECUTION }
+  minMileage: { type: string, scope: EXECUTION }
+  minDuration: { type: string, scope: EXECUTION }
+  retCoordType: { type: string, scope: EXECUTION }
+  returnType: { type: string, scope: EXECUTION }
+  originType: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/openapi/v2/event/alarmlist"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      nodeId: { template: "{execution.nodeId}", includeEmpty: true }
+      roadType: { template: "{execution.roadType}", includeEmpty: true }
+      eventSource: { template: "{execution.eventSource}", includeEmpty: true }
+      minIndex: { template: "{execution.minIndex}", includeEmpty: true }
+      minMileage: { template: "{execution.minMileage}", includeEmpty: true }
+      minDuration: { template: "{execution.minDuration}", includeEmpty: true }
+      retCoordType: { template: "{execution.retCoordType}", includeEmpty: true }
+      returnType: { template: "{execution.returnType}", includeEmpty: true }
+      originType: { template: "{execution.originType}", includeEmpty: true }
+      ak: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

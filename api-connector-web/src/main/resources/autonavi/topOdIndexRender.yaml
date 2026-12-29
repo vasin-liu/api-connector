@@ -1,0 +1,74 @@
+schema:
+  version: 1
+definition:
+  id: autonavi.topOdIndexRender
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: autonavi.topOdIndexRender
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: autonavi.topOdIndexRender
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  adcode: { type: string, scope: EXECUTION }
+  traceType: { type: string, scope: EXECUTION }
+  id: { type: string, scope: EXECUTION }
+  timespan: { type: string, scope: EXECUTION }
+  geoScale: { type: string, scope: EXECUTION }
+  groupType: { type: string, scope: EXECUTION }
+  ds: { type: string, scope: EXECUTION }
+  traceLength: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/diagnosis/od/topOdIndexRender"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      adcode: { template: "{execution.adcode}", includeEmpty: true }
+      traceType: { template: "{execution.traceType}", includeEmpty: true }
+      id: { template: "{execution.id}", includeEmpty: true }
+      timespan: { template: "{execution.timespan}", includeEmpty: true }
+      geoScale: { template: "{execution.geoScale}", includeEmpty: true }
+      groupType: { template: "{execution.groupType}", includeEmpty: true }
+      ds: { template: "{execution.ds}", includeEmpty: true }
+      traceLength: { template: "{execution.traceLength}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

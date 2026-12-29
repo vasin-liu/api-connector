@@ -1,0 +1,70 @@
+[
+  {
+    "method": "GET",
+    "path": "/publicService/hash",
+    "instance": "PUBLIC_MORE",
+    "id": "publicmore.hash",
+    "protocol": "/publicmore/hash.yaml",
+    "parameters": [
+      {
+        "name": "origin",
+        "variable": "origin",
+        "source": "POST_QUERY",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": "$string",
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/publicService/checkSign",
+    "instance": "PUBLIC_MORE",
+    "id": "publicmore.checkSign",
+    "protocol": "/publicmore/checkSign.yaml",
+    "parameters": [
+      {
+        "name": "origin",
+        "variable": "origin",
+        "source": "POST_QUERY",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "sign",
+        "variable": "sign",
+        "source": "POST_QUERY",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": "$boolean",
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data",
+      "discardErrorData": true
+    }
+  }
+]

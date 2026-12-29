@@ -1,0 +1,68 @@
+schema: { version: 1 }
+definition:
+  id: pyzhbc.jdPublicServiceInformation
+  revision: 1
+  authProfile: parking-access
+credentials:
+  parkingApp: { type: secret, valueRef: secret/pyzhbc/app-id, apiId: pyzhbc.jdPublicServiceInformation }
+  parkingSecret: { type: secret, valueRef: secret/pyzhbc/app-secret, apiId: pyzhbc.jdPublicServiceInformation }
+variables:
+  startTime: { type: string, scope: EXECUTION }
+  endTime: { type: string, scope: EXECUTION }
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  token: { type: secret, scope: SESSION }
+session: { ttl: 1m, loginBeforeBusiness: true, failureCooldown: 5s }
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 16, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  login:
+    method: GET
+    url: "{execution.baseUrl}/api/token"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+  read:
+    method: GET
+    url: "{execution.baseUrl}/api/third/jd/public/service/information"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      X-Parking-Session: { secretVar: session.token, sink: HEADER }
+    query:
+      startTime: { template: "{execution.startTime}", includeEmpty: false }
+      endTime: { template: "{execution.endTime}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS
+  authentication:
+    steps:
+      - id: login
+        request: login
+        pipeline: identity
+        transitions:
+          - when:
+              all:
+                - status: 200
+                - jsonpath: { path: $.value.token }
+            action: CONTINUE
+          - when: { status: { from: 100, to: 599 } }
+            action: FAIL
+            session: AUTH_FAILED
+      - id: storeToken
+        extract:
+          from: { jsonpath: $.value.token, as: secret }
+          to: session.token
+        onCommit: { sessionStatus: VALID, generation: increment }

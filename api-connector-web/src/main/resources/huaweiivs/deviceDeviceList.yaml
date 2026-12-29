@@ -1,0 +1,39 @@
+schema: { version: 1 }
+definition:
+  id: huaweiivs.deviceDeviceList
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  deviceType: { type: string, scope: EXECUTION }
+  fromIndex: { type: string, scope: EXECUTION }
+  toIndex: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 0, maxAuthDepth: 0, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/device/deviceList/v1.0"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      deviceType: { template: "{execution.deviceType}", includeEmpty: false }
+      fromIndex: { template: "{execution.fromIndex}", includeEmpty: false }
+      toIndex: { template: "{execution.toIndex}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

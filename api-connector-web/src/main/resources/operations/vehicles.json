@@ -1,0 +1,681 @@
+[
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/illegal/count",
+    "instance": "VEHICLES",
+    "id": "vehicles.MotorIllegalCount",
+    "protocol": "/vehicles/MotorIllegalCount.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "filterPlateNums": [
+        "$string"
+      ],
+      "multiPlateNums": [
+        "$string"
+      ],
+      "carNumType": "$string",
+      "startTimeStr": "$string",
+      "endTimeStr": "$string",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "channelCodes": [
+        "$string"
+      ],
+      "plateTypes": [
+        "$string"
+      ],
+      "carWayCode": "$integer",
+      "recTypes": [
+        "$integer"
+      ],
+      "speedRange": "$string",
+      "carBrand": "$string",
+      "carDirect": "$string",
+      "carColor": "$integer",
+      "carColors": [
+        "$integer"
+      ],
+      "plateColors": [
+        "$string"
+      ],
+      "order": "$object"
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "message": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/jg/trafficVehicle/nonMotorIllegal/count",
+    "instance": "VEHICLES",
+    "id": "vehicles.NonMotorIllegalCount",
+    "protocol": "/vehicles/NonMotorIllegalCount.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "startTimeStr": "$string",
+      "endTimeStr": "$string",
+      "startTimeStrUtc": "$string",
+      "endTimeStrUtc": "$string",
+      "multiPlateNums": [
+        "$string"
+      ],
+      "recTypes": [
+        "$integer"
+      ],
+      "carColors": [
+        "$integer"
+      ],
+      "channelCodes": [
+        "$string"
+      ],
+      "vehicleColor": "$integer",
+      "vehicleType": "$integer",
+      "accompanyNumber": "$integer",
+      "gender": "$string"
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "message": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/gretrieval/vehicle/count",
+    "instance": "VEHICLES",
+    "id": "vehicles.VehicleCount",
+    "protocol": "/vehicles/VehicleCount.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "page": "$integer",
+      "pageSize": "$integer",
+      "condition": {
+        "startTime": "$string",
+        "endTime": "$string",
+        "plateNums": [
+          "$string"
+        ],
+        "plateTypes": [
+          "$string"
+        ],
+        "channelCodes": [
+          "$string"
+        ],
+        "carWayCode": "$integer",
+        "carColors": [
+          "$integer"
+        ],
+        "carBrand": "$string",
+        "carDirect": "$integer",
+        "speedRange": "$string",
+        "eliminatePlateNums": [
+          "$string"
+        ],
+        "carTypes": [
+          "$string"
+        ],
+        "plateColors": [
+          "$integer"
+        ],
+        "relatedFace": "$integer",
+        "relatedPerson": "$integer",
+        "relatedNonVehicle": "$integer",
+        "relatedVehicle": "$integer",
+        "relatedGait": "$integer",
+        "extractedFlag": "$integer",
+        "vehicleMode": "$string",
+        "snapHeadstock": "$string",
+        "paperSign": "$string",
+        "paperCnt": "$integer",
+        "dropSign": "$string",
+        "dropCnt": "$integer",
+        "tagSign": "$string",
+        "tagCnt": "$integer",
+        "shape": "$integer",
+        "sunSign": "$string",
+        "sunCnt": "$integer",
+        "card": "$integer",
+        "lapbelt": "$integer",
+        "mobile": "$integer",
+        "mobilePlay": "$integer",
+        "smoke": "$integer",
+        "lapbeltSup": "$integer",
+        "baby": "$integer",
+        "glass": "$integer",
+        "mask": "$integer",
+        "sunroof": "$integer",
+        "rack": "$integer",
+        "crash": "$integer",
+        "carPrint": "$integer",
+        "sparetire": "$integer",
+        "trunkStatus": "$integer",
+        "tailHat": "$integer",
+        "tailPaper": "$integer",
+        "tailPillow": "$integer",
+        "stainedPlates": [
+          "$integer"
+        ],
+        "muskHide": "$integer",
+        "carAttributes": [
+          "$string"
+        ],
+        "carReliability": "$string",
+        "vehicleStyle": "$string",
+        "relatedFaceDetailFlag": "$integer",
+        "isSunVisorFront": "$integer",
+        "sunSupCnt": "$integer",
+        "vehicleDataSourceMode": "$integer"
+      },
+      "order": [
+        {
+          "orderBy": "$string",
+          "order": "$string"
+        }
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "message": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/gretrieval/nonMotoVehicle/count",
+    "instance": "VEHICLES",
+    "id": "vehicles.NonMotoVehicleCount",
+    "protocol": "/vehicles/NonMotoVehicleCount.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "page": "$integer",
+      "pageSize": "$integer",
+      "condition": {
+        "searchType": "$integer",
+        "taskRecordIds": [
+          "$string"
+        ],
+        "channelCodes": [
+          "$string"
+        ],
+        "startTime": "$string",
+        "endTime": "$string",
+        "relatedFace": "$integer",
+        "relatedPerson": "$integer",
+        "relatedNonVehicle": "$integer",
+        "relatedVehicle": "$integer",
+        "relatedGait": "$integer",
+        "plateNum": "$string",
+        "gender": "$string",
+        "ageType": "$string",
+        "bag": "$string",
+        "hat": "$string",
+        "helmet": "$string",
+        "hairTypes": [
+          "$string"
+        ],
+        "accompany": "$string",
+        "personNums": "$integer",
+        "coatLength": "$string",
+        "coatColors": [
+          "$string"
+        ],
+        "vehicleColors": [
+          "$string"
+        ],
+        "carTypes": [
+          "$string"
+        ],
+        "extractedFlag": "$integer",
+        "hasRaincoat": "$string",
+        "posture": "$string",
+        "hasTrunk": "$string",
+        "hasBasket": "$string",
+        "relatedFaceDetailFlag": "$integer"
+      },
+      "order": [
+        {
+          "orderBy": "$string",
+          "order": "$string"
+        }
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "message": true
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/gretrieval/vehicle/query",
+    "instance": "VEHICLES",
+    "id": "vehicles.VehicleQuery",
+    "protocol": "/vehicles/VehicleQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "page": "$integer",
+      "pageSize": "$integer",
+      "condition": {
+        "startTime": "$string",
+        "endTime": "$string",
+        "plateNums": [
+          "$string"
+        ],
+        "plateTypes": [
+          "$string"
+        ],
+        "channelCodes": [
+          "$string"
+        ],
+        "carWayCode": "$integer",
+        "carColors": [
+          "$integer"
+        ],
+        "carBrand": "$string",
+        "carDirect": "$integer",
+        "speedRange": "$string",
+        "eliminatePlateNums": [
+          "$string"
+        ],
+        "carTypes": [
+          "$string"
+        ],
+        "plateColors": [
+          "$integer"
+        ],
+        "relatedFace": "$integer",
+        "relatedPerson": "$integer",
+        "relatedNonVehicle": "$integer",
+        "relatedVehicle": "$integer",
+        "relatedGait": "$integer",
+        "extractedFlag": "$integer",
+        "vehicleMode": "$string",
+        "snapHeadstock": "$string",
+        "paperSign": "$string",
+        "paperCnt": "$integer",
+        "dropSign": "$string",
+        "dropCnt": "$integer",
+        "tagSign": "$string",
+        "tagCnt": "$integer",
+        "shape": "$integer",
+        "sunSign": "$string",
+        "sunCnt": "$integer",
+        "card": "$integer",
+        "lapbelt": "$integer",
+        "mobile": "$integer",
+        "mobilePlay": "$integer",
+        "smoke": "$integer",
+        "lapbeltSup": "$integer",
+        "baby": "$integer",
+        "glass": "$integer",
+        "mask": "$integer",
+        "sunroof": "$integer",
+        "rack": "$integer",
+        "crash": "$integer",
+        "carPrint": "$integer",
+        "sparetire": "$integer",
+        "trunkStatus": "$integer",
+        "tailHat": "$integer",
+        "tailPaper": "$integer",
+        "tailPillow": "$integer",
+        "stainedPlates": [
+          "$integer"
+        ],
+        "muskHide": "$integer",
+        "carAttributes": [
+          "$string"
+        ],
+        "carReliability": "$string",
+        "vehicleStyle": "$string",
+        "relatedFaceDetailFlag": "$integer",
+        "isSunVisorFront": "$integer",
+        "sunSupCnt": "$integer",
+        "vehicleDataSourceMode": "$integer"
+      },
+      "order": [
+        {
+          "orderBy": "$string",
+          "order": "$string"
+        }
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "message": true,
+      "nextPage": true,
+      "results": [
+        {
+          "recordId": true,
+          "plateNum": true,
+          "plateType": true,
+          "capTime": true,
+          "channelCode": true,
+          "channelName": true,
+          "orgName": true,
+          "createTime": true,
+          "carWayCode": true,
+          "carSpeed": true,
+          "carColor": true,
+          "plateNumUrl": true,
+          "imageUrl": true,
+          "imageUrlCompositelList": [
+            true
+          ],
+          "imageUrlThumbnailList": [
+            true
+          ],
+          "compositeImageUrl": true,
+          "imageUrlList": [
+            true
+          ],
+          "carBrand": true,
+          "carDirect": true,
+          "channelId": true,
+          "gpsX": true,
+          "gpsY": true,
+          "plateColor": true,
+          "relatedFace": true,
+          "relatedPerson": true,
+          "relatedNonVehicle": true,
+          "relatedVehicle": true,
+          "relatedGait": true,
+          "extractedFlag": true,
+          "mobile": true,
+          "lapbelt": true,
+          "paperCnt": true,
+          "dropCnt": true,
+          "tagCnt": true,
+          "sunCnt": true,
+          "vehicleMode": true,
+          "snapHeadstock": true,
+          "rect": {
+            "leftTopX": true,
+            "leftTopY": true,
+            "rightBtmX": true,
+            "rightBtmY": true
+          },
+          "cutoutImageUrl": true,
+          "masterDriverImageUrl": true,
+          "supDriverImageUrl": true,
+          "driverFaceInfo": {
+            "recordId": true,
+            "gender": true,
+            "age": true,
+            "emotion": true,
+            "hat": true,
+            "targetImageUrl": true,
+            "glasses": true,
+            "mask": true,
+            "beard": true
+          },
+          "supDriverFaceInfo": {
+            "recordId": true,
+            "gender": true,
+            "age": true,
+            "emotion": true,
+            "hat": true,
+            "targetImageUrl": true,
+            "glasses": true,
+            "mask": true,
+            "beard": true
+          },
+          "isPasData": true,
+          "pasInfo": {
+            "plateNum": true,
+            "plateType": true,
+            "plateColor": true,
+            "carType": true,
+            "carColor": true,
+            "carCategory": true,
+            "carAttribute": true,
+            "carReliability": true,
+            "carStyleName": true
+          },
+          "matchPlateNum": true,
+          "vehicleDataSourceMode": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/trafficDaHua/gretrieval/nonMotoVehicle/query",
+    "instance": "VEHICLES",
+    "id": "vehicles.NonMotoVehicleQuery",
+    "protocol": "/vehicles/NonMotoVehicleQuery.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "page": "$integer",
+      "pageSize": "$integer",
+      "condition": {
+        "searchType": "$integer",
+        "taskRecordIds": [
+          "$string"
+        ],
+        "channelCodes": [
+          "$string"
+        ],
+        "startTime": "$string",
+        "endTime": "$string",
+        "relatedFace": "$integer",
+        "relatedPerson": "$integer",
+        "relatedNonVehicle": "$integer",
+        "relatedVehicle": "$integer",
+        "relatedGait": "$integer",
+        "plateNum": "$string",
+        "gender": "$string",
+        "ageType": "$string",
+        "bag": "$string",
+        "hat": "$string",
+        "helmet": "$string",
+        "hairTypes": [
+          "$string"
+        ],
+        "accompany": "$string",
+        "personNums": "$integer",
+        "coatLength": "$string",
+        "coatColors": [
+          "$string"
+        ],
+        "vehicleColors": [
+          "$string"
+        ],
+        "carTypes": [
+          "$string"
+        ],
+        "extractedFlag": "$integer",
+        "hasRaincoat": "$string",
+        "posture": "$string",
+        "hasTrunk": "$string",
+        "hasBasket": "$string",
+        "relatedFaceDetailFlag": "$integer"
+      },
+      "order": [
+        {
+          "orderBy": "$string",
+          "order": "$string"
+        }
+      ]
+    },
+    "projection": {
+      "code": true,
+      "totalCount": true,
+      "message": true,
+      "nextPage": true,
+      "results": [
+        {
+          "recordId": true,
+          "capTime": true,
+          "channelCode": true,
+          "channelName": true,
+          "gender": true,
+          "hat": true,
+          "age": true,
+          "ageType": true,
+          "hairType": true,
+          "umbrella": true,
+          "coatLength": true,
+          "coatColor": true,
+          "trousersLength": true,
+          "trousersColor": true,
+          "bagStyle": true,
+          "userChannelCode": true,
+          "gpsX": true,
+          "gpsY": true,
+          "imageUrl": true,
+          "targetImageUrl": true,
+          "hasBag": true,
+          "hairStyle": true,
+          "glasses": true,
+          "hatColor": true,
+          "relatedFace": true,
+          "relatedPerson": true,
+          "relatedNonVehicle": true,
+          "relatedVehicle": true,
+          "relatedGait": true,
+          "extractedFlag": true,
+          "hasVehicle": true,
+          "hatStyle": true,
+          "coatStyle": true,
+          "shoesStyle": true,
+          "shoesColor": true,
+          "hasRaincoat": true,
+          "posture": true,
+          "hasTrunk": true,
+          "hasBasket": true,
+          "plateNum": true,
+          "plateColor": true,
+          "rect": {
+            "leftTopX": true,
+            "leftTopY": true,
+            "rightBtmX": true,
+            "rightBtmY": true
+          },
+          "anchorRect": {
+            "leftTopX": true,
+            "leftTopY": true,
+            "rightBtmX": true,
+            "rightBtmY": true
+          },
+          "accompany": true,
+          "coatTexture": true,
+          "vehicleType": true,
+          "vehicleColor": true,
+          "personNums": true,
+          "helmet": true,
+          "rfidInfo": true,
+          "faceInfo": {
+            "recordId": true,
+            "gender": true,
+            "age": true,
+            "emotion": true,
+            "hat": true,
+            "targetImageUrl": true,
+            "glasses": true,
+            "mask": true,
+            "beard": true
+          },
+          "faceDirect": true,
+          "faceImageUrl": true,
+          "faceRecordId": true,
+          "bag": true,
+          "baby": true,
+          "mask": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/message",
+      "data": "",
+      "omitNulls": true
+    }
+  }
+]

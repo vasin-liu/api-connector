@@ -1,0 +1,139 @@
+schema:
+  version: 1
+
+definition:
+  id: idps.macro-aware-congestion-indexes
+  revision: 1
+  authProfile: idps-aksk-hmac-v1
+
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/idps-aksk/access-key
+    apiId: idps.macro-aware-congestion-indexes
+  secretKey:
+    type: secret
+    valueRef: secret/idps-aksk/secret-key
+    apiId: idps.macro-aware-congestion-indexes
+
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  algorithm:
+    type: string
+    scope: GLOBAL
+    value: "aksk_hmac_sha256"
+  httpMethod:
+    type: string
+    scope: GLOBAL
+    value: "GET"
+  uriPath:
+    type: string
+    scope: GLOBAL
+    value: "/api/v2/traffic-aware/macro-aware/congestion-indexes"
+  district: { type: string, scope: EXECUTION }
+  from_time: { type: string, scope: EXECUTION }
+  to_time: { type: string, scope: EXECUTION }
+  timestamp:
+    type: string
+    scope: EXECUTION
+  snowflake:
+    type: string
+    scope: EXECUTION
+  canonicalQuery:
+    type: string
+    scope: EXECUTION
+  accessKey:
+    type: secret
+    scope: EXECUTION
+  signature:
+    type: string
+    scope: FLOW
+  signed:
+    type: boolean
+    scope: FLOW
+    value: false
+
+limits:
+  maxAuthAttempts: 2
+  maxAuthDepth: 1
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+  onStaleFlowBinding: FAIL
+
+requests:
+  demoGet:
+    method: GET
+    url: "{execution.baseUrl}{global.uriPath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      X-Auth-Key: "{execution.accessKey}"
+      X-Auth-Algorithm: "{global.algorithm}"
+      X-Auth-Signature: "{flow.signature}"
+      X-Auth-Timestamp: "{execution.timestamp}"
+      X-Auth-SnowflakeID: "{execution.snowflake}"
+    query:
+      district: { template: "{execution.district}", includeEmpty: true }
+      from_time: { template: "{execution.from_time}", includeEmpty: true }
+      to_time: { template: "{execution.to_time}", includeEmpty: true }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  envelopeHmac:
+    nodes:
+      - id: envelope
+        type: canonicalizer.concat
+        config:
+          separator: "\n"
+          parts:
+            - { var: global.algorithm }
+            - { secretRef: accessKey }
+            - { var: execution.timestamp }
+            - { var: global.httpMethod }
+            - { var: global.uriPath }
+            - { var: execution.canonicalQuery }
+            - { var: execution.snowflake }
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hmac
+        type: signer.hmac-sha256
+        ports:
+          in: { name: canonical, type: bytes, required: true }
+          key: { name: key, type: secret, required: true }
+          out: { name: hex, type: string }
+    edges:
+      - from: envelope.out
+        to: hmac.in
+      - from:
+          secretRef: secretKey
+        to: hmac.key
+        sink: HMAC
+
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: sign
+        pipeline: envelopeHmac
+        output:
+          flow.signature: hmac.hex
+      - id: markSigned
+        assign:
+          flow.signed: true
+      - id: demoGet
+        request: demoGet
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

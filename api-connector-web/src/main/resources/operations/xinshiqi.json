@@ -1,0 +1,90 @@
+[
+  {
+    "method": "GET",
+    "path": "/xinshiqi/getVehicleList",
+    "id": "xinshiqi.getVehicleList",
+    "instance": "XINSHIQI",
+    "protocol": "/xinshiqi/getVehicleList.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "vin": true,
+        "vinId": true,
+        "vinCode": true,
+        "parkCode": true,
+        "parkName": true,
+        "cabinCode": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        10000
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/xinshiqi/getTrackList",
+    "id": "xinshiqi.getTrackList",
+    "instance": "XINSHIQI",
+    "protocol": "/xinshiqi/getTrackList.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": [
+      {
+        "vin": true,
+        "vinId": true,
+        "driveMode": true,
+        "gear": true,
+        "speed": true,
+        "accelerationV": true,
+        "accelerationH": true,
+        "gnssHead": true,
+        "position": {
+          "lat": true,
+          "lon": true
+        },
+        "vehicleAvailable": true,
+        "realBattery": true,
+        "batteryHealth": true,
+        "mile": true,
+        "occurTimestamp": true,
+        "powerState": true,
+        "parkCode": true,
+        "parkName": true,
+        "faultStatus": true,
+        "chargingStatus": true,
+        "chargingGunStatus": true,
+        "cabinetStatus": true,
+        "cabinCode": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        10000
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "successMessage": "处理成功"
+    },
+    "inputProjection": {
+      "vin": [
+        "$string"
+      ]
+    }
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "method": "POST",
+    "path": "/dike/nonVehicleIllegal/report",
+    "instance": "DIKE",
+    "id": "dike.report",
+    "protocol": "/dike/report.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "lhybh": "$string",
+      "sbbh": "$string",
+      "clfl": "$string",
+      "clyt": "$string",
+      "hpzl": "$string",
+      "hpys": "$string",
+      "hphm": "$string",
+      "tid": "$string",
+      "kh": "$string",
+      "fxfs": "$string",
+      "wfdd": "$string",
+      "Iddm": "$string",
+      "ddms": "$string",
+      "wfdz": "$string",
+      "wfsj": "$string",
+      "wfxw": "$string",
+      "picture": "$string",
+      "picture1": "$string",
+      "picture2": "$string",
+      "pictureFace": "$string",
+      "sfpdtk": "$string",
+      "sfzh": "$string",
+      "dsr": "$string",
+      "xsd": "$string",
+      "zsxzqh": "$string",
+      "zsxxdz": "$string",
+      "dh": "$string",
+      "zpstr": "$string",
+      "wfsp": "$string",
+      "iddm": "$string"
+    },
+    "jsonWrite": "DIKE",
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200,
+        "0",
+        0
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": true
+  }
+]

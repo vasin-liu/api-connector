@@ -1,0 +1,61 @@
+[
+  {
+    "method": "POST",
+    "path": "/goldmsg/fileListPage",
+    "instance": "GOLDMSG",
+    "id": "goldmsg.files",
+    "protocol": "/goldmsg/files.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "orgCode": "$string",
+      "userCode": "$string",
+      "page": "$integer",
+      "pageSize": "$integer",
+      "beginTime": "$integer",
+      "endTime": "$integer",
+      "type": "$integer"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": {
+      "totalPages": "$integer",
+      "totalElements": "$integer",
+      "currentPages": "$integer",
+      "perPages": "$integer",
+      "currentElements": [
+        {
+          "rid": "$string",
+          "fileName": "$string",
+          "deviceId": "$string",
+          "orgCode": "$string",
+          "orgName": "$string",
+          "userCode": "$string",
+          "userName": "$string",
+          "downloadPath": "$string",
+          "thumbnailUrl": "$string",
+          "type": "$integer",
+          "duration": "$integer",
+          "size": "$integer",
+          "startTime": true,
+          "endTime": true,
+          "importTime": true,
+          "insertTime": true
+        }
+      ]
+    }
+  }
+]

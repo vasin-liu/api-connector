@@ -1,0 +1,78 @@
+schema:
+  version: 1
+definition:
+  id: gaode.indexHistoryDistrictRanking
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: gaode.indexHistoryDistrictRanking
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: gaode.indexHistoryDistrictRanking
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  adcode: { type: string, scope: EXECUTION }
+  type: { type: string, scope: EXECUTION }
+  dateRangeList: { type: string, scope: EXECUTION }
+  timePeriodList: { type: string, scope: EXECUTION }
+  dayType: { type: string, scope: EXECUTION }
+  timeGrading: { type: string, scope: EXECUTION }
+  customHour: { type: string, scope: EXECUTION }
+  aggregate: { type: string, scope: EXECUTION }
+  ids: { type: string, scope: EXECUTION }
+  size: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/index/historyDistrictRanking"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      adcode: { template: "{execution.adcode}", includeEmpty: true }
+      type: { template: "{execution.type}", includeEmpty: true }
+      dateRangeList: { template: "{execution.dateRangeList}", includeEmpty: true }
+      timePeriodList: { template: "{execution.timePeriodList}", includeEmpty: true }
+      dayType: { template: "{execution.dayType}", includeEmpty: true }
+      timeGrading: { template: "{execution.timeGrading}", includeEmpty: true }
+      customHour: { template: "{execution.customHour}", includeEmpty: true }
+      aggregate: { template: "{execution.aggregate}", includeEmpty: true }
+      ids: { template: "{execution.ids}", includeEmpty: true }
+      size: { template: "{execution.size}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

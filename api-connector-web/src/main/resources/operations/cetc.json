@@ -1,0 +1,39 @@
+[
+  {
+    "method": "POST",
+    "path": "/cetc/detect/third/traffic/event/collect",
+    "instance": "CETC",
+    "id": "cetc.collect",
+    "protocol": "/cetc/collect.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "alarmNo": "$string",
+      "alarmTime": "$string",
+      "deviceCode": "$string",
+      "type": "$string",
+      "factory": "$string",
+      "picPath": "$string",
+      "videoPath": "$string",
+      "area": "$string",
+      "vehicleNo": "$string",
+      "vehicleColorName": "$string",
+      "speed": "$string",
+      "direction": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": true
+  }
+]

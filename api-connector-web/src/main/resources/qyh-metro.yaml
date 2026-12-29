@@ -1,0 +1,115 @@
+schema:
+  version: 1
+
+definition:
+  id: qyh-metro
+  revision: 1
+  authProfile: qyh-metro-sha256-v1
+
+credentials:
+  metroToken:
+    type: secret
+    valueRef: secret/qyh-metro/token
+    apiId: qyh-metro
+
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  metroPath: { type: string, scope: EXECUTION }
+  passId: { type: string, scope: EXECUTION }
+  startTime: { type: string, scope: EXECUTION }
+  endTime: { type: string, scope: EXECUTION }
+  timestamp:
+    type: number
+    scope: EXECUTION
+  nonce:
+    type: string
+    scope: EXECUTION
+  signature:
+    type: string
+    scope: FLOW
+  signed:
+    type: boolean
+    scope: FLOW
+    value: false
+
+limits:
+  maxAuthAttempts: 2
+  maxAuthDepth: 1
+  transitionLimit: 16
+  executionTimeout: 15s
+
+policy:
+  onUnknownOutcome: FAIL
+  onStaleFlowBinding: FAIL
+
+requests:
+  inOut:
+    method: GET
+    url: "{execution.baseUrl}{execution.metroPath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      x-tif-paasid: "{execution.passId}"
+      timestamp: "{execution.timestamp}"
+      nonce: "{execution.nonce}"
+      signature: "{flow.signature}"
+    query:
+      start_time: "{execution.startTime}"
+      end_time: "{execution.endTime}"
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+
+  signHeaders:
+    nodes:
+      - id: material
+        type: canonicalizer.concat
+        config:
+          separator: ""
+          parts:
+            - { var: execution.timestamp }
+            - secretRef: metroToken
+              sink: HASH
+            - { var: execution.nonce }
+            - { var: execution.timestamp }
+        ports:
+          out: { name: canonical, type: bytes }
+      - id: hasher
+        type: hasher.sha256
+        config:
+          encoding: hex-upper
+        ports:
+          in: { name: in, type: bytes, required: true }
+          out: { name: hex, type: string }
+    edges:
+      - from: material.out
+        to: hasher.in
+
+flows:
+  business:
+    steps:
+      - id: stamp
+        assign:
+          execution.timestamp: { now: epochSeconds }
+      - id: sign
+        pipeline: signHeaders
+        output:
+          flow.signature: hasher.out
+      - id: markSigned
+        assign:
+          flow.signed: true
+      - id: inOut
+        request: inOut
+        pipeline: identity
+        transitions:
+          - when:
+              status: 200
+            action: SUCCESS

@@ -1,0 +1,117 @@
+[
+  {
+    "method": "POST",
+    "path": "/resourcePlatform/getSysPlatformShareList",
+    "instance": "RES_TRAFFIC",
+    "id": "resplatform.getSysPlatformShareList",
+    "protocol": "/resplatform/getSysPlatformShareList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "current": "$integer",
+      "size": "$integer",
+      "keyword": "$string"
+    },
+    "projection": {
+      "total": "$integer",
+      "current": "$integer",
+      "size": "$integer",
+      "pages": "$integer",
+      "records": [
+        {
+          "id": "$integer",
+          "platFlag": "$string",
+          "platName": "$string",
+          "isSignal": "$integer",
+          "isTrafficFlow": "$integer",
+          "isPicture": "$integer",
+          "createTime": "$string"
+        }
+      ]
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/resourcePlatform/semforoInfoPage",
+    "instance": "RES_PLATFORM",
+    "id": "resplatform.semforoInfoPage",
+    "protocol": "/resplatform/semforoInfoPage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "deviceIds": [
+        "$string"
+      ],
+      "deviceName": "$string",
+      "maxlat": "$number",
+      "maxlng": "$number",
+      "minlat": "$number",
+      "minlng": "$number",
+      "pageNum": "$integer",
+      "pageSize": "$integer",
+      "xzqhs": [
+        "$string"
+      ]
+    },
+    "projection": [
+      {
+        "address": "$string",
+        "deviceId": "$string",
+        "planId": "$integer",
+        "phaseNo": "$integer",
+        "wd": "$string",
+        "red": "$string",
+        "xzqh": "$string",
+        "uuid": "$string",
+        "yellow": "$string",
+        "jd": "$string",
+        "green": "$string",
+        "deviceName": "$string",
+        "switchTime": "$string",
+        "groupDetail": [
+          {
+            "groupName": "$string",
+            "uuid": "$string",
+            "turnDirection": "$integer",
+            "deviceId": "$string",
+            "groupNumber": "$string",
+            "isDelete": "$integer",
+            "groupDirection": "$integer"
+          }
+        ]
+      }
+    ],
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

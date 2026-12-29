@@ -1,0 +1,44 @@
+schema: { version: 1 }
+definition:
+  id: hdmap.getFeatureInfo
+  revision: 1
+  authProfile: hdmap-token
+credentials:
+  featureToken:
+    type: secret
+    valueRef: secret/hdmap/vendor-token
+    apiId: hdmap.getFeatureInfo
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  featurePath: { type: string, scope: EXECUTION }
+  featureToken: { type: secret, scope: EXECUTION }
+limits: { maxAuthAttempts: 1, maxAuthDepth: 1, transitionLimit: 8, executionTimeout: 60s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}{execution.featurePath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      token: { secretVar: execution.featureToken, sink: QUERY }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindToken
+        assign:
+          execution.featureToken: { credential: featureToken.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

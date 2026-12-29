@@ -1,0 +1,147 @@
+[
+  {
+    "method": "POST",
+    "path": "/hikvision/pms/getParkingInfo",
+    "instance": "HIKVISION_PMS",
+    "id": "hikpms.getParkingInfo",
+    "protocol": "/hikpms/getParkingInfo.yaml",
+    "parameters": [
+      {
+        "source": "EMPTY_BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/errDesc",
+      "data": ""
+    },
+    "projection": {
+      "code": true,
+      "errDesc": true,
+      "parkAddress": true,
+      "parkName": true,
+      "contactName": true,
+      "contactPhone": true,
+      "longi": true,
+      "lati": true,
+      "description": true,
+      "totalRegion": true,
+      "regionInfos": [
+        {
+          "regionId": true,
+          "regionName": true,
+          "totalLots": true,
+          "currentLots": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/pms/getVehicleInOutRecordPage",
+    "instance": "HIKVISION_PMS",
+    "id": "hikpms.getVehicleInOutRecordPage",
+    "protocol": "/hikpms/getVehicleInOutRecordPage.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/errDesc",
+      "data": ""
+    },
+    "projection": {
+      "code": true,
+      "errDesc": true,
+      "page": true,
+      "pageSize": true,
+      "total": true,
+      "VehicleInOutRecords": [
+        {
+          "uniqueNo": true,
+          "direction": true,
+          "plateNo": true,
+          "cardNo": true,
+          "passTime": true,
+          "vehType": true,
+          "vehColor": true,
+          "operatorName": true,
+          "terminalNo": true,
+          "gateName": true,
+          "laneName": true,
+          "laneCode": true,
+          "passType": true,
+          "parkingType": true,
+          "inPassTime": true,
+          "inUniqueNo": true,
+          "shouldPay": true,
+          "actualPay": true,
+          "picFilePath": true,
+          "plateFilePath": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/hikvision/pms/getPassVehicle",
+    "instance": "HIKVISION_PMS",
+    "id": "hikpms.getPassVehicle",
+    "protocol": "/hikpms/getPassVehicle.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/errDesc",
+      "data": ""
+    },
+    "projection": {
+      "code": true,
+      "errDesc": true,
+      "syncTime": true,
+      "total": true,
+      "passVehicles": [
+        {
+          "uniqueNo": true,
+          "direction": true,
+          "plateNo": true,
+          "cardNo": true,
+          "passTime": true,
+          "vehType": true,
+          "vehColor": true,
+          "operatorName": true,
+          "terminalNo": true,
+          "gateName": true,
+          "laneName": true,
+          "laneCode": true,
+          "inPassTime": true,
+          "inUniqueNo": true,
+          "shouldPay": true,
+          "actualPay": true,
+          "picFilePath": true,
+          "plateFilePath": true
+        }
+      ]
+    }
+  }
+]

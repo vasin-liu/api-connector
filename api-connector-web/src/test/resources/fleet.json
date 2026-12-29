@@ -1,0 +1,9 @@
+{
+  "instances":{"site":{"prefix":"fleet","profile":"fleet-login"}},
+  "operations":[{
+    "method":"POST","path":"/vehicles","instance":"site","id":"fleet.read","protocol":"/fleet.yaml",
+    "parameters":[{"source":"BODY","name":"","variable":"payload","fields":["vehicle"]}],
+    "response":{"status":"/code","success":["OK"],"message":"/text","data":"/rows"},
+    "projection":[{"id":true}]
+  }]
+}

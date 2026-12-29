@@ -173,7 +173,9 @@ public final class PlanAssembler {
         Optional<java.time.Duration> cooldown = session.get("failureCooldown") == null
                 ? Optional.empty()
                 : Optional.of(DurationParser.parse(String.valueOf(session.get("failureCooldown"))));
-        return new SessionPolicy(ttl, cooldown, YamlMaps.bool(session.get("cookies"), false));
+        return new SessionPolicy(ttl, cooldown, YamlMaps.bool(session.get("cookies"), false),
+                YamlMaps.bool(session.get("loginBeforeBusiness"), false),
+                Optional.ofNullable(YamlMaps.stringOrNull(session.get("ttlSecondsPath"))));
     }
 
     private static Limits compileLimits(Map<String, Object> limits) {

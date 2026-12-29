@@ -1,0 +1,80 @@
+schema: { version: 1 }
+definition:
+  id: meiya.personArchiveQuery
+  revision: 1
+  authProfile: resource-grant
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  loginPath: { type: string, scope: EXECUTION }
+  businessPath: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  loginBody: { type: json, scope: EXECUTION }
+  payload: { type: json, scope: EXECUTION }
+  token: { type: secret, scope: SESSION }
+session:
+  loginBeforeBusiness: true
+  ttlSecondsPath: $.data.expiresAfter
+  failureCooldown: 5s
+  cookies: false
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 12, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  login:
+    method: POST
+    url: "{execution.baseUrl}{execution.loginPath}"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+  track:
+    method: POST
+    url: "{execution.baseUrl}{execution.businessPath}"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+      Authorization: { secretVar: session.token, sink: Authorization }
+    body: { pipeline: jsonBody }
+    replay: { replayability: SAFE, allowAutomaticReplay: true, maxAttempts: 2 }
+pipelines:
+  jsonBody:
+    nodes:
+      - id: json
+        type: codec.json
+        ports:
+          in: { name: object, type: object, required: true }
+          out: { name: body, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: track
+        request: track
+        pipeline: jsonBody
+        input: { object: "{execution.payload}" }
+        transitions:
+          - when: { status: 401 }
+            action: AUTHENTICATE
+            then: REPLAY_REQUEST
+          - when: { status: 200 }
+            action: SUCCESS
+  authentication:
+    steps:
+      - id: login
+        request: login
+        pipeline: jsonBody
+        input: { object: "{execution.loginBody}" }
+        transitions:
+          - when:
+              all:
+                - status: 200
+                - jsonpath: { path: $.success, equals: true }
+            action: CONTINUE
+          - when: { status: { from: 100, to: 599 } }
+            action: FAIL
+            session: AUTH_FAILED
+      - id: storeToken
+        extract:
+          from: { jsonpath: $.data.token, as: secret }
+          to: session.token
+        onCommit: { sessionStatus: VALID, generation: increment }

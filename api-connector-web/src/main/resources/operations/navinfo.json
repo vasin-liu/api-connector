@@ -1,0 +1,285 @@
+[
+  {
+    "method": "GET",
+    "path": "/navinfo/gzjj-qyh/dashboard/aoti/getAreaIndexList",
+    "instance": "NAVINFO",
+    "id": "navinfo.getAreaIndexList",
+    "protocol": "/navinfo/getAreaIndexList.yaml",
+    "parameters": [
+      {
+        "name": "subjectId",
+        "variable": "subjectId",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": "qyh-zhongdianquyu"
+        }
+      },
+      {
+        "name": "areaId",
+        "variable": "areaId",
+        "query": {
+          "optional": true,
+          "integer": false,
+          "defaultValue": ""
+        }
+      }
+    ],
+    "projection": {
+      "defineArea": {
+        "time": [
+          {
+            "areaTpi": true,
+            "freeSpeed": true,
+            "delayJamIndex": true,
+            "totalLength": true,
+            "speed": true,
+            "roadKind": true,
+            "areaID": true,
+            "areaName": true,
+            "jamMileRatio": true,
+            "areaCenter": true,
+            "areaGeometry": true,
+            "timeSpaceIndex": true,
+            "jamLength": true
+          }
+        ],
+        "compareTime": [
+          {
+            "areaTpi": true,
+            "freeSpeed": true,
+            "delayJamIndex": true,
+            "totalLength": true,
+            "speed": true,
+            "roadKind": true,
+            "areaID": true,
+            "areaName": true,
+            "jamMileRatio": true,
+            "areaCenter": true,
+            "areaGeometry": true,
+            "timeSpaceIndex": true,
+            "jamLength": true
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/navinfo/gzjj-qyh/dashboard/aoti/getAreaSomeTimeFlowByID",
+    "instance": "NAVINFO",
+    "id": "navinfo.getAreaSomeTimeFlowByID",
+    "protocol": "/navinfo/getAreaSomeTimeFlowByID.yaml",
+    "parameters": [
+      {
+        "name": "areaID",
+        "variable": "areaID",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "projection": [
+      {
+        "areaID": true,
+        "areaName": true,
+        "time": true,
+        "flow": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/navinfo/gzjj-qyh/dashboard/aoti/getAreaSomeTimeIndexByID",
+    "instance": "NAVINFO",
+    "id": "navinfo.getAreaSomeTimeIndexByID",
+    "protocol": "/navinfo/getAreaSomeTimeIndexByID.yaml",
+    "parameters": [
+      {
+        "name": "areaID",
+        "variable": "areaID",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "startTime",
+        "variable": "startTime",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "endTime",
+        "variable": "endTime",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "projection": [
+      {
+        "roadKind": true,
+        "areaTpi": true,
+        "areaID": true,
+        "freeSpeed": true,
+        "areaName": true,
+        "delayJamIndex": true,
+        "jamMileRatio": true,
+        "time": true,
+        "speed": true,
+        "timeSpaceIndex": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/navinfo/gzjj-qyh/dashboard/aoti/getReal",
+    "instance": "NAVINFO",
+    "id": "navinfo.getReal",
+    "protocol": "/navinfo/getReal.yaml",
+    "parameters": [
+      {
+        "name": "mainroadId",
+        "variable": "mainroadId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "projection": [
+      {
+        "kkbh": true,
+        "kkmc": true,
+        "kkjd": true,
+        "kkwd": true,
+        "lastFiveMinuteFlow": true,
+        "lastFiveMinuteFlowrate": true,
+        "todayFlow": true,
+        "yesterdayFlow": true,
+        "lastOneHourFlow": true,
+        "blongSqbh": true,
+        "blongSqmc": true,
+        "statTimeMillis": true,
+        "statTimeMillisStr": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/result",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/navinfo/gzjj-qyh/dashboard/area/aroundJam",
+    "instance": "NAVINFO",
+    "id": "navinfo.aroundJam",
+    "protocol": "/navinfo/aroundJam.yaml",
+    "parameters": [
+      {
+        "name": "areaID",
+        "variable": "areaId",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      },
+      {
+        "name": "pageNum",
+        "variable": "pageNum",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": "1"
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true,
+          "defaultValue": "1000"
+        }
+      }
+    ],
+    "projection": [
+      {
+        "endName": true,
+        "jamLength": true,
+        "kkCount": true,
+        "roadId": true,
+        "roadName": true,
+        "speed": true,
+        "startName": true,
+        "sumLastHourFlow": true,
+        "sumTodayFlow": true,
+        "sumYesterdayFlow": true,
+        "timestamp": true,
+        "tpi": true
+      }
+    ],
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/result/list",
+      "omitNulls": true
+    }
+  }
+]

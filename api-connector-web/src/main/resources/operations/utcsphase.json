@@ -1,0 +1,74 @@
+[
+  {
+    "method": "POST",
+    "path": "/schedulePlan/queryIndexMixturePhase",
+    "instance": "UTCS_PHASE",
+    "id": "utcsphase.metrics",
+    "protocol": "/utcsphase/metrics.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "siteCodes": "$string",
+      "beginDateTime": "$string",
+      "endDateTime": "$string",
+      "code3rd": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200,
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/obj",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "rowAliases": {
+        "siteCode": "crossId",
+        "siteName": "crossName",
+        "cycleLen": "cycle",
+        "phaseNos": "phaseId",
+        "direction": "laneDirection",
+        "passCarNum": "vehicleNum",
+        "saturationDegree": "saturation",
+        "queueLength": "vehicleQueueLength",
+        "parkingFrequency": "stopTimes",
+        "strategicSaturationDegree": "strategicSaturation",
+        "phaseTime": "stageTime",
+        "hopePassCarNum": "hopeVehicleNum",
+        "groupNo": "detectorGroup"
+      }
+    },
+    "projection": [
+      {
+        "cycle": "$integer",
+        "vehicleNum": "$integer",
+        "stageTime": "$integer",
+        "hopeVehicleNum": "$integer",
+        "statTime": "$integer",
+        "saturation": "$number",
+        "vehicleQueueLength": "$number",
+        "greenLightRate": "$number",
+        "stopTimes": "$number",
+        "strategicSaturation": "$number",
+        "crossId": "$string",
+        "crossName": "$string",
+        "phaseId": "$string",
+        "laneDirection": "$string",
+        "laneFun": "$string",
+        "laneNum": "$string",
+        "detectorNum": "$string",
+        "detectorGroup": "$string",
+        "dataSource": "$string",
+        "source": "$string",
+        "stageBeginTime": "$string",
+        "stageEndTime": "$string"
+      }
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "group": "用户身份与委托",
+    "evidence": "公服菜单和视图库轨迹转发 x_auth_token，设备查询优先使用当前登录名，海康 AutoSSO 由固定用户签发本地票据。",
+    "decision": "由统一身份服务提供可验证的用户与票据映射，确认是否退役固定用户入口。",
+    "routes": [
+      "GET /hikvision/autosso/token",
+      "GET /hikvision/autosso/validate",
+      "GET /publicService/listSysApplicationMenu",
+      "GET /publicService/listSysMenuPageByParentMenuId",
+      "GET /publicService/listUserMenuTree",
+      "POST /publicService/getUserDevice",
+      "POST /viewlib/archivePerson/getPersonTrackDistributionPageInfo",
+      "POST /viewlib/archivePerson/getPersonTrackStatic"
+    ]
+  },
+  {
+    "group": "代理平台与模型路由",
+    "evidence": "PciAgentPlatformSupport 支持服务登录、透传和按用户换票，还可能自动开户。LLMModel 按 code3rd 分派九个实现，未知值回落 TransBridge。",
+    "decision": "提供启用的模型、租户和目标清单，指定授权方式和自动开户权限。建议关闭自动开户和未知模型回落。",
+    "routes": [
+      "POST /agentCron/approval/approve",
+      "POST /agentCron/approval/deny",
+      "POST /agentCron/approval/list",
+      "POST /agentCron/chat/stop",
+      "POST /agentCron/chats/delete",
+      "POST /agentCron/chats/update",
+      "POST /agentCron/jobs/pause",
+      "POST /agentCron/jobs/resume",
+      "POST /agentCron/jobs/run",
+      "POST /agentCron/push-messages",
+      "POST /llm/chat produces=MediaType.TEXT_EVENT_STREAM_VALUE",
+      "POST /pciAgent/agents",
+      "POST /pciAgent/agents/default",
+      "POST /pciAgent/models",
+      "POST /pciAgent/models/active"
+    ]
+  },
+  {
+    "group": "同步和落库归属",
+    "evidence": "六条公服同步操作写本地业务数据，广州用户同步还会新增或更新公服账号。",
+    "decision": "确认由 DataSync 或原业务服务承接调度、去重与写入，接入层仅提供数据操作。",
+    "routes": [
+      "GET /publicService/syncSysDept",
+      "GET /publicService/syncSysFunRole",
+      "GET /publicService/syncSysMenu",
+      "GET /publicService/syncSysRoleFun",
+      "GET /publicService/syncSysUser",
+      "GET /publicService/syncSysUserRole",
+      "POST /gz/unifyUSser/syncUserToPsc"
+    ]
+  },
+  {
+    "group": "非 HTTP 传输",
+    "evidence": "FtpController 接收远程路径和本机路径，KafkaController 允许传入 topic 并通过消息生产者写入。",
+    "decision": "决定是否独立建设文件和消息适配器，并指定读写根目录、主题范围与投递确认规则。",
+    "routes": [
+      "GET /kafka/message/send",
+      "POST /ftp/deleteFile",
+      "POST /ftp/downloadFile",
+      "POST /ftp/getFilesInfo",
+      "POST /ftp/uploadFile",
+      "POST /kafka/message/post"
+    ]
+  },
+  {
+    "group": "动态目标与配置",
+    "evidence": "两个代理查询接受调用方 URI，MeiYaController 临时替换令牌主机及实例参数。",
+    "decision": "提供固定 URI、参数及调用方白名单，建议配置变更仅走部署流程。",
+    "routes": [
+      "GET /traffic/getRequest",
+      "POST /idps/getExchange",
+      "POST /meiYa/update/config/temp"
+    ]
+  },
+  {
+    "group": "密钥与签名输出",
+    "evidence": "公服加解密把调用方密钥放入 URL，IDPS 返回可用签名，信号免登返回携带签名的 URL。",
+    "decision": "确认是否退役、改用密钥引用或由独立身份服务提供短时票据。",
+    "routes": [
+      "GET /idps/getSign",
+      "GET /publicService/symmetricDecrypt",
+      "GET /publicService/symmetricEncrypt",
+      "GET /unify/signal/secretFreeLoginUrl"
+    ]
+  },
+  {
+    "group": "设备凭据字段",
+    "evidence": "CameraDeviceNewDTO 与 LaneDeviceDTO 声明 account、password，旧版 listDevice 已独立验证。",
+    "decision": "确认调用方是否接受删除敏感字段，或指定受控的凭据引用。",
+    "routes": [
+      "POST /resourcePlatform/listDeviceNew"
+    ]
+  },
+  {
+    "group": "交通大华会话管理",
+    "evidence": "旧保活和注销操作无入参，作用于单一登录会话。新查询、新增、删除按独立权限和协议隔离会话，旧授权入口已暂缓。",
+    "decision": "决定是否随授权入口退役，或明确保活和注销应影响哪些会话，避免跨实例注销。",
+    "routes": [
+      "POST /trafficDaHua/videoService/accounts/unauthorize",
+      "PUT /trafficDaHua/videoService/accounts/token/keepalive"
+    ]
+  },
+  {
+    "group": "旧端无业务实现",
+    "evidence": "DococrController 固定返回暂不支持，IvspController 测试回调仅返回成功。",
+    "decision": "确认退役或定义文件处理、事件持久化、幂等和应答要求。",
+    "routes": [
+      "POST /dococr/from/file consumes=MediaType.MULTIPART_FORM_DATA_VALUE",
+      "POST /ivsp/eventInfo/receive"
+    ]
+  }
+]

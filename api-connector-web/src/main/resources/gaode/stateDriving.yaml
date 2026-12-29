@@ -1,0 +1,72 @@
+schema:
+  version: 1
+definition:
+  id: gaode.stateDriving
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: gaode.stateDriving
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: gaode.stateDriving
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  adcode: { type: string, scope: EXECUTION }
+  origin: { type: string, scope: EXECUTION }
+  destination: { type: string, scope: EXECUTION }
+  show_fields: { type: string, scope: EXECUTION }
+  waypoints: { type: string, scope: EXECUTION }
+  strategy: { type: string, scope: EXECUTION }
+  origin_type: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/state/driving"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      adcode: { template: "{execution.adcode}", includeEmpty: true }
+      origin: { template: "{execution.origin}", includeEmpty: true }
+      destination: { template: "{execution.destination}", includeEmpty: true }
+      show_fields: { template: "{execution.show_fields}", includeEmpty: true }
+      waypoints: { template: "{execution.waypoints}", includeEmpty: true }
+      strategy: { template: "{execution.strategy}", includeEmpty: true }
+      origin_type: { template: "{execution.origin_type}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

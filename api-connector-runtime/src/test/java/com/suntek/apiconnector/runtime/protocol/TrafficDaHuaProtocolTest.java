@@ -160,6 +160,24 @@ class TrafficDaHuaProtocolTest {
         assertNoSecretInTrace(cooldown);
     }
 
+    @Test
+    void invalidJsonSelectionsCannotDispatchLogin() throws Exception {
+        for (String selection : java.util.List.of("fields: []", "fields: [userName, userName]",
+                "fields: [missing]", "fields: [clientType], object: \"{execution.clientType}\"")) {
+            FakeTransport transport = new FakeTransport().enqueue(json(401,"{}"));
+            Phase0ApiClient client = new Phase0ApiClient(transport);
+            client.secrets().put("secret/traffic-dahua/username",USER);
+            client.secrets().put("secret/traffic-dahua/password",PASS);
+            String definition = ProtocolDefinitions.trafficDahua().replace("request: challengeAuthorize",
+                    "request: challengeAuthorize\n        input: { "+selection+" }");
+            client.loadPublished(definition);
+            org.assertj.core.api.Assertions.assertThatThrownBy(() -> await(client.execute(command())))
+                    .isInstanceOf(java.util.concurrent.ExecutionException.class)
+                    .hasCauseInstanceOf(IllegalArgumentException.class);
+            assertThat(transport.invocations()).hasSize(1);
+        }
+    }
+
     private static Phase0ApiClient seeded(FakeTransport transport) {
         Phase0ApiClient client = new Phase0ApiClient(transport);
         client.secrets().put("secret/traffic-dahua/username", USER);

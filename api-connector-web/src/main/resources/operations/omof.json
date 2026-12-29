@@ -1,0 +1,247 @@
+[
+  {
+    "method": "POST",
+    "path": "/omof/camera/list",
+    "id": "omof.cameras",
+    "instance": "OMOFCAMERA",
+    "protocol": "/omof/cameras.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "current": "$integer",
+      "size": "$integer",
+      "updateTimeRange1": "$string",
+      "updateTimeRange2": "$string",
+      "districtCode": "$string",
+      "keyword": "$string",
+      "searchType": "$string",
+      "sbbms": "$string"
+    },
+    "projection": [
+      {
+        "uuid": true,
+        "isUpload": true,
+        "platFlag": true,
+        "isDelete": true,
+        "dataVersion": true,
+        "isOnline": true,
+        "creator": true,
+        "dataSource": true,
+        "sbbm": true,
+        "sbmc": true,
+        "ysbbm": true,
+        "parentid": true,
+        "jkdwlx": true,
+        "syq": true,
+        "jsdw": true,
+        "jsdwdm": true,
+        "sxjssbm": true,
+        "glyxm": true,
+        "glylxdh": true,
+        "cjdw": true,
+        "whdw": true,
+        "xzqh": true,
+        "sbcs": true,
+        "sbxh": true,
+        "sxjlx": true,
+        "jrfs": true,
+        "sxjgnlx": true,
+        "bmgs": true,
+        "txfbl": true,
+        "bgsx": true,
+        "lwsx": true,
+        "ssxqgajg": true,
+        "azdz": true,
+        "zbbz": true,
+        "zaWzlx": true,
+        "jd": true,
+        "wd": true,
+        "snwsx": true,
+        "sxjjkfw": true,
+        "lgbh": true,
+        "sbsjtp": true,
+        "jrwl": true,
+        "ipv4": true,
+        "ipv6": true,
+        "macaddress": true,
+        "fwdk": true,
+        "ydh": true,
+        "ljxy": true,
+        "qysj": true,
+        "bfsj": true,
+        "sbzt": true,
+        "lxbcts": true,
+        "ccsbbm": true,
+        "cctdh": true,
+        "hcsz": true,
+        "hdjgh": true,
+        "gdlx": true,
+        "azlx": true,
+        "jdlx": true,
+        "cjqylx": true,
+        "gldw": true,
+        "sspt": true,
+        "kkzdtdh": true,
+        "viewAngle": true,
+        "viewRange": true,
+        "createTime": true,
+        "updateTime": true
+      }
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        0,
+        "0"
+      ],
+      "message": "/StatusString",
+      "data": "/CameraList",
+      "rowAliases": {
+        "UUID": "uuid",
+        "IS_UPLOAD": "isUpload",
+        "PLAT_FLAG": "platFlag",
+        "IS_DELETE": "isDelete",
+        "DATA_VERSION": "dataVersion",
+        "IS_ONLINE": "isOnline",
+        "CREATOR": "creator",
+        "DATA_SOURCE": "dataSource",
+        "SBBM": "sbbm",
+        "SBMC": "sbmc",
+        "YSBBM": "ysbbm",
+        "PARENTID": "parentid",
+        "JKDWLX": "jkdwlx",
+        "SYQ": "syq",
+        "JSDW": "jsdw",
+        "JSDWDM": "jsdwdm",
+        "SXJSSBM": "sxjssbm",
+        "GLYXM": "glyxm",
+        "GLYLXDH": "glylxdh",
+        "CJDW": "cjdw",
+        "WHDW": "whdw",
+        "XZQH": "xzqh",
+        "SBCS": "sbcs",
+        "SBXH": "sbxh",
+        "SXJLX": "sxjlx",
+        "JRFS": "jrfs",
+        "SXJGNLX": "sxjgnlx",
+        "BMGS": "bmgs",
+        "TXFBL": "txfbl",
+        "BGSX": "bgsx",
+        "LWSX": "lwsx",
+        "SSXQGAJG": "ssxqgajg",
+        "AZDZ": "azdz",
+        "ZBBZ": "zbbz",
+        "ZA_WZLX": "zaWzlx",
+        "JD": "jd",
+        "WD": "wd",
+        "SNWSX": "snwsx",
+        "SXJJKFW": "sxjjkfw",
+        "LGBH": "lgbh",
+        "SBSJTP": "sbsjtp",
+        "JRWL": "jrwl",
+        "IPV4": "ipv4",
+        "IPV6": "ipv6",
+        "MACADDRESS": "macaddress",
+        "FWDK": "fwdk",
+        "TDH": "ydh",
+        "LJXY": "ljxy",
+        "QYSJ": "qysj",
+        "BFSJ": "bfsj",
+        "SBZT": "sbzt",
+        "LXBCTS": "lxbcts",
+        "CCSBBM": "ccsbbm",
+        "CCTDH": "cctdh",
+        "HCSZ": "hcsz",
+        "HDJGH": "hdjgh",
+        "GDLX": "gdlx",
+        "AZLX": "azlx",
+        "JTLX": "jdlx",
+        "CJQYLX": "cjqylx",
+        "GLDW": "gldw",
+        "SSPT": "sspt",
+        "KKZDTDH": "kkzdtdh",
+        "VIEW_ANGLE": "viewAngle",
+        "VIEW_RANGE": "viewRange"
+      },
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/omof/camera/listRaw",
+    "id": "omof.raw",
+    "instance": "OMOFRAW",
+    "protocol": "/omof/raw.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "current": "$integer",
+      "size": "$integer",
+      "updateTimeRange1": "$string",
+      "updateTimeRange2": "$string",
+      "districtCode": "$string",
+      "keyword": "$string",
+      "searchType": "$string",
+      "sbbms": "$string"
+    },
+    "projection": [
+      true
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        0,
+        "0"
+      ],
+      "message": "/StatusString",
+      "data": "/CameraList",
+      "rowAliases": {},
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/omof/device/listDeviceShareRaw",
+    "id": "omof.share",
+    "instance": "OMOFSHARE",
+    "protocol": "/omof/share.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "current": "$integer",
+      "size": "$integer",
+      "updateTimeRange1": "$string",
+      "updateTimeRange2": "$string",
+      "typeAlias": "$string"
+    },
+    "projection": [
+      true
+    ],
+    "response": {
+      "status": "/StatusCode",
+      "success": [
+        0,
+        "0"
+      ],
+      "message": "/StatusString",
+      "data": "/DataList",
+      "rowAliases": {},
+      "omitNulls": true
+    }
+  }
+]

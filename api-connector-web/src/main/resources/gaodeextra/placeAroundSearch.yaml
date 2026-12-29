@@ -1,0 +1,70 @@
+schema:
+  version: 1
+definition:
+  id: gaodeextra.placeAroundSearch
+  revision: 1
+  authProfile: gaode-open-key
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode-open/ak
+    apiId: gaodeextra.placeAroundSearch
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  keywords: { type: string, scope: EXECUTION }
+  types: { type: string, scope: EXECUTION }
+  location: { type: string, scope: EXECUTION }
+  radius: { type: string, scope: EXECUTION }
+  sortrule: { type: string, scope: EXECUTION }
+  region: { type: string, scope: EXECUTION }
+  city_limit: { type: string, scope: EXECUTION }
+  show_fields: { type: string, scope: EXECUTION }
+  page_num: { type: string, scope: EXECUTION }
+  page_size: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  suggestion:
+    method: GET
+    url: "{execution.baseUrl}/v5/place/around"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      keywords: "{execution.keywords}"
+      types: "{execution.types}"
+      location: "{execution.location}"
+      radius: "{execution.radius}"
+      sortrule: "{execution.sortrule}"
+      region: "{execution.region}"
+      city_limit: "{execution.city_limit}"
+      show_fields: "{execution.show_fields}"
+      page_num: "{execution.page_num}"
+      page_size: "{execution.page_size}"
+      key: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: suggestion
+        request: suggestion
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

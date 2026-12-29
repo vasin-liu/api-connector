@@ -1,0 +1,58 @@
+schema:
+  version: 1
+definition:
+  id: traffic.ledgerGetRoadseg
+  revision: 1
+  authProfile: baidu-map-ak
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/baidu-map/ak
+    apiId: traffic.ledgerGetRoadseg
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  nodeId: { type: string, scope: EXECUTION }
+  ledgerId: { type: string, scope: EXECUTION }
+  crossId: { type: string, scope: EXECUTION }
+  coordtrans: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/openapi/v2/ledger/getRoadseg"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      nodeId: { template: "{execution.nodeId}", includeEmpty: true }
+      ledgerId: { template: "{execution.ledgerId}", includeEmpty: true }
+      crossId: { template: "{execution.crossId}", includeEmpty: true }
+      coordtrans: { template: "{execution.coordtrans}", includeEmpty: true }
+      ak: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

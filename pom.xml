@@ -19,6 +19,7 @@
         <module>api-connector-runtime</module>
         <module>api-connector-transport</module>
         <module>api-connector-config</module>
+        <module>api-connector-web</module>
     </modules>
 
     <properties>

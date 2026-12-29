@@ -1,0 +1,90 @@
+schema:
+  version: 1
+definition:
+  id: autonavi.areaInterIndexRankD
+  revision: 1
+  authProfile: sorted-query
+credentials:
+  accessKey:
+    type: secret
+    valueRef: secret/gaode/client-key
+    apiId: autonavi.areaInterIndexRankD
+  secretKey:
+    type: secret
+    valueRef: secret/gaode/app-secret
+    apiId: autonavi.areaInterIndexRankD
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  adcode: { type: string, scope: EXECUTION }
+  ds: { type: string, scope: EXECUTION }
+  particle: { type: string, scope: EXECUTION }
+  linksType: { type: string, scope: EXECUTION }
+  id: { type: string, scope: EXECUTION }
+  hh: { type: string, scope: EXECUTION }
+  timespan: { type: string, scope: EXECUTION }
+  idxState: { type: string, scope: EXECUTION }
+  losType: { type: string, scope: EXECUTION }
+  confiidence: { type: string, scope: EXECUTION }
+  interName: { type: string, scope: EXECUTION }
+  interOrder: { type: string, scope: EXECUTION }
+  dss: { type: string, scope: EXECUTION }
+  interIds: { type: string, scope: EXECUTION }
+  pageNum: { type: string, scope: EXECUTION }
+  pageSize: { type: string, scope: EXECUTION }
+  timestamp: { type: string, scope: EXECUTION }
+  digest: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  accessKey: { type: secret, scope: EXECUTION }
+limits:
+  maxAuthAttempts: 1
+  maxAuthDepth: 1
+  transitionLimit: 4
+  executionTimeout: 60s
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/diagnosis/inter/areaInterIndexRankD"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      adcode: { template: "{execution.adcode}", includeEmpty: true }
+      ds: { template: "{execution.ds}", includeEmpty: true }
+      particle: { template: "{execution.particle}", includeEmpty: true }
+      linksType: { template: "{execution.linksType}", includeEmpty: true }
+      id: { template: "{execution.id}", includeEmpty: true }
+      hh: { template: "{execution.hh}", includeEmpty: true }
+      timespan: { template: "{execution.timespan}", includeEmpty: true }
+      idxState: { template: "{execution.idxState}", includeEmpty: true }
+      losType: { template: "{execution.losType}", includeEmpty: true }
+      confiidence: { template: "{execution.confiidence}", includeEmpty: true }
+      interName: { template: "{execution.interName}", includeEmpty: true }
+      interOrder: { template: "{execution.interOrder}", includeEmpty: true }
+      dss: { template: "{execution.dss}", includeEmpty: true }
+      interIds: { template: "{execution.interIds}", includeEmpty: true }
+      pageNum: { template: "{execution.pageNum}", includeEmpty: true }
+      pageSize: { template: "{execution.pageSize}", includeEmpty: true }
+      timestamp: { template: "{execution.timestamp}", includeEmpty: true }
+      digest: { template: "{execution.digest}", includeEmpty: true }
+      clientKey: { secretVar: execution.accessKey, sink: QUERY }
+    replay:
+      replayability: UNSAFE
+      allowAutomaticReplay: false
+      maxAttempts: 1
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: bindKey
+        assign:
+          execution.accessKey: { credential: accessKey.value }
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

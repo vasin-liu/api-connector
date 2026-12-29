@@ -1,0 +1,416 @@
+[
+  {
+    "method": "GET",
+    "path": "/video-application-service/plan/getCat",
+    "id": "videoapp.getCat",
+    "instance": "VIDEOREAD",
+    "protocol": "/videoapp/getCat.yaml",
+    "parameters": [],
+    "projection": [
+      {
+        "catId": true,
+        "catName": true,
+        "orderSeq": true,
+        "createUserCode": true,
+        "createTime": true,
+        "updateTime": true,
+        "children": [
+          {
+            "planId": true,
+            "catId": true,
+            "planName": true,
+            "orderSeq": true,
+            "screenCount": true,
+            "createUserCode": true,
+            "createTime": true,
+            "updateTime": true,
+            "treeNodeName": true
+          }
+        ],
+        "treeNodeName": true
+      }
+    ],
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/video-application-service/plan/loadPlan",
+    "id": "videoapp.loadPlan",
+    "instance": "VIDEOPLAN",
+    "protocol": "/videoapp/loadPlan.yaml",
+    "parameters": [
+      {
+        "name": "pageNo",
+        "variable": "pageNo",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "pageSize",
+        "variable": "pageSize",
+        "query": {
+          "optional": true,
+          "integer": true
+        }
+      },
+      {
+        "name": "planId",
+        "variable": "planId",
+        "query": {
+          "optional": true,
+          "integer": false
+        }
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/get-record-list",
+    "id": "videoapp.get-record-list",
+    "instance": "VIDEOREAD",
+    "protocol": "/videoapp/get-record-list.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": [
+      {
+        "endTime": true,
+        "startTime": true
+      }
+    ],
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "storageType": "$integer",
+      "recordType": "$integer",
+      "startTime": "$string",
+      "endTime": "$string",
+      "deviceId": "$string"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/play",
+    "id": "videoapp.play",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/play.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": {
+      "streamUrl": true,
+      "sessionId": true
+    },
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "deviceId": "$string",
+      "subStream": "$integer",
+      "protocol": "$string",
+      "transcodeParams": {
+        "codec": "$string",
+        "height": "$integer",
+        "width": "$integer",
+        "bitrate": "$integer",
+        "watermark": {
+          "text": "$string"
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/playback",
+    "id": "videoapp.playback",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/playback.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": {
+      "streamUrl": true,
+      "sessionId": true
+    },
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "storageType": "$integer",
+      "recordType": "$integer",
+      "startTime": "$string",
+      "endTime": "$string",
+      "deviceId": "$string",
+      "protocol": "$string",
+      "transcodeParams": {
+        "codec": "$string",
+        "height": "$string",
+        "width": "$string",
+        "bitrate": "$string",
+        "watermark": {
+          "text": "$string"
+        }
+      }
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/get-progress",
+    "id": "videoapp.get-progress",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/get-progress.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": {
+      "pos": true,
+      "total": true
+    },
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "sessionId": "$integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/pause",
+    "id": "videoapp.pause",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/pause.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "sessionId": "$integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/resume",
+    "id": "videoapp.resume",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/resume.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "sessionId": "$integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/seek",
+    "id": "videoapp.seek",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/seek.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "sessionId": "$integer",
+      "pos": "$integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/set-speed",
+    "id": "videoapp.set-speed",
+    "instance": "VIDEOPLAY",
+    "protocol": "/videoapp/set-speed.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "sessionId": "$integer",
+      "speed": "$number"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/preset-ctrl",
+    "id": "videoapp.preset-ctrl",
+    "instance": "VIDEOPRESET",
+    "protocol": "/videoapp/preset-ctrl.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "deviceId": "$string",
+      "action": "$string",
+      "presetNum": "$integer"
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/video-application-service/v1/ptz-ctrl",
+    "id": "videoapp.ptz-ctrl",
+    "instance": "VIDEOPTZ",
+    "protocol": "/videoapp/ptz-ctrl.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "projection": true,
+    "response": {
+      "status": "/opCode",
+      "success": [
+        0
+      ],
+      "message": "/opDesc",
+      "data": "/data",
+      "omitNulls": true
+    },
+    "inputProjection": {
+      "uuid": "$string",
+      "deviceId": "$string",
+      "command": "$integer",
+      "stop": "$integer",
+      "speed": "$integer"
+    }
+  }
+]

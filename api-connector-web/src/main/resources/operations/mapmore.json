@@ -1,0 +1,452 @@
+[
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/congestion/realtime",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.congestionRealtime",
+    "protocol": "/mapmore/congestionRealtime.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "adCodes": [
+        "$string"
+      ],
+      "areas": [
+        "$string"
+      ],
+      "order": "$integer",
+      "pageNum": "$integer",
+      "pageSize": "$integer",
+      "queryList": [
+        {
+          "congestRate": "$number",
+          "congestType": "$integer",
+          "distance": "$integer",
+          "duration": "$integer",
+          "roadType": "$integer"
+        }
+      ]
+    },
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "angle": true,
+          "batchTime": true,
+          "centerPointWKT": true,
+          "citycode": true,
+          "congestRate": true,
+          "congestionId": true,
+          "congestionLevel": true,
+          "dataType": true,
+          "direction": true,
+          "distance": true,
+          "durationMin": true,
+          "endAddress": true,
+          "endPoint": true,
+          "endRawPoint": true,
+          "headIndex": true,
+          "initTime": true,
+          "initLinkId": true,
+          "initStartAddr": true,
+          "initStartPoint": true,
+          "links": true,
+          "listLinkInfoState": [
+            {
+              "abnormal": true,
+              "firstPoint": true,
+              "lastPoint": true,
+              "length": true,
+              "linkId": true,
+              "linkType": true,
+              "listSectionStatus": [
+                {
+                  "length": true,
+                  "lngLats": true,
+                  "offset": true,
+                  "reliability": true,
+                  "speed": true,
+                  "state": true,
+                  "travelTime": true
+                }
+              ],
+              "lngLats": true,
+              "reliability": true,
+              "offset": true,
+              "rect": true,
+              "roadId": true,
+              "roadName": true,
+              "roadType": true,
+              "speed": true,
+              "state": true,
+              "travelTime": true
+            }
+          ],
+          "maxDistance": true,
+          "publish": true,
+          "rect": {
+            "maxLat": true,
+            "maxLon": true,
+            "minLat": true,
+            "minLon": true
+          },
+          "reliability": true,
+          "roadName": true,
+          "roadType": true,
+          "ruleId": true,
+          "speed": true,
+          "startAddress": true,
+          "startPoint": true,
+          "startRawPoint": true,
+          "startTime": true,
+          "state": true,
+          "tailIndex": true,
+          "trend": true,
+          "uniqueCongestionId": true,
+          "ver": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/congestion/history",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.congestionHistory",
+    "protocol": "/mapmore/congestionHistory.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "adCodes": [
+        "$string"
+      ],
+      "areas": [
+        "$string"
+      ],
+      "order": "$integer",
+      "pageNum": "$integer",
+      "pageSize": "$integer",
+      "queryList": [
+        {
+          "congestRate": "$number",
+          "congestType": "$integer",
+          "distance": "$integer",
+          "duration": "$integer",
+          "roadType": "$integer"
+        }
+      ],
+      "startTime": "$integer",
+      "endTime": "$integer",
+      "weekDays": [
+        "$integer"
+      ]
+    },
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "angle": true,
+          "batchTime": true,
+          "centerPointWKT": true,
+          "citycode": true,
+          "congestRate": true,
+          "congestionId": true,
+          "congestionLevel": true,
+          "dataType": true,
+          "direction": true,
+          "distance": true,
+          "durationMin": true,
+          "endAddress": true,
+          "endPoint": true,
+          "endRawPoint": true,
+          "headIndex": true,
+          "initTime": true,
+          "initLinkId": true,
+          "initStartAddr": true,
+          "initStartPoint": true,
+          "links": true,
+          "listLinkInfoState": [
+            {
+              "abnormal": true,
+              "firstPoint": true,
+              "lastPoint": true,
+              "length": true,
+              "linkId": true,
+              "linkType": true,
+              "listSectionStatus": [
+                {
+                  "length": true,
+                  "lngLats": true,
+                  "offset": true,
+                  "reliability": true,
+                  "speed": true,
+                  "state": true,
+                  "travelTime": true
+                }
+              ],
+              "lngLats": true,
+              "reliability": true,
+              "offset": true,
+              "rect": true,
+              "roadId": true,
+              "roadName": true,
+              "roadType": true,
+              "speed": true,
+              "state": true,
+              "travelTime": true
+            }
+          ],
+          "maxDistance": true,
+          "publish": true,
+          "rect": {
+            "maxLat": true,
+            "maxLon": true,
+            "minLat": true,
+            "minLon": true
+          },
+          "reliability": true,
+          "roadName": true,
+          "roadType": true,
+          "ruleId": true,
+          "speed": true,
+          "startAddress": true,
+          "startPoint": true,
+          "startRawPoint": true,
+          "startTime": true,
+          "state": true,
+          "tailIndex": true,
+          "trend": true,
+          "uniqueCongestionId": true,
+          "ver": true,
+          "endTime": true,
+          "memberCount": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/congestion/replay",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.congestionReplay",
+    "protocol": "/mapmore/congestionReplay.yaml",
+    "parameters": [
+      {
+        "name": "/data/adcode",
+        "variable": "adcode",
+        "source": "JSON_STRING"
+      },
+      {
+        "name": "/data/congestId",
+        "variable": "congestId",
+        "source": "JSON_STRING"
+      }
+    ],
+    "projection": [
+      {
+        "angle": true,
+        "batchTime": true,
+        "centerPointWKT": true,
+        "citycode": true,
+        "congestRate": true,
+        "congestionId": true,
+        "congestionLevel": true,
+        "dataType": true,
+        "direction": true,
+        "distance": true,
+        "durationMin": true,
+        "endAddress": true,
+        "endPoint": true,
+        "endRawPoint": true,
+        "headIndex": true,
+        "initTime": true,
+        "initLinkId": true,
+        "initStartAddr": true,
+        "initStartPoint": true,
+        "links": true,
+        "listLinkInfoState": [
+          {
+            "abnormal": true,
+            "firstPoint": true,
+            "lastPoint": true,
+            "length": true,
+            "linkId": true,
+            "linkType": true,
+            "listSectionStatus": [
+              {
+                "length": true,
+                "lngLats": true,
+                "offset": true,
+                "reliability": true,
+                "speed": true,
+                "state": true,
+                "travelTime": true
+              }
+            ],
+            "lngLats": true,
+            "reliability": true,
+            "offset": true,
+            "rect": true,
+            "roadId": true,
+            "roadName": true,
+            "roadType": true,
+            "speed": true,
+            "state": true,
+            "travelTime": true
+          }
+        ],
+        "maxDistance": true,
+        "publish": true,
+        "rect": {
+          "maxLat": true,
+          "maxLon": true,
+          "minLat": true,
+          "minLon": true
+        },
+        "reliability": true,
+        "roadName": true,
+        "roadType": true,
+        "ruleId": true,
+        "speed": true,
+        "startAddress": true,
+        "startPoint": true,
+        "startRawPoint": true,
+        "startTime": true,
+        "state": true,
+        "tailIndex": true,
+        "trend": true,
+        "uniqueCongestionId": true,
+        "ver": true,
+        "avgCongestRate": true,
+        "rectString": true,
+        "memberCount": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/gaode/traffic/cityFlowList",
+    "instance": "GAODE_TRAFFIC",
+    "id": "gaode.cityFlowList",
+    "protocol": "/mapmore/cityFlowList.yaml",
+    "parameters": [
+      {
+        "source": "BODY",
+        "name": "",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "adcode": "$string",
+      "roadType": "$string",
+      "ds": "$string",
+      "time": "$string",
+      "hh": "$integer",
+      "mm": "$integer",
+      "pcodes": [
+        "$string"
+      ],
+      "roadids": [
+        "$integer"
+      ],
+      "linkIds": [
+        "$integer"
+      ],
+      "roadClasses": [
+        "$integer"
+      ],
+      "lnglat": "$string",
+      "geo": "$string",
+      "pageSize": "$integer",
+      "pageNo": "$integer",
+      "flowOrder": "$string",
+      "render": "$boolean"
+    },
+    "projection": {
+      "currentPage": true,
+      "totalPage": true,
+      "totalSize": true,
+      "list": [
+        {
+          "pcode": true,
+          "roadId": true,
+          "name": true,
+          "roadClass": true,
+          "province": true,
+          "adcode": true,
+          "ds": true,
+          "hh": true,
+          "mm": true,
+          "voc": true,
+          "volumes": true,
+          "avgVolumes": true,
+          "maxVolumes": true,
+          "avgVoc": true,
+          "maxVoc": true,
+          "vocIdx": true,
+          "volumesIdx": true,
+          "length": true,
+          "wkt": true
+        }
+      ]
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        0
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true,
+      "alternateMessage": "/errmsg",
+      "discardErrorData": false
+    }
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "method": "POST",
+    "path": "/pcitrans/retrieveStream",
+    "instance": "PCI_STREAM",
+    "id": "pcistream.retrieve",
+    "protocol": "/pcistream/retrieve.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "uuid": "$string",
+      "majorName": "$string",
+      "maxTokens": "$integer",
+      "stop": [
+        "$string"
+      ],
+      "messages": [
+        {
+          "role": "$string",
+          "content": "$string"
+        }
+      ],
+      "questionId": "$string",
+      "topP": "$number",
+      "topK": "$integer",
+      "temperature": "$number",
+      "repetitionPenalty": "$number",
+      "qaThreshold": "$number",
+      "isIntentRecognition": "$boolean"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": true
+  }
+]

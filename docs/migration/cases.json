@@ -1,0 +1,101 @@
+[
+  {
+    "id": "GET /map/suggestion",
+    "scenario": "success",
+    "request": {
+      "method": "GET",
+      "path": "/map/suggestion",
+      "query": {
+        "query": "示例 + 站",
+        "region": "示例城市"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "code": "200",
+        "message": "ok",
+        "timestamp": 1700000000000,
+        "data": [
+          {
+            "name": "示例甲",
+            "uid": "mock-1"
+          },
+          {
+            "name": "示例乙",
+            "uid": "mock-2"
+          }
+        ]
+      }
+    },
+    "ignore": []
+  },
+  {
+    "id": "GET /map/suggestion",
+    "scenario": "empty",
+    "request": {
+      "method": "GET",
+      "path": "/map/suggestion",
+      "query": {
+        "query": "无匹配示例",
+        "region": "示例城市"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "code": "200",
+        "message": "ok",
+        "timestamp": 1700000000000,
+        "data": []
+      }
+    },
+    "ignore": []
+  },
+  {
+    "id": "GET /map/suggestion",
+    "scenario": "invalid",
+    "request": {
+      "method": "GET",
+      "path": "/map/suggestion",
+      "query": {
+        "query": "",
+        "region": "示例城市"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "code": "400",
+        "message": "请求失败:查询地址不能为空",
+        "timestamp": 1700000000000
+      }
+    },
+    "ignore": []
+  },
+  {
+    "id": "GET /map/suggestion",
+    "scenario": "vendor-error",
+    "request": {
+      "method": "GET",
+      "path": "/map/suggestion",
+      "query": {
+        "query": "厂商异常示例",
+        "region": "示例城市"
+      }
+    },
+    "expected": {
+      "status": 200,
+      "headers": {},
+      "body": {
+        "code": "400",
+        "message": "模拟上游拒绝",
+        "timestamp": 1700000000000
+      }
+    },
+    "ignore": []
+  }
+]

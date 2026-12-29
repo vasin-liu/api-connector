@@ -1,0 +1,579 @@
+{
+  "public-json": {
+    "headers": [
+      "content-type",
+      "x-trace",
+      "x-api-key"
+    ]
+  },
+  "map-key": {
+    "headers": [
+      "content-type"
+    ],
+    "credentials": {
+      "accessKey": {
+        "property": "ak",
+        "ref": "secret/baidu-map/ak",
+        "queryEncoded": true
+      }
+    }
+  },
+  "parking-signature": {
+    "credentials": {
+      "accessKey": {
+        "property": "app-key",
+        "ref": "secret/hikvision-artemis-parking/access-key"
+      },
+      "secretKey": {
+        "property": "app-secret",
+        "ref": "secret/hikvision-artemis-parking/secret-key"
+      }
+    },
+    "signature": {
+      "header": "X-Ca-Signature",
+      "bindings": {
+        "Accept": "{global.accept}",
+        "Content-Type": "{global.contentType}",
+        "Content-MD5": "{execution.contentMd5}",
+        "X-Ca-Key": "{execution.accessKey}",
+        "X-Ca-Nonce": "{execution.nonce}",
+        "X-Ca-Timestamp": "{execution.timestamp}",
+        "X-Ca-Signature": "{flow.signature}",
+        "X-Ca-Signature-Headers": "{global.signatureHeaders}"
+      },
+      "checks": {
+        "/variables/signatureHeaders/value": "X-Ca-Key,X-Ca-Nonce,X-Ca-Timestamp",
+        "/pipelines/bodyContentMd5/nodes/0/config/parts/0/var": "execution.bodyJson",
+        "/pipelines/stringToSignHmac/edges/1/from/secretRef": "secretKey",
+        "/pipelines/stringToSignHmac/nodes/1/type": "signer.hmac-sha256"
+      }
+    }
+  },
+  "track-session": {
+    "session": {
+      "loginPath": "login-path",
+      "businessPath": "track-path",
+      "loginFields": {
+        "appId": "app-id",
+        "appKey": "app-key"
+      },
+      "tokenHeader": "token",
+      "identifiers": [
+        "appId"
+      ],
+      "cookies": true
+    }
+  },
+  "sorted-query": {
+    "headers": [],
+    "signedQuery": {
+      "key": "clientKey",
+      "timestamp": "timestamp",
+      "digest": "digest",
+      "aliases": [
+        "userKey",
+        "pubname"
+      ]
+    },
+    "credentials": {
+      "accessKey": {
+        "property": "client-key",
+        "ref": "secret/gaode/client-key",
+        "queryEncoded": true
+      },
+      "secretKey": {
+        "property": "app-secret",
+        "ref": "secret/gaode/app-secret",
+        "queryEncoded": false
+      }
+    }
+  },
+  "dataset-key": {
+    "headers": [
+      "content-type"
+    ],
+    "credentials": {
+      "appId": {
+        "property": "app-id",
+        "ref": "secret/gci/app-id",
+        "queryEncoded": true
+      },
+      "apiKey": {
+        "property": "api-key",
+        "ref": "secret/gci/api-key",
+        "queryEncoded": true
+      }
+    }
+  },
+  "idps-signature": {
+    "credentials": {
+      "accessKey": {
+        "property": "access-key",
+        "ref": "secret/idps-aksk/access-key"
+      },
+      "secretKey": {
+        "property": "secret-key",
+        "ref": "secret/idps-aksk/secret-key"
+      }
+    },
+    "signature": {
+      "canonicalGet": true,
+      "header": "X-Auth-Signature",
+      "bindings": {
+        "X-Auth-Key": "{execution.accessKey}",
+        "X-Auth-Algorithm": "{global.algorithm}",
+        "X-Auth-Signature": "{flow.signature}",
+        "X-Auth-Timestamp": "{execution.timestamp}",
+        "X-Auth-SnowflakeID": "{execution.snowflake}"
+      },
+      "checks": {
+        "/variables/algorithm/value": "aksk_hmac_sha256",
+        "/variables/httpMethod/value": "GET",
+        "/pipelines/envelopeHmac/nodes/1/type": "signer.hmac-sha256",
+        "/pipelines/envelopeHmac/edges/1/from/secretRef": "secretKey",
+        "/pipelines/envelopeHmac/nodes/0/config/parts/5/var": "execution.canonicalQuery"
+      }
+    }
+  },
+  "resource-grant": {
+    "session": {
+      "resourceGrant": true,
+      "loginFields": {
+        "client_id": "client-id",
+        "client_secret": "client-secret"
+      },
+      "tokenHeader": "Authorization",
+      "cookies": false,
+      "identifiers": [
+        "client_id"
+      ]
+    }
+  },
+  "parking-body-digest": {
+    "parkingDigest": true,
+    "headers": [
+      "Content-Type",
+      "version",
+      "accept-language"
+    ],
+    "credentials": {
+      "appSecret": {
+        "property": "app-secret",
+        "ref": "secret/keytop/app-secret"
+      }
+    }
+  },
+  "event-sm3": {
+    "credentials": {
+      "appSecret": {
+        "property": "app-secret",
+        "ref": "secret/shuyun/app-secret"
+      }
+    },
+    "signature": {
+      "header": "signature",
+      "bindings": {
+        "Content-Type": "{global.contentType}",
+        "x-app-id": "{execution.appId}",
+        "nonce": "{execution.nonce}",
+        "timestamp": "{execution.timestamp}",
+        "signature": "{flow.signature}",
+        "operationUserId": "{execution.operationUserId}",
+        "operationUserName": "{execution.operationUserName}",
+        "operationUserCode": "{execution.operationUserCode}",
+        "operationAppCode": "{execution.operationAppCode}"
+      },
+      "eventHeaders": true,
+      "checks": {
+        "/pipelines/signHeaders/nodes/1/type": "hasher.sm3",
+        "/pipelines/signHeaders/nodes/0/config/parts/1/sink": "HASH",
+        "/pipelines/signHeaders/nodes/1/config/encoding": "hex",
+        "/flows/business/steps/1/assign/execution.nonce/generate": "nonce"
+      }
+    }
+  },
+  "metro-header": {
+    "credentials": {
+      "metroToken": {
+        "property": "vendor-token",
+        "ref": "secret/qyh-metro/token"
+      }
+    },
+    "signature": {
+      "header": "signature",
+      "bindings": {
+        "x-tif-paasid": "{execution.passId}",
+        "timestamp": "{execution.timestamp}",
+        "nonce": "{execution.nonce}",
+        "signature": "{flow.signature}"
+      },
+      "metroHeaders": true,
+      "checks": {
+        "/pipelines/signHeaders/nodes/1/type": "hasher.sha256",
+        "/pipelines/signHeaders/nodes/0/config/parts/1/sink": "HASH",
+        "/pipelines/signHeaders/nodes/1/config/encoding": "hex-upper",
+        "/flows/business/steps/0/assign/execution.timestamp/now": "epochSeconds"
+      }
+    }
+  },
+  "directory-grant": {
+    "session": {
+      "directoryGrant": true,
+      "loginFields": {
+        "clientId": "client-id",
+        "clientSecret": "client-secret"
+      },
+      "tokenHeader": "Authorization",
+      "cookies": false,
+      "identifiers": [
+        "clientId"
+      ]
+    }
+  },
+  "vehicle-challenge": {
+    "vehicleChallenge": true,
+    "headers": [
+      "X-Subject-Token",
+      "Content-Type",
+      "X-Api-Version"
+    ],
+    "credentials": {
+      "dahuaUser": {
+        "property": "username",
+        "ref": "secret/traffic-dahua/username"
+      },
+      "dahuaPass": {
+        "property": "password",
+        "ref": "secret/traffic-dahua/password"
+      }
+    }
+  },
+  "hdmap-token": {
+    "headers": [],
+    "credentials": {
+      "featureToken": {
+        "property": "vendor-token",
+        "ref": "secret/hdmap/vendor-token",
+        "queryEncoded": true
+      }
+    }
+  },
+  "gaode-open-key": {
+    "headers": [],
+    "credentials": {
+      "accessKey": {
+        "property": "ak",
+        "ref": "secret/gaode-open/ak",
+        "queryEncoded": true
+      }
+    }
+  },
+  "sorted-query-body-key": {
+    "headers": [],
+    "signedQuery": {
+      "key": "clientKey",
+      "timestamp": "timestamp",
+      "digest": "digest",
+      "aliases": [
+        "userKey",
+        "pubname"
+      ]
+    },
+    "credentials": {
+      "accessKey": {
+        "property": "client-key",
+        "ref": "secret/gaode/client-key",
+        "queryEncoded": true
+      },
+      "secretKey": {
+        "property": "app-secret",
+        "ref": "secret/gaode/app-secret",
+        "queryEncoded": false
+      },
+      "bodyKey": {
+        "property": "client-key",
+        "ref": "secret/gaode/body-key",
+        "queryEncoded": false
+      }
+    }
+  },
+  "pms-token": {
+    "headers": [
+      "content-type"
+    ],
+    "credentials": {
+      "appkey": {
+        "property": "app-key",
+        "ref": "secret/hikvision-pms/appkey"
+      },
+      "secretKey": {
+        "property": "app-secret",
+        "ref": "secret/hikvision-pms/secret-key"
+      }
+    }
+  },
+  "pony-fleet-session": {
+    "session": {
+      "fleetGrant": true,
+      "loginFields": {
+        "username": "username",
+        "password": "password"
+      },
+      "tokenHeader": "token",
+      "cookies": false,
+      "identifiers": [
+        "username"
+      ]
+    }
+  },
+  "platform-grant": {
+    "headers": [
+      "content-type",
+      "x_auth_token",
+      "token"
+    ],
+    "credentials": {
+      "platformUser": {
+        "property": "user-id",
+        "ref": "secret/resplatform/user",
+        "queryEncoded": true
+      },
+      "platformDigest": {
+        "property": "app-secret",
+        "ref": "secret/resplatform/digest",
+        "queryEncoded": false
+      }
+    }
+  },
+  "privilege-login": {
+    "session": {
+      "privilegeGrant": true,
+      "tokenHeader": "jwt-token",
+      "loginFields": {
+        "username": "username",
+        "password": "password"
+      },
+      "identifiers": [
+        "username"
+      ],
+      "cookies": false
+    }
+  },
+  "traffic-key-check": {
+    "headers": [
+      "content-type",
+      "key-usertoken"
+    ],
+    "credentials": {
+      "trafficApp": {
+        "property": "app-id",
+        "ref": "secret/trafficmeiya/app",
+        "queryEncoded": true
+      }
+    }
+  },
+  "video-account": {
+    "session": {
+      "videoGrant": true,
+      "loginFields": {
+        "platFlag": "app-id",
+        "password": "app-secret"
+      },
+      "tokenHeader": "x_auth_token",
+      "cookies": false,
+      "identifiers": [
+        "platFlag"
+      ]
+    }
+  },
+  "ivsp-account": {
+    "session": {
+      "videoGrant": true,
+      "loginFields": {
+        "platFlag": "app-id",
+        "password": "app-secret"
+      },
+      "tokenHeader": "x_auth_token",
+      "cookies": false,
+      "identifiers": [
+        "platFlag"
+      ],
+      "loginPath": "/mxap-sysmanager/account/plat/login"
+    }
+  },
+  "parking-access": {
+    "headers": [],
+    "credentials": {
+      "parkingApp": {
+        "property": "app-id",
+        "ref": "secret/pyzhbc/app-id",
+        "queryEncoded": false
+      },
+      "parkingSecret": {
+        "property": "app-secret",
+        "ref": "secret/pyzhbc/app-secret",
+        "queryEncoded": false
+      }
+    }
+  },
+  "peak-bearer": {
+    "headers": [
+      "content-type",
+      "authorization"
+    ],
+    "credentials": {
+      "peakToken": {
+        "property": "vendor-token",
+        "ref": "secret/pcipeak/vendor",
+        "queryEncoded": false
+      }
+    }
+  },
+  "unit-access": {
+    "headers": [
+      "content-type"
+    ],
+    "credentials": {
+      "unitSecret": {
+        "property": "app-secret",
+        "ref": "secret/jingyi/key",
+        "queryEncoded": true
+      }
+    }
+  },
+  "roadnet-trace": {
+    "headers": [
+      "content-type",
+      "accept",
+      "x-ait-date",
+      "x-ait-request-id"
+    ]
+  },
+  "omof-account": {
+    "session": {
+      "loginPath": "/VIID/External/Login",
+      "businessPath": "/VIID/External/Cameras",
+      "loginFields": {
+        "USERID": "app-id",
+        "PASSWORD": "app-secret"
+      },
+      "tokenHeader": "SecurityToken",
+      "identifiers": [
+        "USERID"
+      ],
+      "cookies": false
+    }
+  },
+  "vehicle-access": {
+    "headers": [
+      "content-type"
+    ],
+    "credentials": {
+      "vehicleClient": {
+        "property": "client-id",
+        "ref": "secret/xinshiqi/client-id",
+        "queryEncoded": false
+      },
+      "vehicleSecret": {
+        "property": "client-secret",
+        "ref": "secret/xinshiqi/client-secret",
+        "queryEncoded": false
+      }
+    }
+  },
+  "position-form": {
+    "session": {
+      "loginPath": "api-path",
+      "businessPath": "api-path",
+      "loginFields": {
+        "user_id": "account",
+        "user_pwd_md5": "password"
+      },
+      "tokenHeader": "X-Position-Session",
+      "identifiers": [
+        "user_id"
+      ],
+      "cookies": false
+    }
+  },
+  "track-body": {
+    "headers": [
+      "content-type"
+    ],
+    "credentials": {
+      "trackKey": {
+        "property": "app-key",
+        "ref": "secret/xinyue/app-key",
+        "queryEncoded": false
+      },
+      "trackSecret": {
+        "property": "app-secret",
+        "ref": "secret/xinyue/app-secret",
+        "queryEncoded": false
+      }
+    }
+  },
+  "gps-session": {
+    "headers": [
+      "Content-Type",
+      "X-Access-Token",
+      "X-System",
+      "X-Username",
+      "X-Time",
+      "X-Sign"
+    ],
+    "credentials": {
+      "username": {
+        "property": "username",
+        "ref": "secret/qyh-gps/username"
+      },
+      "agreedKey": {
+        "property": "agreed-key",
+        "ref": "secret/qyh-gps/agreed-key"
+      }
+    }
+  },
+  "file-ticket": {
+    "session": {
+      "loginPath": "login-path",
+      "businessPath": "file-path",
+      "loginFields": {
+        "ticket": "ticket"
+      },
+      "tokenHeader": "X-File-Session",
+      "cookies": false
+    }
+  },
+  "agits-grant": {
+    "session": {
+      "loginPath": "login-path",
+      "businessPath": "forecast-path",
+      "loginFields": {
+        "clientId": "client-id",
+        "clientSecret": "client-secret"
+      },
+      "tokenHeader": "X-Agits-Session",
+      "cookies": false
+    }
+  },
+  "cetc-sm4-body-v1": {
+    "headers": [
+      "Content-Type"
+    ],
+    "credentials": {
+      "appSecret": {
+        "property": "app-secret",
+        "ref": "secret/cetc/app-secret"
+      }
+    }
+  },
+  "yhb-user": {
+    "headers": [
+      "Content-Type",
+      "Authorization",
+      "x-yhb-passid",
+      "x-yhb-timestamp",
+      "x-yhb-nonce"
+    ]
+  }
+}

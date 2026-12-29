@@ -1,0 +1,28 @@
+[
+  {
+    "method": "POST",
+    "path": "/dahuaTcpl/keepAlive",
+    "instance": "TCPL_ALIVE",
+    "id": "tcplalive.keep",
+    "protocol": "/tcplalive/keep.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "token": "$string"
+    },
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/msg",
+      "data": "/data"
+    },
+    "projection": "$boolean"
+  }
+]

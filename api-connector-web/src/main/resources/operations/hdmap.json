@@ -1,0 +1,126 @@
+[
+  {
+    "method": "GET",
+    "path": "/huaduhdmap/getFeatures",
+    "instance": "HDMAP",
+    "id": "hdmap.getFeatures",
+    "protocol": "/hdmap/getFeatures.yaml",
+    "parameters": [
+      {
+        "name": "bigType",
+        "variable": "bigType",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "smallType",
+        "variable": "smallType",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "fromIndex",
+        "variable": "fromIndex",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      },
+      {
+        "name": "toIndex",
+        "variable": "toIndex",
+        "query": {
+          "optional": false,
+          "integer": true,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "startIndex": "$integer",
+      "childUriList": [
+        "$string"
+      ],
+      "geometryType": "$string",
+      "featureCount": "$integer"
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "successMessage": "处理成功",
+      "data": "/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "GET",
+    "path": "/huaduhdmap/getFeatureInfo",
+    "instance": "HDMAP",
+    "id": "hdmap.getFeatureInfo",
+    "protocol": "/hdmap/getFeatureInfo.yaml",
+    "parameters": [
+      {
+        "name": "url",
+        "variable": "url",
+        "query": {
+          "optional": false,
+          "integer": false,
+          "defaultValue": null
+        }
+      }
+    ],
+    "projection": {
+      "stringID": true,
+      "fieldNames": [
+        "$string"
+      ],
+      "fieldValues": [
+        "$string"
+      ],
+      "id": "$integer",
+      "geometry": {
+        "center": {
+          "x": "$number",
+          "y": "$number"
+        },
+        "parts": [
+          "$integer"
+        ],
+        "style": true,
+        "prjCoordSys": true,
+        "id": "$integer",
+        "type": "$string",
+        "partTopo": true,
+        "points": [
+          {
+            "x": true,
+            "y": true
+          }
+        ]
+      }
+    },
+    "response": {
+      "status": "/ok",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "successMessage": "处理成功",
+      "data": "/data",
+      "omitNulls": true,
+      "aliases": {
+        "ID": "id"
+      }
+    }
+  }
+]

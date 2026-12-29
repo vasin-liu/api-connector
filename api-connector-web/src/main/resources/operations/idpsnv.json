@@ -1,0 +1,161 @@
+[
+  {
+    "method": "GET",
+    "path": "/idpsnv/personIllegalCollision/findByIdNumber",
+    "instance": "NVLOOKUP",
+    "id": "idpsnv.nvlookup",
+    "protocol": "/idpsnv/nvlookup.yaml",
+    "preserveCode": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "defaultMessage": "处理成功"
+    },
+    "parameters": [
+      {
+        "name": "idNumber",
+        "variable": "idNumber",
+        "query": {
+          "optional": false,
+          "integer": false
+        }
+      }
+    ],
+    "projection": {
+      "districtPersonnelId": true,
+      "illegalCount": true,
+      "illegalMiCount": true,
+      "reviewStudyCount": true,
+      "startStatTime": true,
+      "endStatTime": true,
+      "syncTime": true,
+      "lastIllegalTime": true,
+      "status": true,
+      "isFocus": true,
+      "noHelmet": true,
+      "jaywalk": true,
+      "jaywalk2": true,
+      "stopLine": true,
+      "fastLane": true,
+      "canopy": true,
+      "manned": true,
+      "trafficBan": true,
+      "id": true,
+      "createTime": true,
+      "updateTime": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/idpsnv/learningClearing/handleLearningClearing",
+    "instance": "NVLEARNING",
+    "id": "idpsnv.nvlearning",
+    "protocol": "/idpsnv/nvlearning.yaml",
+    "preserveCode": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "defaultMessage": "处理成功"
+    },
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "transno": "$string",
+      "source": "$string",
+      "data": [
+        {
+          "id": "$integer",
+          "learningStartTime": "$string",
+          "learningEndTime": "$string",
+          "learningLocation": "$string",
+          "learningPassed": "$integer",
+          "learningRemarks": "$string",
+          "status": "$string",
+          "createBy": "$string",
+          "createTime": "$string",
+          "processType": "$string",
+          "processStatus": "$string",
+          "processTime": "$string",
+          "processBy": "$string",
+          "processByName": "$string",
+          "processLocation": "$string",
+          "processRemarks": "$string",
+          "idNumber": "$string",
+          "illegalCollisionId": "$integer"
+        }
+      ]
+    },
+    "projection": "$booleanMap",
+    "jsonWrite": "LEARNING"
+  },
+  {
+    "method": "POST",
+    "path": "/idpsnv/nonVehicleIllegalMi/handleNonVehicleIllegalMi",
+    "instance": "NVSYNC",
+    "id": "idpsnv.nvsync",
+    "protocol": "/idpsnv/nvsync.yaml",
+    "preserveCode": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        "200",
+        200
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "defaultMessage": "处理成功"
+    },
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "transno": "$string",
+      "source": "$string",
+      "data": [
+        {
+          "id": "$integer",
+          "illegalType": "$string",
+          "illegalTime": "$string",
+          "illegalLocation": "$string",
+          "personName": "$string",
+          "idNumber": "$string",
+          "phone": "$string",
+          "hphm": "$string",
+          "analysisType": "$string",
+          "processBy": "$string",
+          "processByName": "$string",
+          "longitude": "$string",
+          "latitude": "$string",
+          "districtCode": "$string",
+          "districtName": "$string",
+          "createTime": "$string",
+          "updateTime": "$string"
+        }
+      ]
+    },
+    "projection": "$booleanMap",
+    "jsonWrite": "VIOLATION"
+  }
+]

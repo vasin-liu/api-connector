@@ -1,0 +1,35 @@
+schema: { version: 1 }
+definition:
+  id: resplatform.getTrafficFlowByKkbh
+  revision: 1
+  authProfile: none
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  kkbh: { type: string, scope: EXECUTION }
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 16, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  read:
+    method: GET
+    url: "{execution.baseUrl}/traffic-data-serv/tTrafficFlowInput/getTrafficFlowByKkbh"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+    query:
+      kkbh: { template: "{execution.kkbh}", includeEmpty: false }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+flows:
+  business:
+    steps:
+      - id: read
+        request: read
+        pipeline: identity
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS

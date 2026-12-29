@@ -1,0 +1,9 @@
+{
+  "fleet-login": {
+    "session": {
+      "loginPath":"auth-uri", "businessPath":"read-uri",
+      "loginFields":{"user":"account","password":"password"},
+      "tokenHeader":"X-Fleet","cookies":false,"identifiers":["user"]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+[
+  {
+    "method": "POST",
+    "path": "/embedding/v1/embeddings",
+    "instance": "EMBEDDING",
+    "id": "embedding.vector",
+    "protocol": "/embedding/vector.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "response": {
+      "data": "/data/0/embedding",
+      "defaultMessage": "处理成功",
+      "status": "/object",
+      "success": [
+        "list"
+      ],
+      "message": "/error/message"
+    },
+    "projection": [
+      "$number"
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "method": "POST",
+    "instance": "HIKIMAGE",
+    "id": "hikimage.getEventImage",
+    "path": "/hikvision/eventService/getEventImage",
+    "protocol": "/hikimage/getEventImage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "bodyJson"
+      }
+    ],
+    "inputProjection": {
+      "aswSyscode": "$string",
+      "picUri": "$string"
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "PMSIMAGE",
+    "id": "hikimage.getVehicleImage",
+    "path": "/hikvision/pms/getVehicleImage",
+    "protocol": "/hikimage/getVehicleImage.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "filePath": "$string"
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  },
+  {
+    "method": "POST",
+    "instance": "PMSIMAGE",
+    "id": "hikimage.getVehicleImageV35",
+    "path": "/hikvision/pms/getVehicleImageV35",
+    "protocol": "/hikimage/getVehicleImageV35.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "uniqueNo": "$string",
+      "picType": "$integer"
+    },
+    "projection": true,
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/message",
+      "data": ""
+    }
+  }
+]

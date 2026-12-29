@@ -1,0 +1,78 @@
+[
+  {
+    "method": "POST",
+    "path": "/traffic/meiya/kakouList",
+    "id": "trafficmeiya.kakouList",
+    "instance": "TRAFFIC_MEIYA",
+    "protocol": "/trafficmeiya/kakouList.yaml",
+    "parameters": [
+      {
+        "name": "zylx",
+        "variable": "zylx",
+        "source": "POST_QUERY"
+      }
+    ],
+    "preserveCode": true,
+    "projection": [
+      {
+        "id": true,
+        "name": true,
+        "latitude": true,
+        "longitude": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/traffic/meiya/kakouFlow",
+    "id": "trafficmeiya.kakouFlow",
+    "instance": "TRAFFIC_MEIYA",
+    "protocol": "/trafficmeiya/kakouFlow.yaml",
+    "parameters": [
+      {
+        "name": "queryKey",
+        "variable": "queryKey",
+        "source": "POST_QUERY"
+      },
+      {
+        "name": "timeMillis",
+        "variable": "timeMillis",
+        "source": "POST_QUERY"
+      }
+    ],
+    "preserveCode": true,
+    "projection": [
+      {
+        "kkbh": true,
+        "kkmc": true,
+        "kkjd": true,
+        "kkwd": true,
+        "lastFiveMinuteFlow": true,
+        "lastFiveMinuteFlowrate": true,
+        "lastOneHourFlow": true,
+        "statTimeMillis": true,
+        "todayFlow": true,
+        "yesterdayFlow": true,
+        "msg": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        "200"
+      ],
+      "message": "/msg",
+      "data": "/data",
+      "omitNulls": true
+    }
+  }
+]

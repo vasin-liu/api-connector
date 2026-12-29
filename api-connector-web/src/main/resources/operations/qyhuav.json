@@ -1,0 +1,49 @@
+[
+  {
+    "method": "POST",
+    "path": "/qyh/uavInfo",
+    "instance": "QYH_UAV",
+    "id": "qyhuav.deviceList",
+    "protocol": "/qyhuav/deviceList.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "current": "$integer",
+      "size": "$integer"
+    },
+    "projection": {
+      "total": "$integer",
+      "current": "$integer",
+      "size": "$integer",
+      "pages": "$integer",
+      "records": [
+        {
+          "deviceType": "$integer",
+          "channelIdOutside": "$string",
+          "deviceState": "$integer",
+          "channelIdInside": "$string",
+          "deviceName": "$string",
+          "deviceId": "$string",
+          "channelId": "$string",
+          "updateTime": "$string"
+        }
+      ]
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/message",
+      "data": "/data",
+      "successMessage": "处理成功",
+      "discardErrorData": true,
+      "omitNulls": true
+    }
+  }
+]

@@ -1,0 +1,83 @@
+schema: { version: 1 }
+definition:
+  id: omof.share
+  revision: 1
+  authProfile: omof-account
+variables:
+  baseUrl: { type: string, scope: EXECUTION }
+  businessPath: { type: string, scope: EXECUTION }
+  loginPath: { type: string, scope: EXECUTION }
+  callId: { type: string, scope: EXECUTION }
+  payload: { type: json, scope: EXECUTION }
+  loginBody: { type: json, scope: EXECUTION }
+
+  token: { type: secret, scope: SESSION }
+session:
+  loginBeforeBusiness: true
+  ttl: 59m
+  failureCooldown: 5s
+  cookies: false
+limits: { maxAuthAttempts: 2, maxAuthDepth: 1, transitionLimit: 12, executionTimeout: 30s }
+policy: { onUnknownOutcome: FAIL }
+requests:
+  login:
+    method: POST
+    url: "{execution.baseUrl}{execution.loginPath}"
+    headers:
+      Content-Type: application/json
+      X-Internal-Call: "{execution.callId}"
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+  track:
+    method: POST
+    url: "{execution.baseUrl}{execution.businessPath}"
+    headers:
+      X-Internal-Call: "{execution.callId}"
+      Content-Type: application/json
+      SecurityToken: { secretVar: session.token, sink: HEADER }
+    body: { pipeline: jsonBody }
+    replay: { replayability: UNSAFE, allowAutomaticReplay: false, maxAttempts: 1 }
+pipelines:
+  identity:
+    nodes:
+      - id: passthrough
+        type: passthrough
+    edges: []
+  jsonBody:
+    nodes:
+      - id: json
+        type: codec.json
+        ports:
+          in: { name: object, type: object, required: true }
+          out: { name: body, type: bytes }
+    edges: []
+flows:
+  business:
+    steps:
+      - id: track
+        request: track
+        pipeline: jsonBody
+        input: { object: "{execution.payload}" }
+        transitions:
+          - when: { status: 200 }
+            action: SUCCESS
+  authentication:
+    steps:
+      - id: login
+        request: login
+        pipeline: jsonBody
+        input: { object: "{execution.loginBody}" }
+        transitions:
+          - when:
+              all:
+                - status: 200
+                - jsonpath: { path: $.SecurityToken }
+            action: CONTINUE
+          - when: { status: { from: 100, to: 599 } }
+            action: FAIL
+            session: AUTH_FAILED
+      - id: storeToken
+        extract:
+          from: { jsonpath: $.SecurityToken, as: secret }
+          to: session.token
+        onCommit: { sessionStatus: VALID, generation: increment }

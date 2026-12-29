@@ -1,0 +1,262 @@
+[
+  {
+    "method": "POST",
+    "path": "/gz/parking/getParkingLotBaseRoadInsideList",
+    "instance": "GZPARK_INSIDE",
+    "id": "gzpark.inside",
+    "protocol": "/gzpark/inside.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "id": "$string",
+      "parkingCode": "$string",
+      "parkName": "$string",
+      "beginTime": "$string",
+      "endTime": "$string",
+      "pageNum": "$integer",
+      "pageSize": "$integer"
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/error",
+      "data": "/result/list",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": [
+      {
+        "id": "$string",
+        "creatorUserId": "$string",
+        "creationTime": "$string",
+        "lastModifierUserId": "$string",
+        "lastModificationTime": "$string",
+        "parkingRegisterRecordId": "$string",
+        "parkingCode": "$string",
+        "parkingName": "$string",
+        "parkingAddress": "$string",
+        "areaName": "$string",
+        "description": "$string",
+        "parkingSpace": "$integer",
+        "initialOperationTime": "$string",
+        "longitude": "$number",
+        "latitude": "$number",
+        "paymentOption": "$integer",
+        "businessHourStart": "$string",
+        "businessHourEnd": "$string",
+        "companyName": "$string",
+        "companyAddress": "$string",
+        "unitCode": "$string",
+        "legalPerson": "$string",
+        "legalTelephone": "$string",
+        "contactPerson": "$string",
+        "contactTelephone": "$string",
+        "title": "$string",
+        "roadParkName": "$string",
+        "roadStart": "$string",
+        "roadEnd": "$string",
+        "occupy": "$string",
+        "parallelSpace": "$integer",
+        "verticalSpace": "$integer",
+        "tileSpace": "$integer",
+        "powerChargingSpace": "$integer",
+        "occupyStartDate": "$string",
+        "occupyEndDate": "$string",
+        "occupyHourType": "$string",
+        "occupyHourContent": "$string",
+        "occupyHourNote": "$string",
+        "isComplyPlanning": "$boolean",
+        "complyPlanningNote": "$boolean",
+        "tPoliceOpinion": "$string",
+        "certificationUnit": "$string",
+        "certificationDate": "$string",
+        "serviceTelephone": "$string",
+        "jeevesNumber": "$string",
+        "roadNumber": "$string",
+        "approvalTime": "$string",
+        "status": "$integer",
+        "recordUnit": "$string",
+        "chargeMode": "$string",
+        "chargeType": "$string",
+        "areaType": "$string",
+        "sectionNature": "$string",
+        "occupyLength": "$number",
+        "occupyWidth": "$number",
+        "occupyArea": "$number",
+        "parallelLength": "$number",
+        "parallelWidth": "$number",
+        "parallelArea": "$number",
+        "verticallLength": "$number",
+        "verticalWidth": "$number",
+        "verticalArea": "$number",
+        "tileLength": "$number",
+        "tileWidth": "$number",
+        "tileArea": "$number"
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/gz/parking/getParkingLotBaseRoadOutsideList",
+    "instance": "GZPARK_OUTSIDE",
+    "id": "gzpark.outside",
+    "protocol": "/gzpark/outside.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "id": "$string",
+      "parkingCode": "$string",
+      "parkName": "$string",
+      "beginTime": "$string",
+      "endTime": "$string",
+      "pageNum": "$integer",
+      "pageSize": "$integer"
+    },
+    "response": {
+      "status": "/success",
+      "success": [
+        true
+      ],
+      "message": "/error",
+      "data": "/result/list",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": [
+      {
+        "id": "$string",
+        "creatorUserId": "$string",
+        "creationTime": "$string",
+        "lastModifierUserId": "$string",
+        "lastModificationTime": "$string",
+        "recordSubmitter": "$string",
+        "companyName": "$string",
+        "creditCode": "$string",
+        "parkingName": "$string",
+        "parkingAddr": "$string",
+        "parkingManager": "$string",
+        "parkingManagerContact": "$string",
+        "spaceNumber": "$integer",
+        "handicappedSpace": "$integer",
+        "serviceObjectType": "$string",
+        "buildingPropertiesType": "$string",
+        "groundSpace": "$integer",
+        "outdoorSpace": "$integer",
+        "indoorSpace": "$integer",
+        "undergroundSpace": "$integer",
+        "layer": "$integer",
+        "selfwalkingSpace": "$integer",
+        "mechanicalSpace": "$integer",
+        "openLevel": "$integer",
+        "openMessage": "$string",
+        "serviceFunctionType": "$string",
+        "otherServiceTypeContent": "$string",
+        "manager": "$string",
+        "managerId": "$string",
+        "managerContact": "$string",
+        "planFile": "$string",
+        "locFile": "$string",
+        "authFile": "$string",
+        "submitTime": "$string",
+        "lastEditTime": "$string",
+        "printCertTime": "$string",
+        "areaName": "$string",
+        "companyNo": "$string",
+        "recordNumber": "$string",
+        "auditId": "$string",
+        "auditInfo": "$string",
+        "status": "$integer",
+        "dataSource": "$integer",
+        "lon": "$number",
+        "lat": "$number",
+        "applicationFile": "$string",
+        "streetName": "$string",
+        "coCreatorUserId": "$string",
+        "tccxg": "$integer",
+        "sfxx": "$string",
+        "sfpic": "$string",
+        "tcczt": "$integer",
+        "yysj": "$string",
+        "cksl": "$integer",
+        "rksl": "$integer",
+        "frdb": "$string",
+        "frsfz": "$string",
+        "frdh": "$string",
+        "dsfyybs": "$string",
+        "dsfyygsmc": "$string",
+        "portal": [
+          {
+            "addr": "$string",
+            "lon": "$number",
+            "lat": "$number",
+            "pic": "$string",
+            "type": "$string",
+            "coordinates": [
+              "$number"
+            ]
+          }
+        ],
+        "deviceInfo": [
+          {
+            "sbbh": "$string",
+            "tccbh": "$string",
+            "crlx": "$integer",
+            "lon": "$number",
+            "lat": "$number"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "POST",
+    "path": "/gz/parking/getQyhParkingLotBaseList",
+    "instance": "GZPARK_GAMES",
+    "id": "gzpark.games",
+    "protocol": "/gzpark/games.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "appName": "$string",
+      "businessID": "$string",
+      "page": "$integer",
+      "pageSize": "$integer"
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retMsg",
+      "data": "/retData",
+      "successMessage": "处理成功",
+      "discardErrorData": true
+    },
+    "projection": [
+      {
+        "tccName": "$string",
+        "noops": "$string",
+        "norps": "$string",
+        "dataTime": "$string"
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
-# API Connector (V2.7)
+# API Connector
 
-Outbound HTTP **Flow / Protocol Execution Engine** (JDK 21). In-process Runtime via `ApiClient` — not a `system-thirdpart` hub, Fat JAR console, or `/integrations/{code3rd}` proxy.
+遵循 [AGENTS.md](AGENTS.md) 和[内部规格](spec/README.md)。
 
 ## Source of truth
 
@@ -25,6 +25,8 @@ Workflow: **OpenSpec** (`/opsx-explore`, `/opsx-propose`, `/opsx-apply`, `/opsx-
 - `api-connector-transport` — HTTP transport
 - `api-connector-config` — Definition load + platform notes
 
+- `api-connector-web` — compatibility HTTP host
+
 ## Constraints
 
 - Gaps in Canonical YAML / built-in pipeline catalog → OpenSpec update, not implicit Runtime, Groovy, or Java Catalog
@@ -39,4 +41,4 @@ Workflow: **OpenSpec** (`/opsx-explore`, `/opsx-propose`, `/opsx-apply`, `/opsx-
 
 ## Historical docs
 
-`docs/README.md`, `docs/DEVELOPER.md`, and `docs/legacy-auth-inventory.md` describe the **pre-V2.7 hub** (deleted 11-module tree). Archaeology only.
+`docs/legacy/README.md`, `docs/DEVELOPER.md`, and `docs/legacy-auth-inventory.md` describe the **pre-V2.7 hub** (deleted 11-module tree). Archaeology only.

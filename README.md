@@ -1,8 +1,15 @@
 # api-connector
 
+[使用文档](docs/README.md) · [内部规格](spec/README.md) · [协作约定](AGENTS.md)
+
+[迁移台账与离线核对](docs/migration/README.md) · [按批次启用和回退](spec/ops/batches.md) · [DataSync 全量与增量边界](docs/migration/datasync-integration-design.md)
+
 ITS 出站 HTTP **Flow / Protocol Execution Engine**（JDK 21，V2.7 Phase 0）。
 
-产品是 in-process Runtime，不是 `system-thirdpart` 接入中枢。对外宿主 API 是 `com.suntek.apiconnector.core.api.ApiClient`（`execute` / `cancel`）。没有 Fat JAR 管理台、没有 `/integrations/{code3rd}` 代理 API。
+目标是用核心引擎和 Web 服务逐接口替换生产中的 `system-thirdpart`，为 DataSync 等服务提供全量和增量查询。V2.7 Runtime 通过 `com.suntek.apiconnector.core.api.ApiClient`（`execute` / `cancel`）调用。[Web 服务](api-connector-web/README.md) 已在本地核验 358/427 条路由，尚未切流。另有 21 条凭据入口暂缓，48 条[待确认](spec/ops/README.md)。
+
+- [产品架构与兼容边界](docs/design/product-architecture.md)
+- [迁移路线与验收](docs/design/product-evaluation-and-roadmap.md)
 
 - Runtime 合同：[docs/design/api-connector-design-v2_7.md](docs/design/api-connector-design-v2_7.md)
 - 绿场规格包：[docs/design/v2.7-greenfield/](docs/design/v2.7-greenfield/README.md)
@@ -19,6 +26,7 @@ ITS 出站 HTTP **Flow / Protocol Execution Engine**（JDK 21，V2.7 Phase 0）�
 | `api-connector-runtime` | Flow 编译与执行、Session、Pipeline、Script |
 | `api-connector-transport` | HTTP transport |
 | `api-connector-config` | Definition 装载与平台笔记 |
+| `api-connector-web` | Spring Boot 兼容路由、会话与签名、文件响应、SSE 和本地契约测试 |
 
 ## 构建（JDK 21+）
 

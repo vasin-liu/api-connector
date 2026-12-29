@@ -1,0 +1,223 @@
+[
+  {
+    "method": "POST",
+    "path": "/qyh/supportVehicle/query",
+    "instance": "QYHVEHICLE",
+    "id": "qyhsupport.supportVehicle",
+    "protocol": "/qyhsupport/supportVehicle.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "全运会保障车辆信息",
+      "businessId": "zhjt_base_taxi_info",
+      "parking": true,
+      "includePageInData": true,
+      "filters": {
+        "startTime": {
+          "wire": "startTime",
+          "type": "String"
+        },
+        "endTime": {
+          "wire": "endTime",
+          "type": "String"
+        },
+        "plan_date": {
+          "wire": "plan_date",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retMsg",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "src_platform": true,
+          "leader": true,
+          "company_credit_code": true,
+          "taxi_model": true,
+          "remark": true,
+          "taxi_company_id": true,
+          "create_by": true,
+          "taxi_status": true,
+          "body_color": true,
+          "update_time": true,
+          "engine_no": true,
+          "model": true,
+          "company_code": true,
+          "fuel_type": true,
+          "update_by": true,
+          "brand": true,
+          "driving_permit_date": true,
+          "height": true,
+          "plate_color": true,
+          "create_time": true,
+          "taxi_type": true,
+          "leader_name": true,
+          "taxi_company_name": true,
+          "service_customer": true,
+          "operating_no": true,
+          "taxi_no": true,
+          "length": true,
+          "vehicle_type": true,
+          "brand_name": true,
+          "load_num": true,
+          "competition_no": true,
+          "leader_tel": true,
+          "taxi_company_short_name": true,
+          "del_st": true,
+          "plate_no": true,
+          "body_no": true,
+          "width": true,
+          "taxi_id": true,
+          "taxi_attribute": true
+        }
+      ]
+    }
+  },
+  {
+    "method": "POST",
+    "path": "/qyh/supportTask/query",
+    "instance": "QYHTASK",
+    "id": "qyhsupport.supportTask",
+    "protocol": "/qyhsupport/supportTask.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "dataset": {
+      "appName": "全运会调度任务信息（给交警）",
+      "businessId": "zhjt_task_manage_1",
+      "parking": true,
+      "includePageInData": true,
+      "filters": {
+        "startTime": {
+          "wire": "startTime",
+          "type": "String"
+        },
+        "endTime": {
+          "wire": "endTime",
+          "type": "String"
+        },
+        "plan_date": {
+          "wire": "plan_date",
+          "type": "String"
+        }
+      }
+    },
+    "response": {
+      "status": "/retCode",
+      "success": [
+        "0",
+        0
+      ],
+      "message": "/retMsg",
+      "data": "/retData",
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "omitNulls": true
+    },
+    "projection": {
+      "current": true,
+      "size": true,
+      "total": true,
+      "pages": true,
+      "records": [
+        {
+          "driver_id": true,
+          "police_person": true,
+          "taxi_check_clean": true,
+          "taxi_check_oil": true,
+          "ac_depart_time": true,
+          "department_man": true,
+          "project": true,
+          "sign_out_time": true,
+          "sign_in_time": true,
+          "end_fence_id": true,
+          "driver_age": true,
+          "id": true,
+          "taxi_plate": true,
+          "sign_in": true,
+          "start_fence_id": true,
+          "drag_tel_name": true,
+          "taxi_age": true,
+          "xw_order_id": true,
+          "create_time": true,
+          "ac_arrive_time": true,
+          "leader_name": true,
+          "exception_task_id": true,
+          "second_drag_name": true,
+          "depart_addr": true,
+          "arrive_time": true,
+          "dispatch_point_person_tel": true,
+          "guarantee_type": true,
+          "servicescape": true,
+          "ac_arrive_person": true,
+          "second_drag_id": true,
+          "arrive_parking": true,
+          "driver_confirm_time": true,
+          "taxi_check_person": true,
+          "dispatch_point_person": true,
+          "depart_time": true,
+          "taxi_load_num": true,
+          "police_person_tel": true,
+          "service_man": true,
+          "issue_opinion": true,
+          "drag_tel": true,
+          "remark": true,
+          "ac_depart_person": true,
+          "arrive_addr": true,
+          "department_tel": true,
+          "dispatch_center_person": true,
+          "plan_date": true,
+          "arrive_bus_addr": true,
+          "create_by": true,
+          "update_time": true,
+          "taxi_check_time": true,
+          "taxi_check_charge": true,
+          "depart_bus_addr": true,
+          "main_drag_name": true,
+          "department": true,
+          "update_by": true,
+          "sign_out": true,
+          "main_drag_id": true,
+          "task_status": true,
+          "task_no": true,
+          "taxi_type": true,
+          "leader_tel": true,
+          "driver_name": true,
+          "del_st": true,
+          "driver_tel": true,
+          "dispatch_center_person_tel": true,
+          "taxi_id": true,
+          "taxi_fuel_type": true,
+          "department_num": true,
+          "exception_msg": true,
+          "task_type": true
+        }
+      ]
+    }
+  }
+]

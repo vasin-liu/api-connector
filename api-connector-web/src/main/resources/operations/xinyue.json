@@ -1,0 +1,55 @@
+[
+  {
+    "method": "POST",
+    "instance": "XINYUE",
+    "id": "xinyue.track",
+    "path": "/xinyuezhilian/getTrackList",
+    "protocol": "/xinyue/track.yaml",
+    "parameters": [
+      {
+        "name": "",
+        "source": "BODY",
+        "variable": "payload"
+      }
+    ],
+    "inputProjection": {
+      "imei": "$string",
+      "startTime": "$string",
+      "endTime": "$string",
+      "locationTypes": [
+        "$integer"
+      ]
+    },
+    "projection": [
+      {
+        "acc": true,
+        "gpsDataId": true,
+        "longitude": true,
+        "latitude": true,
+        "altitude": true,
+        "speed": true,
+        "direction": true,
+        "dateTime": true,
+        "locationType": true,
+        "locationTypeName": true,
+        "batteryPercentage": true,
+        "mainsVoltage": true,
+        "csq": true
+      }
+    ],
+    "response": {
+      "status": "/code",
+      "success": [
+        200
+      ],
+      "message": "/message",
+      "data": "/data",
+      "omitNulls": true,
+      "discardErrorData": true,
+      "successMessage": "处理成功",
+      "rowAliases": {
+        "CSQ": "csq"
+      }
+    }
+  }
+]

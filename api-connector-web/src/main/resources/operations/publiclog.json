@@ -1,0 +1,35 @@
+[
+  {
+    "method": "POST",
+    "path": "/publicService/newUserOplog",
+    "instance": "PUBLIC_LOG",
+    "id": "publiclog.submit",
+    "protocol": "/publiclog/submit.yaml",
+    "parameters": [
+      {
+        "name": "/data",
+        "variable": "payload",
+        "source": "BODY"
+      }
+    ],
+    "inputProjection": {
+      "userCode": "$string",
+      "reqModule": "$string",
+      "reqDesc": "$string",
+      "resultCode": "$string",
+      "reqUrl": "$string",
+      "userIp": "$string",
+      "respResult": "$string",
+      "models": "$integer"
+    },
+    "response": {
+      "status": "/OpCode",
+      "success": [
+        0
+      ],
+      "message": "/OpDesc",
+      "data": "/Data"
+    },
+    "projection": "$boolean"
+  }
+]

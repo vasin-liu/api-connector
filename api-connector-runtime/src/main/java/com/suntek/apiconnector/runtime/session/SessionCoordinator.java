@@ -66,6 +66,37 @@ public final class SessionCoordinator {
         }
     }
 
+    /** Recheck the challenged generation under the lease lock to avoid successive concurrent logins. */
+    public AuthLease acquireAfter(SessionKey requested, long generation) {
+        return acquireAfter(requested, generation, true);
+    }
+
+    public AuthLease acquireAfter(SessionKey requested, long generation, boolean resetCookies) {
+        SessionLookupKey lookup = requested.lookupKey();
+        Slot slot = slots.computeIfAbsent(lookup, key -> new Slot());
+        synchronized (slot.lock) {
+            if (slot.generation > generation && findReusable(requested).isPresent()) {
+                return AuthLease.waiter(CompletableFuture.completedFuture(AuthOutcome.succeeded(slot.generation)));
+            }
+            AuthLease lease = acquire(lookup);
+            if (resetCookies && lease.role() == AuthLease.Role.OWNER) {
+                slot.status = "REFRESHING";
+                slot.cookies = new CookieStore();
+            }
+            return lease;
+        }
+    }
+
+    /** Do not retain a rejected token, or invalidate a newer concurrent login. */
+    public void reject(SessionLookupKey lookup, long generation) {
+        Slot slot = requireSlot(lookup);
+        synchronized (slot.lock) {
+            if (slot.generation == generation && "VALID".equals(slot.status)) {
+                slot.status = "FAILED";
+            }
+        }
+    }
+
     /**
      * Completes a successful authentication. Generation increases by one.
      *
@@ -150,7 +181,8 @@ public final class SessionCoordinator {
             if (slot.recordedKey == null || !requested.compatibleWith(slot.recordedKey)) {
                 return Optional.empty();
             }
-            if (!"VALID".equals(slot.status)) {
+            if (!"VALID".equals(slot.status)
+                    || slot.expiresAt != null && !clock.instant().isBefore(slot.expiresAt)) {
                 return Optional.empty();
             }
             return Optional.of(snapshotLocked(slot));
